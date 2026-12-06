@@ -48,61 +48,65 @@ img{max-width:100%;display:block}a{color:inherit}
 
 
 /* nominering26 */
-.nom26{max-width:820px;margin:0 auto;padding:34px var(--gut) 40px}
-@media(min-width:860px){.nom26{padding:64px var(--gut) 40px}}
-.kicker{font-family:var(--mono);font-size:10.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--accent)}
-.hero h1{font-size:clamp(38px,10vw,76px);font-weight:600;letter-spacing:-.05em;line-height:.98;margin-top:16px}
+.nom26{max-width:1120px;margin:0 auto;padding:28px var(--gut) 30px}
+@media(min-width:860px){.nom26{padding:52px var(--gut) 30px}}
+.kicker{display:flex;align-items:center;gap:12px;font-family:var(--mono);font-size:10.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--accent)}
+.rg{display:inline-flex;gap:5px;font-size:14px;letter-spacing:0}
+.hero h1{font-size:clamp(34px,7.6vw,62px);font-weight:600;letter-spacing:-.05em;line-height:.98;margin-top:14px}
 .hero h1 em{display:block;font-family:var(--serif);font-style:italic;font-weight:400;letter-spacing:-.02em;color:var(--accent)}
-.hero .intro{font-size:18px;line-height:1.55;color:var(--muted);margin-top:22px;max-width:52ch}
-@media(min-width:640px){.hero .intro{font-size:20px}}
-.hero .cta{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:26px}
-.dbtn{display:inline-flex;align-items:center;gap:8px;height:42px;padding:0 16px;border-radius:3px;background:var(--discord);
-  color:#fff;font-size:15px;font-weight:600;text-decoration:none;transition:background var(--t)}
+.hero .intro{font-size:17px;line-height:1.5;color:var(--muted);margin-top:14px;max-width:56ch}
+@media(min-width:640px){.hero .intro{font-size:18.5px}.hero h1 em{display:inline}}
+.hero .cta{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;margin-top:18px}
+.dbtn{display:inline-flex;align-items:center;gap:8px;height:40px;padding:0 15px;border-radius:3px;background:var(--discord);
+  color:#fff;font-size:14.5px;font-weight:600;text-decoration:none;transition:background var(--t)}
 .dbtn svg{width:18px;height:18px;fill:currentColor}
 .dbtn:hover{background:#4752c4}
 .hero .not{font-family:var(--mono);font-size:11px;color:var(--faint);line-height:1.5}
-.regler{list-style:none;margin-top:34px;border-top:1px solid var(--hair)}
-.regler li{display:flex;gap:14px;padding:11px 0;border-bottom:1px solid var(--hair);font-size:15.5px;color:var(--body);line-height:1.5}
-.regler li span{font-family:var(--mono);font-size:10px;letter-spacing:.13em;text-transform:uppercase;color:var(--faint);min-width:84px;padding-top:3px}
-.knav{position:sticky;top:52px;z-index:60;margin:40px calc(var(--gut)*-1) 0;padding:10px var(--gut);display:flex;gap:6px;overflow-x:auto;
-  background:rgba(251,250,247,.92);backdrop-filter:blur(14px);border-top:1px solid var(--hair);border-bottom:1px solid var(--hair);
-  scrollbar-width:none;-webkit-overflow-scrolling:touch}
-.knav::-webkit-scrollbar{display:none}
-.knav a{flex:none;display:inline-flex;gap:6px;align-items:center;height:30px;padding:0 10px;border:1px solid var(--hair);border-radius:2px;
-  font-size:13.5px;text-decoration:none;color:var(--body);background:var(--surface);transition:border-color var(--t),color var(--t)}
-.knav a span{font-family:var(--mono);font-size:10px;color:var(--faint)}
-.knav a:hover{border-color:var(--ink);color:var(--ink)}
-.kat{margin-top:58px;scroll-margin-top:110px}
-.kh{display:flex;gap:16px;align-items:flex-start}
-.kh .kn{font-family:var(--mono);font-size:12px;color:var(--accent);padding-top:10px;min-width:22px}
-.kat h2{font-size:clamp(28px,6.4vw,40px);font-weight:600;letter-spacing:-.04em;line-height:1.05}
-.kat .kd{font-family:var(--serif);font-style:italic;font-size:21px;line-height:1.3;color:var(--muted);margin-top:6px;max-width:40ch}
-@media(min-width:640px){.kat .kd{font-size:24px}}
-.noms{list-style:none;margin-top:20px;border-top:1px solid var(--ink)}
-.nom{display:flex;align-items:center;flex-wrap:wrap;gap:4px 14px;padding:14px 0 14px 0;border-bottom:1px solid var(--hair);
-  scroll-margin-top:130px;transition:background var(--t),padding-left var(--t)}
-.nom .nn{font-size:20px;font-weight:600;letter-spacing:-.025em;text-decoration:none;color:var(--ink);transition:color var(--t);word-break:break-word}
-@media(min-width:640px){.nom .nn{font-size:23px}}
-.nom .nn::before{content:"@";color:var(--faint);font-weight:400;margin-right:1px}
+.regel{margin-top:16px;font-family:var(--mono);font-size:11px;letter-spacing:.04em;color:var(--muted);line-height:1.7}
+.regel b{color:var(--accent);font-weight:400;margin:0 6px}
+
+/* glyf: en kolumn tecken som stegas fram */
+.g{display:inline-block;width:1.15em;height:1em;line-height:1;overflow:hidden;text-align:center;vertical-align:-.12em;color:var(--accent)}
+.g>span{display:flex;flex-direction:column;animation:gl var(--d) steps(var(--n)) infinite}
+.g b{display:block;height:1em;line-height:1;font-weight:400}
+@keyframes gl{to{transform:translateY(calc(var(--n) * -1em))}}
+
+.kats{display:grid;gap:12px;margin-top:30px}
+@media(min-width:720px){.kats{grid-template-columns:1fr 1fr;gap:14px}}
+.kat{background:var(--surface);border:1px solid var(--hair);border-radius:3px;padding:16px 16px 6px;scroll-margin-top:66px;
+  transition:border-color var(--t)}
+.kat:hover{border-color:#cfcbc3}
+.kh{display:flex;align-items:baseline;gap:9px}
+.kh .g{font-size:20px}
+.kh .kn{font-family:var(--mono);font-size:10.5px;color:var(--faint)}
+.kat h2{font-size:22px;font-weight:600;letter-spacing:-.035em;line-height:1.1}
+.kat .kd{font-family:var(--serif);font-style:italic;font-size:17px;line-height:1.3;color:var(--muted);margin-top:4px}
+.noms{list-style:none;margin-top:10px}
+.nom{display:flex;align-items:center;gap:4px 10px;min-height:44px;padding:4px 0;border-top:1px dashed var(--hair);
+  scroll-margin-top:90px;transition:background var(--t),padding var(--t)}
+.nom .nn{font-size:16.5px;font-weight:600;letter-spacing:-.02em;text-decoration:none;color:var(--ink);transition:color var(--t);
+  min-width:0;overflow-wrap:anywhere}
+.nom .nn::before{content:"@";color:var(--faint);font-weight:400}
 #projekt .nom .nn::before,#gubben .nom .nn::before{content:none}
 .nom .nn:hover{color:var(--accent)}
-.nom .nb{font-family:var(--mono);font-size:11px;color:var(--faint);letter-spacing:.02em}
-.vbtn{margin-left:auto;display:inline-flex;align-items:center;gap:7px;height:36px;padding:0 13px;border-radius:3px;
-  background:var(--discord);color:#fff;font-size:14px;font-weight:600;text-decoration:none;flex:none;transition:background var(--t),gap var(--t)}
-.vbtn svg{width:16px;height:16px;fill:currentColor}
-.vbtn i{font-style:normal;transition:transform var(--t)}
+.nom .nb{font-family:var(--mono);font-size:10.5px;color:var(--faint);white-space:nowrap}
+.vbtn{margin-left:auto;display:inline-flex;align-items:center;gap:6px;height:30px;padding:0 10px;border-radius:3px;
+  background:var(--discord);color:#fff;font-size:13px;font-weight:600;text-decoration:none;flex:none;transition:background var(--t),padding var(--t)}
+.vbtn svg{width:14px;height:14px;fill:currentColor}
+.vbtn::after{content:"→";transition:transform var(--t)}
 .vbtn:hover{background:#4752c4}
-.vbtn:hover i{transform:translateX(3px)}
-.vbtn:focus-visible,.nn:focus-visible,.knav a:focus-visible,.dbtn:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
-.nom:target{background:#fff;padding-left:12px;box-shadow:inset 2px 0 0 var(--accent)}
+.vbtn:hover::after{transform:translateX(3px)}
+.vbtn:focus-visible,.nn:focus-visible,.dbtn:focus-visible,.ghost:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.nom:target{background:#fdf3ef;margin:0 -16px;padding:4px 16px;box-shadow:inset 2px 0 0 var(--accent)}
 .nom:target .nn{color:var(--accent)}
-.slut{margin-top:72px;padding-top:30px;border-top:1px solid var(--hair)}
-.slut p{font-family:var(--serif);font-style:italic;font-size:26px;line-height:1.3;max-width:30ch}
-.slut .cta{display:flex;flex-wrap:wrap;gap:10px;margin-top:20px}
-.ghost{display:inline-flex;align-items:center;height:42px;padding:0 16px;border-radius:3px;border:1px solid var(--hair);
-  font-size:15px;font-weight:600;text-decoration:none;transition:border-color var(--t)}
+.slut{margin-top:44px;padding-top:24px;border-top:1px solid var(--hair);display:flex;flex-wrap:wrap;gap:14px 24px;align-items:center}
+.slut p{font-family:var(--serif);font-style:italic;font-size:24px;line-height:1.25;flex:1;min-width:240px}
+.slut .cta{display:flex;flex-wrap:wrap;gap:10px}
+.ghost{display:inline-flex;align-items:center;height:40px;padding:0 15px;border-radius:3px;border:1px solid var(--hair);
+  font-size:14.5px;font-weight:600;text-decoration:none;transition:border-color var(--t)}
 .ghost:hover{border-color:var(--ink)}
-@media(prefers-reduced-motion:reduce){*{transition:none!important}html{scroll-behavior:auto}}
+.sfoot{margin-top:56px}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}html{scroll-behavior:auto}.g>span{animation:none}}
 /* footer:start */
 .sfoot{border-top:1px solid var(--hair);margin-top:96px;padding:56px 0 44px}
 .sfin{max-width:1360px;margin:0 auto;padding:0 20px}
@@ -163,255 +167,201 @@ img{max-width:100%;display:block}a{color:inherit}
 
 <main class="nom26">
   <div class="hero">
-    <div class="kicker">Årets OpenSverige 2026</div>
-    <h1>Ni nominerade.<em>Nu röstar vi.</em></h1>
-    <p class="intro">Åtta priser. En röst per pris. Klicka Rösta vid den du vill se vinna.
-    Rösterna läggs i Discord.</p>
+    <div class="kicker">Årets OpenSverige 2026 <span class="rg"><span class="g" aria-hidden="true" style="--n:6;--d:1.92s"><span><b>✦</b><b>✧</b><b>✶</b><b>✷</b><b>✸</b><b>✹</b></span></span><span class="g" aria-hidden="true" style="--n:4;--d:1.28s"><span><b>◐</b><b>◓</b><b>◑</b><b>◒</b></span></span><span class="g" aria-hidden="true" style="--n:4;--d:1.28s"><span><b>◜</b><b>◝</b><b>◞</b><b>◟</b></span></span><span class="g" aria-hidden="true" style="--n:8;--d:2.56s"><span><b>▁</b><b>▂</b><b>▃</b><b>▄</b><b>▅</b><b>▆</b><b>▇</b><b>█</b></span></span><span class="g" aria-hidden="true" style="--n:8;--d:2.56s"><span><b>⠁</b><b>⠃</b><b>⠇</b><b>⡇</b><b>⣇</b><b>⣧</b><b>⣷</b><b>⣿</b></span></span><span class="g" aria-hidden="true" style="--n:6;--d:1.92s"><span><b>·</b><b>∙</b><b>•</b><b>●</b><b>•</b><b>∙</b></span></span><span class="g" aria-hidden="true" style="--n:4;--d:1.28s"><span><b>▖</b><b>▘</b><b>▝</b><b>▗</b></span></span><span class="g" aria-hidden="true" style="--n:4;--d:1.28s"><span><b>▢</b><b>▢</b><b>▣</b><b>✺</b></span></span></span></div>
+    <h1>Ni nominerade. <em>Nu röstar vi.</em></h1>
+    <p class="intro">Åtta priser. Klicka Rösta vid den du vill se vinna.</p>
     <div class="cta">
       <a class="dbtn" href="https://discord.gg/ZbV4qB34um" rel="noopener"><svg viewBox="0 0 127 96"><path d="M107.7 8.07A105.15 105.15 0 0 0 81.47 0a72.06 72.06 0 0 0-3.36 6.83 97.68 97.68 0 0 0-29.11 0A72.37 72.37 0 0 0 45.64 0a105.89 105.89 0 0 0-26.25 8.09C2.79 32.65-1.71 56.6.54 80.21a105.73 105.73 0 0 0 32.17 16.15 77.7 77.7 0 0 0 6.89-11.11 68.42 68.42 0 0 1-10.85-5.18c.91-.66 1.8-1.34 2.66-2a75.57 75.57 0 0 0 64.32 0c.87.71 1.76 1.39 2.66 2a68.68 68.68 0 0 1-10.87 5.19 77 77 0 0 0 6.89 11.1 105.25 105.25 0 0 0 32.19-16.14c2.64-27.38-4.51-51.11-18.9-72.15ZM42.45 65.69C36.18 65.69 31 60 31 53s5-12.74 11.43-12.74S54 46 53.89 53s-5.05 12.69-11.44 12.69Zm42.24 0C78.41 65.69 73.25 60 73.25 53s5-12.74 11.44-12.74S96.23 46 96.12 53s-5.04 12.69-11.43 12.69Z"/></svg>Gå med i Discord</a>
       <span class="not">Inte med än? Gå med först,<br>sen funkar röstknapparna.</span>
     </div>
-    <ul class="regler">
-      <li><span>Röst</span>En per pris. Rösterna är anonyma.</li>
-      <li><span>Vem</span>Alla i opensverige-Discorden får rösta.</li>
-      <li><span>Dela</span>Nominerad? Klicka på ditt namn och dela länken.</li>
-    </ul>
+    <p class="regel">En röst per pris<b>/</b>anonymt<b>/</b>bara Discord-medlemmar<b>/</b>nominerad? klicka ditt namn och dela länken</p>
   </div>
 
-  <nav class="knav" aria-label="Priser">
-    <a href="#medlem"><span>01</span>Medlem</a>
-    <a href="#hjalpreda"><span>02</span>Hjälpreda</a>
-    <a href="#advisor"><span>03</span>Advisor</a>
-    <a href="#utveckling"><span>04</span>Utveckling</a>
-    <a href="#darkhorse"><span>05</span>Darkhorse</a>
-    <a href="#nykomling"><span>06</span>Nykomling</a>
-    <a href="#projekt"><span>07</span>Projekt</a>
-    <a href="#gubben"><span>08</span>Gubben i lådan</a>
-  </nav>
-
+  <div class="kats">
   <section class="kat" id="medlem" aria-labelledby="medlem-h">
-    <div class="kh">
-      <span class="kn">01</span>
-      <div>
-        <h2 id="medlem-h">Medlem</h2>
-        <p class="kd">Personen som gjort mest för andra i communityn i år.</p>
-      </div>
-    </div>
+    <div class="kh"><span class="g" aria-hidden="true" style="--n:6;--d:1.92s"><span><b>✦</b><b>✧</b><b>✶</b><b>✷</b><b>✸</b><b>✹</b></span></span><span class="kn">01</span><h2 id="medlem-h">Medlem</h2></div>
+    <p class="kd">Personen som gjort mest för andra i communityn i år.</p>
     <ul class="noms">
       <li class="nom" id="medlem-frasse">
         <a class="nn" href="#medlem-frasse" aria-label="Länk till frasse i Medlem">frasse</a>
-        <a class="vbtn" href="https://discord.gg/ZbV4qB34um" rel="noopener" data-kategori="medlem"><svg viewBox="0 0 127 96"><path d="M107.7 8.07A105.15 105.15 0 0 0 81.47 0a72.06 72.06 0 0 0-3.36 6.83 97.68 97.68 0 0 0-29.11 0A72.37 72.37 0 0 0 45.64 0a105.89 105.89 0 0 0-26.25 8.09C2.79 32.65-1.71 56.6.54 80.21a105.73 105.73 0 0 0 32.17 16.15 77.7 77.7 0 0 0 6.89-11.11 68.42 68.42 0 0 1-10.85-5.18c.91-.66 1.8-1.34 2.66-2a75.57 75.57 0 0 0 64.32 0c.87.71 1.76 1.39 2.66 2a68.68 68.68 0 0 1-10.87 5.19 77 77 0 0 0 6.89 11.1 105.25 105.25 0 0 0 32.19-16.14c2.64-27.38-4.51-51.11-18.9-72.15ZM42.45 65.69C36.18 65.69 31 60 31 53s5-12.74 11.43-12.74S54 46 53.89 53s-5.05 12.69-11.44 12.69Zm42.24 0C78.41 65.69 73.25 60 73.25 53s5-12.74 11.44-12.74S96.23 46 96.12 53s-5.04 12.69-11.43 12.69Z"/></svg><span>Rösta</span><i aria-hidden="true">→</i></a>
+        <a class="vbtn" href="https://discord.gg/ZbV4qB34um" rel="noopener" data-kategori="medlem" aria-label="Rösta på frasse i Discord"><svg viewBox="0 0 127 96"><path d="M107.7 8.07A105.15 105.15 0 0 0 81.47 0a72.06 72.06 0 0 0-3.36 6.83 97.68 97.68 0 0 0-29.11 0A72.37 72.37 0 0 0 45.64 0a105.89 105.89 0 0 0-26.25 8.09C2.79 32.65-1.71 56.6.54 80.21a105.73 105.73 0 0 0 32.17 16.15 77.7 77.7 0 0 0 6.89-11.11 68.42 68.42 0 0 1-10.85-5.18c.91-.66 1.8-1.34 2.66-2a75.57 75.57 0 0 0 64.32 0c.87.71 1.76 1.39 2.66 2a68.68 68.68 0 0 1-10.87 5.19 77 77 0 0 0 6.89 11.1 105.25 105.25 0 0 0 32.19-16.14c2.64-27.38-4.51-51.11-18.9-72.15ZM42.45 65.69C36.18 65.69 31 60 31 53s5-12.74 11.43-12.74S54 46 53.89 53s-5.05 12.69-11.44 12.69Zm42.24 0C78.41 65.69 73.25 60 73.25 53s5-12.74 11.44-12.74S96.23 46 96.12 53s-5.04 12.69-11.43 12.69Z"/></svg>Rösta</a>
       </li>
       <li class="nom" id="medlem-jaw-b">
         <a class="nn" href="#medlem-jaw-b" aria-label="Länk till Jaw_b i Medlem">Jaw_b</a>
-        <a class="vbtn" href="https://discord.gg/ZbV4qB34um" rel="noopener" data-kategori="medlem"><svg viewBox="0 0 127 96"><path d="M107.7 8.07A105.15 105.15 0 0 0 81.47 0a72.06 72.06 0 0 0-3.36 6.83 97.68 97.68 0 0 0-29.11 0A72.37 72.37 0 0 0 45.64 0a105.89 105.89 0 0 0-26.25 8.09C2.79 32.65-1.71 56.6.54 80.21a105.73 105.73 0 0 0 32.17 16.15 77.7 77.7 0 0 0 6.89-11.11 68.42 68.42 0 0 1-10.85-5.18c.91-.66 1.8-1.34 2.66-2a75.57 75.57 0 0 0 64.32 0c.87.71 1.76 1.39 2.66 2a68.68 68.68 0 0 1-10.87 5.19 77 77 0 0 0 6.89 11.1 105.25 105.25 0 0 0 32.19-16.14c2.64-27.38-4.51-51.11-18.9-72.15ZM42.45 65.69C36.18 65.69 31 60 31 53s5-12.74 11.43-12.74S54 46 53.89 53s-5.05 12.69-11.44 12.69Zm42.24 0C78.41 65.69 73.25 60 73.25 53s5-12.74 11.44-12.74S96.23 46 96.12 53s-5.04 12.69-11.43 12.69Z"/></svg><span>Rösta</span><i aria-hidden="true">→</i></a>
+        <a class="vbtn" href="https://discord.gg/ZbV4qB34um" rel="noopener" data-kategori="medlem" aria-label="Rösta på Jaw_b i Discord"><svg viewBox="0 0 127 96"><path d="M107.7 8.07A105.15 105.15 0 0 0 81.47 0a72.06 72.06 0 0 0-3.36 6.83 97.68 97.68 0 0 0-29.11 0A72.37 72.37 0 0 0 45.64 0a105.89 105.89 0 0 0-26.25 8.09C2.79 32.65-1.71 56.6.54 80.21a105.73 105.73 0 0 0 32.17 16.15 77.7 77.7 0 0 0 6.89-11.11 68.42 68.42 0 0 1-10.85-5.18c.91-.66 1.8-1.34 2.66-2a75.57 75.57 0 0 0 64.32 0c.87.71 1.76 1.39 2.66 2a68.68 68.68 0 0 1-10.87 5.19 77 77 0 0 0 6.89 11.1 105.25 105.25 0 0 0 32.19-16.14c2.64-27.38-4.51-51.11-18.9-72.15ZM42.45 65.69C36.18 65.69 31 60 31 53s5-12.74 11.43-12.74S54 46 53.89 53s-5.05 12.69-11.44 12.69Zm42.24 0C78.41 65.69 73.25 60 73.25 53s5-12.74 11.44-12.74S96.23 46 96.12 53s-5.04 12.69-11.43 12.69Z"/></svg>Rösta</a>
       </li>
       <li class="nom" id="medlem-mr-smith">
         <a class="nn" href="#medlem-mr-smith" aria-label="Länk till mr.smith i Medlem">mr.smith</a>
-        <a class="vbtn" href="https://discord.gg/ZbV4qB34um" rel="noopener" data-kategori="medlem"><svg viewBox="0 0 127 96"><path d="M107.7 8.07A105.15 105.15 0 0 0 81.47 0a72.06 72.06 0 0 0-3.36 6.83 97.68 97.68 0 0 0-29.11 0A72.37 72.37 0 0 0 45.64 0a105.89 105.89 0 0 0-26.25 8.09C2.79 32.65-1.71 56.6.54 80.21a105.73 105.73 0 0 0 32.17 16.15 77.7 77.7 0 0 0 6.89-11.11 68.42 68.42 0 0 1-10.85-5.18c.91-.66 1.8-1.34 2.66-2a75.57 75.57 0 0 0 64.32 0c.87.71 1.76 1.39 2.66 2a68.68 68.68 0 0 1-10.87 5.19 77 77 0 0 0 6.89 11.1 105.25 105.25 0 0 0 32.19-16.14c2.64-27.38-4.51-51.11-18.9-72.15ZM42.45 65.69C36.18 65.69 31 60 31 53s5-12.74 11.43-12.74S54 46 53.89 53s-5.05 12.69-11.44 12.69Zm42.24 0C78.41 65.69 73.25 60 73.25 53s5-12.74 11.44-12.74S96.23 46 96.12 53s-5.04 12.69-11.43 12.69Z"/></svg><span>Rösta</span><i aria-hidden="true">→</i></a>
+        <a class="vbtn" href="https://discord.gg/ZbV4qB34um" rel="noopener" data-kategori="medlem" aria-label="Rösta på mr.smith i Discord"><svg viewBox="0 0 127 96"><path d="M107.7 8.07A105.15 105.15 0 0 0 81.47 0a72.06 72.06 0 0 0-3.36 6.83 97.68 97.68 0 0 0-29.11 0A72.37 72.37 0 0 0 45.64 0a105.89 105.89 0 0 0-26.25 8.09C2.79 32.65-1.71 56.6.54 80.21a105.73 105.73 0 0 0 32.17 16.15 77.7 77.7 0 0 0 6.89-11.11 68.42 68.42 0 0 1-10.85-5.18c.91-.66 1.8-1.34 2.66-2a75.57 75.57 0 0 0 64.32 0c.87.71 1.76 1.39 2.66 2a68.68 68.68 0 0 1-10.87 5.19 77 77 0 0 0 6.89 11.1 105.25 105.25 0 0 0 32.19-16.14c2.64-27.38-4.51-51.11-18.9-72.15ZM42.45 65.69C36.18 65.69 31 60 31 53s5-12.74 11.43-12.74S54 46 53.89 53s-5.05 12.69-11.44 12.69Zm42.24 0C78.41 65.69 73.25 60 73.25 53s5-12.74 11.44-12.74S96.23 46 96.12 53s-5.04 12.69-11.43 12.69Z"/></svg>Rösta</a>
       </li>
       <li class="nom" id="medlem-x3r081">
         <a class="nn" href="#medlem-x3r081" aria-label="Länk till x3r081 i Medlem">x3r081</a>
-        <a class="vbtn" href="https://discord.gg/ZbV4qB34um" rel="noopener" data-kategori="medlem"><svg viewBox="0 0 127 96"><path d="M107.7 8.07A105.15 105.15 0 0 0 81.47 0a72.06 72.06 0 0 0-3.36 6.83 97.68 97.68 0 0 0-29.11 0A72.37 72.37 0 0 0 45.64 0a105.89 105.89 0 0 0-26.25 8.09C2.79 32.65-1.71 56.6.54 80.21a105.73 105.73 0 0 0 32.17 16.15 77.7 77.7 0 0 0 6.89-11.11 68.42 68.42 0 0 1-10.85-5.18c.91-.66 1.8-1.34 2.66-2a75.57 75.57 0 0 0 64.32 0c.87.71 1.76 1.39 2.66 2a68.68 68.68 0 0 1-10.87 5.19 77 77 0 0 0 6.89 11.1 105.25 105.25 0 0 0 32.19-16.14c2.64-27.38-4.51-51.11-18.9-72.15ZM42.45 65.69C36.18 65.69 31 60 31 53s5-12.74 11.43-12.74S54 46 53.89 53s-5.05 12.69-11.44 12.69Zm42.24 0C78.41 65.69 73.25 60 73.25 53s5-12.74 11.44-12.74S96.23 46 96.12 53s-5.04 12.69-11.43 12.69Z"/></svg><span>Rösta</span><i aria-hidden="true">→</i></a>
+        <a class="vbtn" href="https://discord.gg/ZbV4qB34um" rel="noopener" data-kategori="medlem" aria-label="Rösta på x3r081 i Discord"><svg viewBox="0 0 127 96"><path d="M107.7 8.07A105.15 105.15 0 0 0 81.47 0a72.06 72.06 0 0 0-3.36 6.83 97.68 97.68 0 0 0-29.11 0A72.37 72.37 0 0 0 45.64 0a105.89 105.89 0 0 0-26.25 8.09C2.79 32.65-1.71 56.6.54 80.21a105.73 105.73 0 0 0 32.17 16.15 77.7 77.7 0 0 0 6.89-11.11 68.42 68.42 0 0 1-10.85-5.18c.91-.66 1.8-1.34 2.66-2a75.57 75.57 0 0 0 64.32 0c.87.71 1.76 1.39 2.66 2a68.68 68.68 0 0 1-10.87 5.19 77 77 0 0 0 6.89 11.1 105.25 105.25 0 0 0 32.19-16.14c2.64-27.38-4.51-51.11-18.9-72.15ZM42.45 65.69C36.18 65.69 31 60 31 53s5-12.74 11.43-12.74S54 46 53.89 53s-5.05 12.69-11.44 12.69Zm42.24 0C78.41 65.69 73.25 60 73.25 53s5-12.74 11.44-12.74S96.23 46 96.12 53s-5.04 12.69-11.43 12.69Z"/></svg>Rösta</a>
       </li>
     </ul>
   </section>
   <section class="kat" id="hjalpreda" aria-labelledby="hjalpreda-h">
-    <div class="kh">
-      <span class="kn">02</span>
-      <div>
-        <h2 id="hjalpreda-h">Hjälpreda</h2>
-        <p class="kd">Den som oftast hjälper till när någon kör fast.</p>
-      </div>
-    </div>
+    <div class="kh"><span class="g" aria-hidden="true" style="--n:4;--d:1.28s"><span><b>◐</b><b>◓</b><b>◑</b><b>◒</b></span></span><span class="kn">02</span><h2 id="hjalpreda-h">Hjälpreda</h2></div>
+    <p class="kd">Den som oftast hjälper till när någon kör fast.</p>
     <ul class="noms">
       <li class="nom" id="hjalpreda-jaw-b">
         <a class="nn" href="#hjalpreda-jaw-b" aria-label="Länk till Jaw_b i Hjälpreda">Jaw_b</a>
-        <a class="vbtn" href="https://discord.gg/ZbV4qB34um" rel="noopener" data-kategori="hjalpreda"><svg viewBox="0 0 127 96"><path d="M107.7 8.07A105.15 105.15 0 0 0 81.47 0a72.06 72.06 0 0 0-3.36 6.83 97.68 97.68 0 0 0-29.11 0A72.37 72.37 0 0 0 45.64 0a105.89 105.89 0 0 0-26.25 8.09C2.79 32.65-1.71 56.6.54 80.21a105.73 105.73 0 0 0 32.17 16.15 77.7 77.7 0 0 0 6.89-11.11 68.42 68.42 0 0 1-10.85-5.18c.91-.66 1.8-1.34 2.66-2a75.57 75.57 0 0 0 64.32 0c.87.71 1.76 1.39 2.66 2a68.68 68.68 0 0 1-10.87 5.19 77 77 0 0 0 6.89 11.1 105.25 105.25 0 0 0 32.19-16.14c2.64-27.38-4.51-51.11-18.9-72.15ZM42.45 65.69C36.18 65.69 31 60 31 53s5-12.74 11.43-12.74S54 46 53.89 53s-5.05 12.69-11.44 12.69Zm42.24 0C78.41 65.69 73.25 60 73.25 53s5-12.74 11.44-12.74S96.23 46 96.12 53s-5.04 12.69-11.43 12.69Z"/></svg><span>Rösta</span><i aria-hidden="true">→</i></a>
+        <a class="vbtn" href="https://discord.gg/ZbV4qB34um" rel="noopener" data-kategori="hjalpreda" aria-label="Rösta på Jaw_b i Discord"><svg viewBox="0 0 127 96"><path d="M107.7 8.07A105.15 105.15 0 0 0 81.47 0a72.06 72.06 0 0 0-3.36 6.83 97.68 97.68 0 0 0-29.11 0A72.37 72.37 0 0 0 45.64 0a105.89 105.89 0 0 0-26.25 8.09C2.79 32.65-1.71 56.6.54 80.21a105.73 105.73 0 0 0 32.17 16.15 77.7 77.7 0 0 0 6.89-11.11 68.42 68.42 0 0 1-10.85-5.18c.91-.66 1.8-1.34 2.66-2a75.57 75.57 0 0 0 64.32 0c.87.71 1.76 1.39 2.66 2a68.68 68.68 0 0 1-10.87 5.19 77 77 0 0 0 6.89 11.1 105.25 105.25 0 0 0 32.19-16.14c2.64-27.38-4.51-51.11-18.9-72.15ZM42.45 65.69C36.18 65.69 31 60 31 53s5-12.74 11.43-12.74S54 46 53.89 53s-5.05 12.69-11.44 12.69Zm42.24 0C78.41 65.69 73.25 60 73.25 53s5-12.74 11.44-12.74S96.23 46 96.12 53s-5.04 12.69-11.43 12.69Z"/></svg>Rösta</a>
       </li>
       <li class="nom" id="hjalpreda-frasse">
         <a class="nn" href="#hjalpreda-frasse" aria-label="Länk till frasse i Hjälpreda">frasse</a>
-        <a class="vbtn" href="https://discord.gg/ZbV4qB34um" rel="noopener" data-kategori="hjalpreda"><svg viewBox="0 0 127 96"><path d="M107.7 8.07A105.15 105.15 0 0 0 81.47 0a72.06 72.06 0 0 0-3.36 6.83 97.68 97.68 0 0 0-29.11 0A72.37 72.37 0 0 0 45.64 0a105.89 105.89 0 0 0-26.25 8.09C2.79 32.65-1.71 56.6.54 80.21a105.73 105.73 0 0 0 32.17 16.15 77.7 77.7 0 0 0 6.89-11.11 68.42 68.42 0 0 1-10.85-5.18c.91-.66 1.8-1.34 2.66-2a75.57 75.57 0 0 0 64.32 0c.87.71 1.76 1.39 2.66 2a68.68 68.68 0 0 1-10.87 5.19 77 77 0 0 0 6.89 11.1 105.25 105.25 0 0 0 32.19-16.14c2.64-27.38-4.51-51.11-18.9-72.15ZM42.45 65.69C36.18 65.69 31 60 31 53s5-12.74 11.43-12.74S54 46 53.89 53s-5.05 12.69-11.44 12.69Zm42.24 0C78.41 65.69 73.25 60 73.25 53s5-12.74 11.44-12.74S96.23 46 96.12 53s-5.04 12.69-11.43 12.69Z"/></svg><span>Rösta</span><i aria-hidden="true">→</i></a>
+        <a class="vbtn" href="https://discord.gg/ZbV4qB34um" rel="noopener" data-kategori="hjalpreda" aria-label="Rösta på frasse i Discord"><svg viewBox="0 0 127 96"><path d="M107.7 8.07A105.15 105.15 0 0 0 81.47 0a72.06 72.06 0 0 0-3.36 6.83 97.68 97.68 0 0 0-29.11 0A72.37 72.37 0 0 0 45.64 0a105.89 105.89 0 0 0-26.25 8.09C2.79 32.65-1.71 56.6.54 80.21a105.73 105.73 0 0 0 32.17 16.15 77.7 77.7 0 0 0 6.89-11.11 68.42 68.42 0 0 1-10.85-5.18c.91-.66 1.8-1.34 2.66-2a75.57 75.57 0 0 0 64.32 0c.87.71 1.76 1.39 2.66 2a68.68 68.68 0 0 1-10.87 5.19 77 77 0 0 0 6.89 11.1 105.25 105.25 0 0 0 32.19-16.14c2.64-27.38-4.51-51.11-18.9-72.15ZM42.45 65.69C36.18 65.69 31 60 31 53s5-12.74 11.43-12.74S54 46 53.89 53s-5.05 12.69-11.44 12.69Zm42.24 0C78.41 65.69 73.25 60 73.25 53s5-12.74 11.44-12.74S96.23 46 96.12 53s-5.04 12.69-11.43 12.69Z"/></svg>Rösta</a>
       </li>
       <li class="nom" id="hjalpreda-nomadswe">
         <a class="nn" href="#hjalpreda-nomadswe" aria-label="Länk till nomadSWE i Hjälpreda">nomadSWE</a>
-        <a class="vbtn" href="https://discord.gg/ZbV4qB34um" rel="noopener" data-kategori="hjalpreda"><svg viewBox="0 0 127 96"><path d="M107.7 8.07A105.15 105.15 0 0 0 81.47 0a72.06 72.06 0 0 0-3.36 6.83 97.68 97.68 0 0 0-29.11 0A72.37 72.37 0 0 0 45.64 0a105.89 105.89 0 0 0-26.25 8.09C2.79 32.65-1.71 56.6.54 80.21a105.73 105.73 0 0 0 32.17 16.15 77.7 77.7 0 0 0 6.89-11.11 68.42 68.42 0 0 1-10.85-5.18c.91-.66 1.8-1.34 2.66-2a75.57 75.57 0 0 0 64.32 0c.87.71 1.76 1.39 2.66 2a68.68 68.68 0 0 1-10.87 5.19 77 77 0 0 0 6.89 11.1 105.25 105.25 0 0 0 32.19-16.14c2.64-27.38-4.51-51.11-18.9-72.15ZM42.45 65.69C36.18 65.69 31 60 31 53s5-12.74 11.43-12.74S54 46 53.89 53s-5.05 12.69-11.44 12.69Zm42.24 0C78.41 65.69 73.25 60 73.25 53s5-12.74 11.44-12.74S96.23 46 96.12 53s-5.04 12.69-11.43 12.69Z"/></svg><span>Rösta</span><i aria-hidden="true">→</i></a>
+        <a class="vbtn" href="https://discord.gg/ZbV4qB34um" rel="noopener" data-kategori="hjalpreda" aria-label="Rösta på nomadSWE i Discord"><svg viewBox="0 0 127 96"><path d="M107.7 8.07A105.15 105.15 0 0 0 81.47 0a72.06 72.06 0 0 0-3.36 6.83 97.68 97.68 0 0 0-29.11 0A72.37 72.37 0 0 0 45.64 0a105.89 105.89 0 0 0-26.25 8.09C2.79 32.65-1.71 56.6.54 80.21a105.73 105.73 0 0 0 32.17 16.15 77.7 77.7 0 0 0 6.89-11.11 68.42 68.42 0 0 1-10.85-5.18c.91-.66 1.8-1.34 2.66-2a75.57 75.57 0 0 0 64.32 0c.87.71 1.76 1.39 2.66 2a68.68 68.68 0 0 1-10.87 5.19 77 77 0 0 0 6.89 11.1 105.25 105.25 0 0 0 32.19-16.14c2.64-27.38-4.51-51.11-18.9-72.15ZM42.45 65.69C36.18 65.69 31 60 31 53s5-12.74 11.43-12.74S54 46 53.89 53s-5.05 12.69-11.44 12.69Zm42.24 0C78.41 65.69 73.25 60 73.25 53s5-12.74 11.44-12.74S96.23 46 96.12 53s-5.04 12.69-11.43 12.69Z"/></svg>Rösta</a>
       </li>
       <li class="nom" id="hjalpreda-x3r081">
         <a class="nn" href="#hjalpreda-x3r081" aria-label="Länk till x3r081 i Hjälpreda">x3r081</a>
-        <a class="vbtn" href="https://discord.gg/ZbV4qB34um" rel="noopener" data-kategori="hjalpreda"><svg viewBox="0 0 127 96"><path d="M107.7 8.07A105.15 105.15 0 0 0 81.47 0a72.06 72.06 0 0 0-3.36 6.83 97.68 97.68 0 0 0-29.11 0A72.37 72.37 0 0 0 45.64 0a105.89 105.89 0 0 0-26.25 8.09C2.79 32.65-1.71 56.6.54 80.21a105.73 105.73 0 0 0 32.17 16.15 77.7 77.7 0 0 0 6.89-11.11 68.42 68.42 0 0 1-10.85-5.18c.91-.66 1.8-1.34 2.66-2a75.57 75.57 0 0 0 64.32 0c.87.71 1.76 1.39 2.66 2a68.68 68.68 0 0 1-10.87 5.19 77 77 0 0 0 6.89 11.1 105.25 105.25 0 0 0 32.19-16.14c2.64-27.38-4.51-51.11-18.9-72.15ZM42.45 65.69C36.18 65.69 31 60 31 53s5-12.74 11.43-12.74S54 46 53.89 53s-5.05 12.69-11.44 12.69Zm42.24 0C78.41 65.69 73.25 60 73.25 53s5-12.74 11.44-12.74S96.23 46 96.12 53s-5.04 12.69-11.43 12.69Z"/></svg><span>Rösta</span><i aria-hidden="true">→</i></a>
+        <a class="vbtn" href="https://discord.gg/ZbV4qB34um" rel="noopener" data-kategori="hjalpreda" aria-label="Rösta på x3r081 i Discord"><svg viewBox="0 0 127 96"><path d="M107.7 8.07A105.15 105.15 0 0 0 81.47 0a72.06 72.06 0 0 0-3.36 6.83 97.68 97.68 0 0 0-29.11 0A72.37 72.37 0 0 0 45.64 0a105.89 105.89 0 0 0-26.25 8.09C2.79 32.65-1.71 56.6.54 80.21a105.73 105.73 0 0 0 32.17 16.15 77.7 77.7 0 0 0 6.89-11.11 68.42 68.42 0 0 1-10.85-5.18c.91-.66 1.8-1.34 2.66-2a75.57 75.57 0 0 0 64.32 0c.87.71 1.76 1.39 2.66 2a68.68 68.68 0 0 1-10.87 5.19 77 77 0 0 0 6.89 11.1 105.25 105.25 0 0 0 32.19-16.14c2.64-27.38-4.51-51.11-18.9-72.15ZM42.45 65.69C36.18 65.69 31 60 31 53s5-12.74 11.43-12.74S54 46 53.89 53s-5.05 12.69-11.44 12.69Zm42.24 0C78.41 65.69 73.25 60 73.25 53s5-12.74 11.44-12.74S96.23 46 96.12 53s-5.04 12.69-11.43 12.69Z"/></svg>Rösta</a>
       </li>
     </ul>
   </section>
   <section class="kat" id="advisor" aria-labelledby="advisor-h">
-    <div class="kh">
-      <span class="kn">03</span>
-      <div>
-        <h2 id="advisor-h">Advisor</h2>
-        <p class="kd">Personen vars råd räddade någon annans projekt.</p>
-      </div>
-    </div>
+    <div class="kh"><span class="g" aria-hidden="true" style="--n:4;--d:1.28s"><span><b>◜</b><b>◝</b><b>◞</b><b>◟</b></span></span><span class="kn">03</span><h2 id="advisor-h">Advisor</h2></div>
+    <p class="kd">Personen vars råd räddade någon annans projekt.</p>
     <ul class="noms">
       <li class="nom" id="advisor-hannes">
         <a class="nn" href="#advisor-hannes" aria-label="Länk till hannes i Advisor">hannes</a>
-        <a class="vbtn" href="https://discord.gg/ZbV4qB34um" rel="noopener" data-kategori="advisor"><svg viewBox="0 0 127 96"><path d="M107.7 8.07A105.15 105.15 0 0 0 81.47 0a72.06 72.06 0 0 0-3.36 6.83 97.68 97.68 0 0 0-29.11 0A72.37 72.37 0 0 0 45.64 0a105.89 105.89 0 0 0-26.25 8.09C2.79 32.65-1.71 56.6.54 80.21a105.73 105.73 0 0 0 32.17 16.15 77.7 77.7 0 0 0 6.89-11.11 68.42 68.42 0 0 1-10.85-5.18c.91-.66 1.8-1.34 2.66-2a75.57 75.57 0 0 0 64.32 0c.87.71 1.76 1.39 2.66 2a68.68 68.68 0 0 1-10.87 5.19 77 77 0 0 0 6.89 11.1 105.25 105.25 0 0 0 32.19-16.14c2.64-27.38-4.51-51.11-18.9-72.15ZM42.45 65.69C36.18 65.69 31 60 31 53s5-12.74 11.43-12.74S54 46 53.89 53s-5.05 12.69-11.44 12.69Zm42.24 0C78.41 65.69 73.25 60 73.25 53s5-12.74 11.44-12.74S96.23 46 96.12 53s-5.04 12.69-11.43 12.69Z"/></svg><span>Rösta</span><i aria-hidden="true">→</i></a>
+        <a class="vbtn" href="https://discord.gg/ZbV4qB34um" rel="noopener" data-kategori="advisor" aria-label="Rösta på hannes i Discord"><svg viewBox="0 0 127 96"><path d="M107.7 8.07A105.15 105.15 0 0 0 81.47 0a72.06 72.06 0 0 0-3.36 6.83 97.68 97.68 0 0 0-29.11 0A72.37 72.37 0 0 0 45.64 0a105.89 105.89 0 0 0-26.25 8.09C2.79 32.65-1.71 56.6.54 80.21a105.73 105.73 0 0 0 32.17 16.15 77.7 77.7 0 0 0 6.89-11.11 68.42 68.42 0 0 1-10.85-5.18c.91-.66 1.8-1.34 2.66-2a75.57 75.57 0 0 0 64.32 0c.87.71 1.76 1.39 2.66 2a68.68 68.68 0 0 1-10.87 5.19 77 77 0 0 0 6.89 11.1 105.25 105.25 0 0 0 32.19-16.14c2.64-27.38-4.51-51.11-18.9-72.15ZM42.45 65.69C36.18 65.69 31 60 31 53s5-12.74 11.43-12.74S54 46 53.89 53s-5.05 12.69-11.44 12.69Zm42.24 0C78.41 65.69 73.25 60 73.25 53s5-12.74 11.44-12.74S96.23 46 96.12 53s-5.04 12.69-11.43 12.69Z"/></svg>Rösta</a>
       </li>
       <li class="nom" id="advisor-whiterhino">
         <a class="nn" href="#advisor-whiterhino" aria-label="Länk till WhiteRhino i Advisor">WhiteRhino</a>
-        <a class="vbtn" href="https://discord.gg/ZbV4qB34um" rel="noopener" data-kategori="advisor"><svg viewBox="0 0 127 96"><path d="M107.7 8.07A105.15 105.15 0 0 0 81.47 0a72.06 72.06 0 0 0-3.36 6.83 97.68 97.68 0 0 0-29.11 0A72.37 72.37 0 0 0 45.64 0a105.89 105.89 0 0 0-26.25 8.09C2.79 32.65-1.71 56.6.54 80.21a105.73 105.73 0 0 0 32.17 16.15 77.7 77.7 0 0 0 6.89-11.11 68.42 68.42 0 0 1-10.85-5.18c.91-.66 1.8-1.34 2.66-2a75.57 75.57 0 0 0 64.32 0c.87.71 1.76 1.39 2.66 2a68.68 68.68 0 0 1-10.87 5.19 77 77 0 0 0 6.89 11.1 105.25 105.25 0 0 0 32.19-16.14c2.64-27.38-4.51-51.11-18.9-72.15ZM42.45 65.69C36.18 65.69 31 60 31 53s5-12.74 11.43-12.74S54 46 53.89 53s-5.05 12.69-11.44 12.69Zm42.24 0C78.41 65.69 73.25 60 73.25 53s5-12.74 11.44-12.74S96.23 46 96.12 53s-5.04 12.69-11.43 12.69Z"/></svg><span>Rösta</span><i aria-hidden="true">→</i></a>
+        <a class="vbtn" href="https://discord.gg/ZbV4qB34um" rel="noopener" data-kategori="advisor" aria-label="Rösta på WhiteRhino i Discord"><svg viewBox="0 0 127 96"><path d="M107.7 8.07A105.15 105.15 0 0 0 81.47 0a72.06 72.06 0 0 0-3.36 6.83 97.68 97.68 0 0 0-29.11 0A72.37 72.37 0 0 0 45.64 0a105.89 105.89 0 0 0-26.25 8.09C2.79 32.65-1.71 56.6.54 80.21a105.73 105.73 0 0 0 32.17 16.15 77.7 77.7 0 0 0 6.89-11.11 68.42 68.42 0 0 1-10.85-5.18c.91-.66 1.8-1.34 2.66-2a75.57 75.57 0 0 0 64.32 0c.87.71 1.76 1.39 2.66 2a68.68 68.68 0 0 1-10.87 5.19 77 77 0 0 0 6.89 11.1 105.25 105.25 0 0 0 32.19-16.14c2.64-27.38-4.51-51.11-18.9-72.15ZM42.45 65.69C36.18 65.69 31 60 31 53s5-12.74 11.43-12.74S54 46 53.89 53s-5.05 12.69-11.44 12.69Zm42.24 0C78.41 65.69 73.25 60 73.25 53s5-12.74 11.44-12.74S96.23 46 96.12 53s-5.04 12.69-11.43 12.69Z"/></svg>Rösta</a>
       </li>
       <li class="nom" id="advisor-wezter">
         <a class="nn" href="#advisor-wezter" aria-label="Länk till wezter i Advisor">wezter</a>
-        <a class="vbtn" href="https://discord.gg/ZbV4qB34um" rel="noopener" data-kategori="advisor"><svg viewBox="0 0 127 96"><path d="M107.7 8.07A105.15 105.15 0 0 0 81.47 0a72.06 72.06 0 0 0-3.36 6.83 97.68 97.68 0 0 0-29.11 0A72.37 72.37 0 0 0 45.64 0a105.89 105.89 0 0 0-26.25 8.09C2.79 32.65-1.71 56.6.54 80.21a105.73 105.73 0 0 0 32.17 16.15 77.7 77.7 0 0 0 6.89-11.11 68.42 68.42 0 0 1-10.85-5.18c.91-.66 1.8-1.34 2.66-2a75.57 75.57 0 0 0 64.32 0c.87.71 1.76 1.39 2.66 2a68.68 68.68 0 0 1-10.87 5.19 77 77 0 0 0 6.89 11.1 105.25 105.25 0 0 0 32.19-16.14c2.64-27.38-4.51-51.11-18.9-72.15ZM42.45 65.69C36.18 65.69 31 60 31 53s5-12.74 11.43-12.74S54 46 53.89 53s-5.05 12.69-11.44 12.69Zm42.24 0C78.41 65.69 73.25 60 73.25 53s5-12.74 11.44-12.74S96.23 46 96.12 53s-5.04 12.69-11.43 12.69Z"/></svg><span>Rösta</span><i aria-hidden="true">→</i></a>
+        <a class="vbtn" href="https://discord.gg/ZbV4qB34um" rel="noopener" data-kategori="advisor" aria-label="Rösta på wezter i Discord"><svg viewBox="0 0 127 96"><path d="M107.7 8.07A105.15 105.15 0 0 0 81.47 0a72.06 72.06 0 0 0-3.36 6.83 97.68 97.68 0 0 0-29.11 0A72.37 72.37 0 0 0 45.64 0a105.89 105.89 0 0 0-26.25 8.09C2.79 32.65-1.71 56.6.54 80.21a105.73 105.73 0 0 0 32.17 16.15 77.7 77.7 0 0 0 6.89-11.11 68.42 68.42 0 0 1-10.85-5.18c.91-.66 1.8-1.34 2.66-2a75.57 75.57 0 0 0 64.32 0c.87.71 1.76 1.39 2.66 2a68.68 68.68 0 0 1-10.87 5.19 77 77 0 0 0 6.89 11.1 105.25 105.25 0 0 0 32.19-16.14c2.64-27.38-4.51-51.11-18.9-72.15ZM42.45 65.69C36.18 65.69 31 60 31 53s5-12.74 11.43-12.74S54 46 53.89 53s-5.05 12.69-11.44 12.69Zm42.24 0C78.41 65.69 73.25 60 73.25 53s5-12.74 11.44-12.74S96.23 46 96.12 53s-5.04 12.69-11.43 12.69Z"/></svg>Rösta</a>
       </li>
       <li class="nom" id="advisor-nomadswe">
         <a class="nn" href="#advisor-nomadswe" aria-label="Länk till nomadSWE i Advisor">nomadSWE</a>
-        <a class="vbtn" href="https://discord.gg/ZbV4qB34um" rel="noopener" data-kategori="advisor"><svg viewBox="0 0 127 96"><path d="M107.7 8.07A105.15 105.15 0 0 0 81.47 0a72.06 72.06 0 0 0-3.36 6.83 97.68 97.68 0 0 0-29.11 0A72.37 72.37 0 0 0 45.64 0a105.89 105.89 0 0 0-26.25 8.09C2.79 32.65-1.71 56.6.54 80.21a105.73 105.73 0 0 0 32.17 16.15 77.7 77.7 0 0 0 6.89-11.11 68.42 68.42 0 0 1-10.85-5.18c.91-.66 1.8-1.34 2.66-2a75.57 75.57 0 0 0 64.32 0c.87.71 1.76 1.39 2.66 2a68.68 68.68 0 0 1-10.87 5.19 77 77 0 0 0 6.89 11.1 105.25 105.25 0 0 0 32.19-16.14c2.64-27.38-4.51-51.11-18.9-72.15ZM42.45 65.69C36.18 65.69 31 60 31 53s5-12.74 11.43-12.74S54 46 53.89 53s-5.05 12.69-11.44 12.69Zm42.24 0C78.41 65.69 73.25 60 73.25 53s5-12.74 11.44-12.74S96.23 46 96.12 53s-5.04 12.69-11.43 12.69Z"/></svg><span>Rösta</span><i aria-hidden="true">→</i></a>
+        <a class="vbtn" href="https://discord.gg/ZbV4qB34um" rel="noopener" data-kategori="advisor" aria-label="Rösta på nomadSWE i Discord"><svg viewBox="0 0 127 96"><path d="M107.7 8.07A105.15 105.15 0 0 0 81.47 0a72.06 72.06 0 0 0-3.36 6.83 97.68 97.68 0 0 0-29.11 0A72.37 72.37 0 0 0 45.64 0a105.89 105.89 0 0 0-26.25 8.09C2.79 32.65-1.71 56.6.54 80.21a105.73 105.73 0 0 0 32.17 16.15 77.7 77.7 0 0 0 6.89-11.11 68.42 68.42 0 0 1-10.85-5.18c.91-.66 1.8-1.34 2.66-2a75.57 75.57 0 0 0 64.32 0c.87.71 1.76 1.39 2.66 2a68.68 68.68 0 0 1-10.87 5.19 77 77 0 0 0 6.89 11.1 105.25 105.25 0 0 0 32.19-16.14c2.64-27.38-4.51-51.11-18.9-72.15ZM42.45 65.69C36.18 65.69 31 60 31 53s5-12.74 11.43-12.74S54 46 53.89 53s-5.05 12.69-11.44 12.69Zm42.24 0C78.41 65.69 73.25 60 73.25 53s5-12.74 11.44-12.74S96.23 46 96.12 53s-5.04 12.69-11.43 12.69Z"/></svg>Rösta</a>
       </li>
       <li class="nom" id="advisor-jaw-b">
         <a class="nn" href="#advisor-jaw-b" aria-label="Länk till Jaw_b i Advisor">Jaw_b</a>
-        <a class="vbtn" href="https://discord.gg/ZbV4qB34um" rel="noopener" data-kategori="advisor"><svg viewBox="0 0 127 96"><path d="M107.7 8.07A105.15 105.15 0 0 0 81.47 0a72.06 72.06 0 0 0-3.36 6.83 97.68 97.68 0 0 0-29.11 0A72.37 72.37 0 0 0 45.64 0a105.89 105.89 0 0 0-26.25 8.09C2.79 32.65-1.71 56.6.54 80.21a105.73 105.73 0 0 0 32.17 16.15 77.7 77.7 0 0 0 6.89-11.11 68.42 68.42 0 0 1-10.85-5.18c.91-.66 1.8-1.34 2.66-2a75.57 75.57 0 0 0 64.32 0c.87.71 1.76 1.39 2.66 2a68.68 68.68 0 0 1-10.87 5.19 77 77 0 0 0 6.89 11.1 105.25 105.25 0 0 0 32.19-16.14c2.64-27.38-4.51-51.11-18.9-72.15ZM42.45 65.69C36.18 65.69 31 60 31 53s5-12.74 11.43-12.74S54 46 53.89 53s-5.05 12.69-11.44 12.69Zm42.24 0C78.41 65.69 73.25 60 73.25 53s5-12.74 11.44-12.74S96.23 46 96.12 53s-5.04 12.69-11.43 12.69Z"/></svg><span>Rösta</span><i aria-hidden="true">→</i></a>
+        <a class="vbtn" href="https://discord.gg/ZbV4qB34um" rel="noopener" data-kategori="advisor" aria-label="Rösta på Jaw_b i Discord"><svg viewBox="0 0 127 96"><path d="M107.7 8.07A105.15 105.15 0 0 0 81.47 0a72.06 72.06 0 0 0-3.36 6.83 97.68 97.68 0 0 0-29.11 0A72.37 72.37 0 0 0 45.64 0a105.89 105.89 0 0 0-26.25 8.09C2.79 32.65-1.71 56.6.54 80.21a105.73 105.73 0 0 0 32.17 16.15 77.7 77.7 0 0 0 6.89-11.11 68.42 68.42 0 0 1-10.85-5.18c.91-.66 1.8-1.34 2.66-2a75.57 75.57 0 0 0 64.32 0c.87.71 1.76 1.39 2.66 2a68.68 68.68 0 0 1-10.87 5.19 77 77 0 0 0 6.89 11.1 105.25 105.25 0 0 0 32.19-16.14c2.64-27.38-4.51-51.11-18.9-72.15ZM42.45 65.69C36.18 65.69 31 60 31 53s5-12.74 11.43-12.74S54 46 53.89 53s-5.05 12.69-11.44 12.69Zm42.24 0C78.41 65.69 73.25 60 73.25 53s5-12.74 11.44-12.74S96.23 46 96.12 53s-5.04 12.69-11.43 12.69Z"/></svg>Rösta</a>
       </li>
     </ul>
   </section>
   <section class="kat" id="utveckling" aria-labelledby="utveckling-h">
-    <div class="kh">
-      <span class="kn">04</span>
-      <div>
-        <h2 id="utveckling-h">Utveckling</h2>
-        <p class="kd">Den som gått längst i år, från första prompten till något som körs.</p>
-      </div>
-    </div>
+    <div class="kh"><span class="g" aria-hidden="true" style="--n:8;--d:2.56s"><span><b>▁</b><b>▂</b><b>▃</b><b>▄</b><b>▅</b><b>▆</b><b>▇</b><b>█</b></span></span><span class="kn">04</span><h2 id="utveckling-h">Utveckling</h2></div>
+    <p class="kd">Den som gått längst i år, från första prompten till något som körs.</p>
     <ul class="noms">
       <li class="nom" id="utveckling-frasse">
         <a class="nn" href="#utveckling-frasse" aria-label="Länk till frasse i Utveckling">frasse</a>
-        <a class="vbtn" href="https://discord.gg/ZbV4qB34um" rel="noopener" data-kategori="utveckling"><svg viewBox="0 0 127 96"><path d="M107.7 8.07A105.15 105.15 0 0 0 81.47 0a72.06 72.06 0 0 0-3.36 6.83 97.68 97.68 0 0 0-29.11 0A72.37 72.37 0 0 0 45.64 0a105.89 105.89 0 0 0-26.25 8.09C2.79 32.65-1.71 56.6.54 80.21a105.73 105.73 0 0 0 32.17 16.15 77.7 77.7 0 0 0 6.89-11.11 68.42 68.42 0 0 1-10.85-5.18c.91-.66 1.8-1.34 2.66-2a75.57 75.57 0 0 0 64.32 0c.87.71 1.76 1.39 2.66 2a68.68 68.68 0 0 1-10.87 5.19 77 77 0 0 0 6.89 11.1 105.25 105.25 0 0 0 32.19-16.14c2.64-27.38-4.51-51.11-18.9-72.15ZM42.45 65.69C36.18 65.69 31 60 31 53s5-12.74 11.43-12.74S54 46 53.89 53s-5.05 12.69-11.44 12.69Zm42.24 0C78.41 65.69 73.25 60 73.25 53s5-12.74 11.44-12.74S96.23 46 96.12 53s-5.04 12.69-11.43 12.69Z"/></svg><span>Rösta</span><i aria-hidden="true">→</i></a>
+        <a class="vbtn" href="https://discord.gg/ZbV4qB34um" rel="noopener" data-kategori="utveckling" aria-label="Rösta på frasse i Discord"><svg viewBox="0 0 127 96"><path d="M107.7 8.07A105.15 105.15 0 0 0 81.47 0a72.06 72.06 0 0 0-3.36 6.83 97.68 97.68 0 0 0-29.11 0A72.37 72.37 0 0 0 45.64 0a105.89 105.89 0 0 0-26.25 8.09C2.79 32.65-1.71 56.6.54 80.21a105.73 105.73 0 0 0 32.17 16.15 77.7 77.7 0 0 0 6.89-11.11 68.42 68.42 0 0 1-10.85-5.18c.91-.66 1.8-1.34 2.66-2a75.57 75.57 0 0 0 64.32 0c.87.71 1.76 1.39 2.66 2a68.68 68.68 0 0 1-10.87 5.19 77 77 0 0 0 6.89 11.1 105.25 105.25 0 0 0 32.19-16.14c2.64-27.38-4.51-51.11-18.9-72.15ZM42.45 65.69C36.18 65.69 31 60 31 53s5-12.74 11.43-12.74S54 46 53.89 53s-5.05 12.69-11.44 12.69Zm42.24 0C78.41 65.69 73.25 60 73.25 53s5-12.74 11.44-12.74S96.23 46 96.12 53s-5.04 12.69-11.43 12.69Z"/></svg>Rösta</a>
       </li>
       <li class="nom" id="utveckling-bromso">
         <a class="nn" href="#utveckling-bromso" aria-label="Länk till bromso i Utveckling">bromso</a>
-        <a class="vbtn" href="https://discord.gg/ZbV4qB34um" rel="noopener" data-kategori="utveckling"><svg viewBox="0 0 127 96"><path d="M107.7 8.07A105.15 105.15 0 0 0 81.47 0a72.06 72.06 0 0 0-3.36 6.83 97.68 97.68 0 0 0-29.11 0A72.37 72.37 0 0 0 45.64 0a105.89 105.89 0 0 0-26.25 8.09C2.79 32.65-1.71 56.6.54 80.21a105.73 105.73 0 0 0 32.17 16.15 77.7 77.7 0 0 0 6.89-11.11 68.42 68.42 0 0 1-10.85-5.18c.91-.66 1.8-1.34 2.66-2a75.57 75.57 0 0 0 64.32 0c.87.71 1.76 1.39 2.66 2a68.68 68.68 0 0 1-10.87 5.19 77 77 0 0 0 6.89 11.1 105.25 105.25 0 0 0 32.19-16.14c2.64-27.38-4.51-51.11-18.9-72.15ZM42.45 65.69C36.18 65.69 31 60 31 53s5-12.74 11.43-12.74S54 46 53.89 53s-5.05 12.69-11.44 12.69Zm42.24 0C78.41 65.69 73.25 60 73.25 53s5-12.74 11.44-12.74S96.23 46 96.12 53s-5.04 12.69-11.43 12.69Z"/></svg><span>Rösta</span><i aria-hidden="true">→</i></a>
+        <a class="vbtn" href="https://discord.gg/ZbV4qB34um" rel="noopener" data-kategori="utveckling" aria-label="Rösta på bromso i Discord"><svg viewBox="0 0 127 96"><path d="M107.7 8.07A105.15 105.15 0 0 0 81.47 0a72.06 72.06 0 0 0-3.36 6.83 97.68 97.68 0 0 0-29.11 0A72.37 72.37 0 0 0 45.64 0a105.89 105.89 0 0 0-26.25 8.09C2.79 32.65-1.71 56.6.54 80.21a105.73 105.73 0 0 0 32.17 16.15 77.7 77.7 0 0 0 6.89-11.11 68.42 68.42 0 0 1-10.85-5.18c.91-.66 1.8-1.34 2.66-2a75.57 75.57 0 0 0 64.32 0c.87.71 1.76 1.39 2.66 2a68.68 68.68 0 0 1-10.87 5.19 77 77 0 0 0 6.89 11.1 105.25 105.25 0 0 0 32.19-16.14c2.64-27.38-4.51-51.11-18.9-72.15ZM42.45 65.69C36.18 65.69 31 60 31 53s5-12.74 11.43-12.74S54 46 53.89 53s-5.05 12.69-11.44 12.69Zm42.24 0C78.41 65.69 73.25 60 73.25 53s5-12.74 11.44-12.74S96.23 46 96.12 53s-5.04 12.69-11.43 12.69Z"/></svg>Rösta</a>
       </li>
       <li class="nom" id="utveckling-bizsni">
         <a class="nn" href="#utveckling-bizsni" aria-label="Länk till BizSNI i Utveckling">BizSNI</a>
-        <a class="vbtn" href="https://discord.gg/ZbV4qB34um" rel="noopener" data-kategori="utveckling"><svg viewBox="0 0 127 96"><path d="M107.7 8.07A105.15 105.15 0 0 0 81.47 0a72.06 72.06 0 0 0-3.36 6.83 97.68 97.68 0 0 0-29.11 0A72.37 72.37 0 0 0 45.64 0a105.89 105.89 0 0 0-26.25 8.09C2.79 32.65-1.71 56.6.54 80.21a105.73 105.73 0 0 0 32.17 16.15 77.7 77.7 0 0 0 6.89-11.11 68.42 68.42 0 0 1-10.85-5.18c.91-.66 1.8-1.34 2.66-2a75.57 75.57 0 0 0 64.32 0c.87.71 1.76 1.39 2.66 2a68.68 68.68 0 0 1-10.87 5.19 77 77 0 0 0 6.89 11.1 105.25 105.25 0 0 0 32.19-16.14c2.64-27.38-4.51-51.11-18.9-72.15ZM42.45 65.69C36.18 65.69 31 60 31 53s5-12.74 11.43-12.74S54 46 53.89 53s-5.05 12.69-11.44 12.69Zm42.24 0C78.41 65.69 73.25 60 73.25 53s5-12.74 11.44-12.74S96.23 46 96.12 53s-5.04 12.69-11.43 12.69Z"/></svg><span>Rösta</span><i aria-hidden="true">→</i></a>
+        <a class="vbtn" href="https://discord.gg/ZbV4qB34um" rel="noopener" data-kategori="utveckling" aria-label="Rösta på BizSNI i Discord"><svg viewBox="0 0 127 96"><path d="M107.7 8.07A105.15 105.15 0 0 0 81.47 0a72.06 72.06 0 0 0-3.36 6.83 97.68 97.68 0 0 0-29.11 0A72.37 72.37 0 0 0 45.64 0a105.89 105.89 0 0 0-26.25 8.09C2.79 32.65-1.71 56.6.54 80.21a105.73 105.73 0 0 0 32.17 16.15 77.7 77.7 0 0 0 6.89-11.11 68.42 68.42 0 0 1-10.85-5.18c.91-.66 1.8-1.34 2.66-2a75.57 75.57 0 0 0 64.32 0c.87.71 1.76 1.39 2.66 2a68.68 68.68 0 0 1-10.87 5.19 77 77 0 0 0 6.89 11.1 105.25 105.25 0 0 0 32.19-16.14c2.64-27.38-4.51-51.11-18.9-72.15ZM42.45 65.69C36.18 65.69 31 60 31 53s5-12.74 11.43-12.74S54 46 53.89 53s-5.05 12.69-11.44 12.69Zm42.24 0C78.41 65.69 73.25 60 73.25 53s5-12.74 11.44-12.74S96.23 46 96.12 53s-5.04 12.69-11.43 12.69Z"/></svg>Rösta</a>
       </li>
       <li class="nom" id="utveckling-x3r081">
         <a class="nn" href="#utveckling-x3r081" aria-label="Länk till x3r081 i Utveckling">x3r081</a>
-        <a class="vbtn" href="https://discord.gg/ZbV4qB34um" rel="noopener" data-kategori="utveckling"><svg viewBox="0 0 127 96"><path d="M107.7 8.07A105.15 105.15 0 0 0 81.47 0a72.06 72.06 0 0 0-3.36 6.83 97.68 97.68 0 0 0-29.11 0A72.37 72.37 0 0 0 45.64 0a105.89 105.89 0 0 0-26.25 8.09C2.79 32.65-1.71 56.6.54 80.21a105.73 105.73 0 0 0 32.17 16.15 77.7 77.7 0 0 0 6.89-11.11 68.42 68.42 0 0 1-10.85-5.18c.91-.66 1.8-1.34 2.66-2a75.57 75.57 0 0 0 64.32 0c.87.71 1.76 1.39 2.66 2a68.68 68.68 0 0 1-10.87 5.19 77 77 0 0 0 6.89 11.1 105.25 105.25 0 0 0 32.19-16.14c2.64-27.38-4.51-51.11-18.9-72.15ZM42.45 65.69C36.18 65.69 31 60 31 53s5-12.74 11.43-12.74S54 46 53.89 53s-5.05 12.69-11.44 12.69Zm42.24 0C78.41 65.69 73.25 60 73.25 53s5-12.74 11.44-12.74S96.23 46 96.12 53s-5.04 12.69-11.43 12.69Z"/></svg><span>Rösta</span><i aria-hidden="true">→</i></a>
+        <a class="vbtn" href="https://discord.gg/ZbV4qB34um" rel="noopener" data-kategori="utveckling" aria-label="Rösta på x3r081 i Discord"><svg viewBox="0 0 127 96"><path d="M107.7 8.07A105.15 105.15 0 0 0 81.47 0a72.06 72.06 0 0 0-3.36 6.83 97.68 97.68 0 0 0-29.11 0A72.37 72.37 0 0 0 45.64 0a105.89 105.89 0 0 0-26.25 8.09C2.79 32.65-1.71 56.6.54 80.21a105.73 105.73 0 0 0 32.17 16.15 77.7 77.7 0 0 0 6.89-11.11 68.42 68.42 0 0 1-10.85-5.18c.91-.66 1.8-1.34 2.66-2a75.57 75.57 0 0 0 64.32 0c.87.71 1.76 1.39 2.66 2a68.68 68.68 0 0 1-10.87 5.19 77 77 0 0 0 6.89 11.1 105.25 105.25 0 0 0 32.19-16.14c2.64-27.38-4.51-51.11-18.9-72.15ZM42.45 65.69C36.18 65.69 31 60 31 53s5-12.74 11.43-12.74S54 46 53.89 53s-5.05 12.69-11.44 12.69Zm42.24 0C78.41 65.69 73.25 60 73.25 53s5-12.74 11.44-12.74S96.23 46 96.12 53s-5.04 12.69-11.43 12.69Z"/></svg>Rösta</a>
       </li>
     </ul>
   </section>
   <section class="kat" id="darkhorse" aria-labelledby="darkhorse-h">
-    <div class="kh">
-      <span class="kn">05</span>
-      <div>
-        <h2 id="darkhorse-h">Darkhorse</h2>
-        <p class="kd">Den ingen räknade med, som plötsligt levererade.</p>
-      </div>
-    </div>
+    <div class="kh"><span class="g" aria-hidden="true" style="--n:8;--d:2.56s"><span><b>⠁</b><b>⠃</b><b>⠇</b><b>⡇</b><b>⣇</b><b>⣧</b><b>⣷</b><b>⣿</b></span></span><span class="kn">05</span><h2 id="darkhorse-h">Darkhorse</h2></div>
+    <p class="kd">Den ingen räknade med, som plötsligt levererade.</p>
     <ul class="noms">
       <li class="nom" id="darkhorse-jojomondag">
         <a class="nn" href="#darkhorse-jojomondag" aria-label="Länk till jojomondag i Darkhorse">jojomondag</a>
-        <a class="vbtn" href="https://discord.gg/ZbV4qB34um" rel="noopener" data-kategori="darkhorse"><svg viewBox="0 0 127 96"><path d="M107.7 8.07A105.15 105.15 0 0 0 81.47 0a72.06 72.06 0 0 0-3.36 6.83 97.68 97.68 0 0 0-29.11 0A72.37 72.37 0 0 0 45.64 0a105.89 105.89 0 0 0-26.25 8.09C2.79 32.65-1.71 56.6.54 80.21a105.73 105.73 0 0 0 32.17 16.15 77.7 77.7 0 0 0 6.89-11.11 68.42 68.42 0 0 1-10.85-5.18c.91-.66 1.8-1.34 2.66-2a75.57 75.57 0 0 0 64.32 0c.87.71 1.76 1.39 2.66 2a68.68 68.68 0 0 1-10.87 5.19 77 77 0 0 0 6.89 11.1 105.25 105.25 0 0 0 32.19-16.14c2.64-27.38-4.51-51.11-18.9-72.15ZM42.45 65.69C36.18 65.69 31 60 31 53s5-12.74 11.43-12.74S54 46 53.89 53s-5.05 12.69-11.44 12.69Zm42.24 0C78.41 65.69 73.25 60 73.25 53s5-12.74 11.44-12.74S96.23 46 96.12 53s-5.04 12.69-11.43 12.69Z"/></svg><span>Rösta</span><i aria-hidden="true">→</i></a>
+        <a class="vbtn" href="https://discord.gg/ZbV4qB34um" rel="noopener" data-kategori="darkhorse" aria-label="Rösta på jojomondag i Discord"><svg viewBox="0 0 127 96"><path d="M107.7 8.07A105.15 105.15 0 0 0 81.47 0a72.06 72.06 0 0 0-3.36 6.83 97.68 97.68 0 0 0-29.11 0A72.37 72.37 0 0 0 45.64 0a105.89 105.89 0 0 0-26.25 8.09C2.79 32.65-1.71 56.6.54 80.21a105.73 105.73 0 0 0 32.17 16.15 77.7 77.7 0 0 0 6.89-11.11 68.42 68.42 0 0 1-10.85-5.18c.91-.66 1.8-1.34 2.66-2a75.57 75.57 0 0 0 64.32 0c.87.71 1.76 1.39 2.66 2a68.68 68.68 0 0 1-10.87 5.19 77 77 0 0 0 6.89 11.1 105.25 105.25 0 0 0 32.19-16.14c2.64-27.38-4.51-51.11-18.9-72.15ZM42.45 65.69C36.18 65.69 31 60 31 53s5-12.74 11.43-12.74S54 46 53.89 53s-5.05 12.69-11.44 12.69Zm42.24 0C78.41 65.69 73.25 60 73.25 53s5-12.74 11.44-12.74S96.23 46 96.12 53s-5.04 12.69-11.43 12.69Z"/></svg>Rösta</a>
       </li>
       <li class="nom" id="darkhorse-sundberg">
         <a class="nn" href="#darkhorse-sundberg" aria-label="Länk till Sundberg i Darkhorse">Sundberg</a>
-        <a class="vbtn" href="https://discord.gg/ZbV4qB34um" rel="noopener" data-kategori="darkhorse"><svg viewBox="0 0 127 96"><path d="M107.7 8.07A105.15 105.15 0 0 0 81.47 0a72.06 72.06 0 0 0-3.36 6.83 97.68 97.68 0 0 0-29.11 0A72.37 72.37 0 0 0 45.64 0a105.89 105.89 0 0 0-26.25 8.09C2.79 32.65-1.71 56.6.54 80.21a105.73 105.73 0 0 0 32.17 16.15 77.7 77.7 0 0 0 6.89-11.11 68.42 68.42 0 0 1-10.85-5.18c.91-.66 1.8-1.34 2.66-2a75.57 75.57 0 0 0 64.32 0c.87.71 1.76 1.39 2.66 2a68.68 68.68 0 0 1-10.87 5.19 77 77 0 0 0 6.89 11.1 105.25 105.25 0 0 0 32.19-16.14c2.64-27.38-4.51-51.11-18.9-72.15ZM42.45 65.69C36.18 65.69 31 60 31 53s5-12.74 11.43-12.74S54 46 53.89 53s-5.05 12.69-11.44 12.69Zm42.24 0C78.41 65.69 73.25 60 73.25 53s5-12.74 11.44-12.74S96.23 46 96.12 53s-5.04 12.69-11.43 12.69Z"/></svg><span>Rösta</span><i aria-hidden="true">→</i></a>
+        <a class="vbtn" href="https://discord.gg/ZbV4qB34um" rel="noopener" data-kategori="darkhorse" aria-label="Rösta på Sundberg i Discord"><svg viewBox="0 0 127 96"><path d="M107.7 8.07A105.15 105.15 0 0 0 81.47 0a72.06 72.06 0 0 0-3.36 6.83 97.68 97.68 0 0 0-29.11 0A72.37 72.37 0 0 0 45.64 0a105.89 105.89 0 0 0-26.25 8.09C2.79 32.65-1.71 56.6.54 80.21a105.73 105.73 0 0 0 32.17 16.15 77.7 77.7 0 0 0 6.89-11.11 68.42 68.42 0 0 1-10.85-5.18c.91-.66 1.8-1.34 2.66-2a75.57 75.57 0 0 0 64.32 0c.87.71 1.76 1.39 2.66 2a68.68 68.68 0 0 1-10.87 5.19 77 77 0 0 0 6.89 11.1 105.25 105.25 0 0 0 32.19-16.14c2.64-27.38-4.51-51.11-18.9-72.15ZM42.45 65.69C36.18 65.69 31 60 31 53s5-12.74 11.43-12.74S54 46 53.89 53s-5.05 12.69-11.44 12.69Zm42.24 0C78.41 65.69 73.25 60 73.25 53s5-12.74 11.44-12.74S96.23 46 96.12 53s-5.04 12.69-11.43 12.69Z"/></svg>Rösta</a>
       </li>
       <li class="nom" id="darkhorse-kevin-k">
         <a class="nn" href="#darkhorse-kevin-k" aria-label="Länk till kevin k i Darkhorse">kevin k</a>
-        <a class="vbtn" href="https://discord.gg/ZbV4qB34um" rel="noopener" data-kategori="darkhorse"><svg viewBox="0 0 127 96"><path d="M107.7 8.07A105.15 105.15 0 0 0 81.47 0a72.06 72.06 0 0 0-3.36 6.83 97.68 97.68 0 0 0-29.11 0A72.37 72.37 0 0 0 45.64 0a105.89 105.89 0 0 0-26.25 8.09C2.79 32.65-1.71 56.6.54 80.21a105.73 105.73 0 0 0 32.17 16.15 77.7 77.7 0 0 0 6.89-11.11 68.42 68.42 0 0 1-10.85-5.18c.91-.66 1.8-1.34 2.66-2a75.57 75.57 0 0 0 64.32 0c.87.71 1.76 1.39 2.66 2a68.68 68.68 0 0 1-10.87 5.19 77 77 0 0 0 6.89 11.1 105.25 105.25 0 0 0 32.19-16.14c2.64-27.38-4.51-51.11-18.9-72.15ZM42.45 65.69C36.18 65.69 31 60 31 53s5-12.74 11.43-12.74S54 46 53.89 53s-5.05 12.69-11.44 12.69Zm42.24 0C78.41 65.69 73.25 60 73.25 53s5-12.74 11.44-12.74S96.23 46 96.12 53s-5.04 12.69-11.43 12.69Z"/></svg><span>Rösta</span><i aria-hidden="true">→</i></a>
+        <a class="vbtn" href="https://discord.gg/ZbV4qB34um" rel="noopener" data-kategori="darkhorse" aria-label="Rösta på kevin k i Discord"><svg viewBox="0 0 127 96"><path d="M107.7 8.07A105.15 105.15 0 0 0 81.47 0a72.06 72.06 0 0 0-3.36 6.83 97.68 97.68 0 0 0-29.11 0A72.37 72.37 0 0 0 45.64 0a105.89 105.89 0 0 0-26.25 8.09C2.79 32.65-1.71 56.6.54 80.21a105.73 105.73 0 0 0 32.17 16.15 77.7 77.7 0 0 0 6.89-11.11 68.42 68.42 0 0 1-10.85-5.18c.91-.66 1.8-1.34 2.66-2a75.57 75.57 0 0 0 64.32 0c.87.71 1.76 1.39 2.66 2a68.68 68.68 0 0 1-10.87 5.19 77 77 0 0 0 6.89 11.1 105.25 105.25 0 0 0 32.19-16.14c2.64-27.38-4.51-51.11-18.9-72.15ZM42.45 65.69C36.18 65.69 31 60 31 53s5-12.74 11.43-12.74S54 46 53.89 53s-5.05 12.69-11.44 12.69Zm42.24 0C78.41 65.69 73.25 60 73.25 53s5-12.74 11.44-12.74S96.23 46 96.12 53s-5.04 12.69-11.43 12.69Z"/></svg>Rösta</a>
       </li>
       <li class="nom" id="darkhorse-mc-p">
         <a class="nn" href="#darkhorse-mc-p" aria-label="Länk till MC.P i Darkhorse">MC.P</a>
-        <a class="vbtn" href="https://discord.gg/ZbV4qB34um" rel="noopener" data-kategori="darkhorse"><svg viewBox="0 0 127 96"><path d="M107.7 8.07A105.15 105.15 0 0 0 81.47 0a72.06 72.06 0 0 0-3.36 6.83 97.68 97.68 0 0 0-29.11 0A72.37 72.37 0 0 0 45.64 0a105.89 105.89 0 0 0-26.25 8.09C2.79 32.65-1.71 56.6.54 80.21a105.73 105.73 0 0 0 32.17 16.15 77.7 77.7 0 0 0 6.89-11.11 68.42 68.42 0 0 1-10.85-5.18c.91-.66 1.8-1.34 2.66-2a75.57 75.57 0 0 0 64.32 0c.87.71 1.76 1.39 2.66 2a68.68 68.68 0 0 1-10.87 5.19 77 77 0 0 0 6.89 11.1 105.25 105.25 0 0 0 32.19-16.14c2.64-27.38-4.51-51.11-18.9-72.15ZM42.45 65.69C36.18 65.69 31 60 31 53s5-12.74 11.43-12.74S54 46 53.89 53s-5.05 12.69-11.44 12.69Zm42.24 0C78.41 65.69 73.25 60 73.25 53s5-12.74 11.44-12.74S96.23 46 96.12 53s-5.04 12.69-11.43 12.69Z"/></svg><span>Rösta</span><i aria-hidden="true">→</i></a>
+        <a class="vbtn" href="https://discord.gg/ZbV4qB34um" rel="noopener" data-kategori="darkhorse" aria-label="Rösta på MC.P i Discord"><svg viewBox="0 0 127 96"><path d="M107.7 8.07A105.15 105.15 0 0 0 81.47 0a72.06 72.06 0 0 0-3.36 6.83 97.68 97.68 0 0 0-29.11 0A72.37 72.37 0 0 0 45.64 0a105.89 105.89 0 0 0-26.25 8.09C2.79 32.65-1.71 56.6.54 80.21a105.73 105.73 0 0 0 32.17 16.15 77.7 77.7 0 0 0 6.89-11.11 68.42 68.42 0 0 1-10.85-5.18c.91-.66 1.8-1.34 2.66-2a75.57 75.57 0 0 0 64.32 0c.87.71 1.76 1.39 2.66 2a68.68 68.68 0 0 1-10.87 5.19 77 77 0 0 0 6.89 11.1 105.25 105.25 0 0 0 32.19-16.14c2.64-27.38-4.51-51.11-18.9-72.15ZM42.45 65.69C36.18 65.69 31 60 31 53s5-12.74 11.43-12.74S54 46 53.89 53s-5.05 12.69-11.44 12.69Zm42.24 0C78.41 65.69 73.25 60 73.25 53s5-12.74 11.44-12.74S96.23 46 96.12 53s-5.04 12.69-11.43 12.69Z"/></svg>Rösta</a>
       </li>
     </ul>
   </section>
   <section class="kat" id="nykomling" aria-labelledby="nykomling-h">
-    <div class="kh">
-      <span class="kn">06</span>
-      <div>
-        <h2 id="nykomling-h">Nykomling</h2>
-        <p class="kd">Ny i communityn i år och började bygga direkt.</p>
-      </div>
-    </div>
+    <div class="kh"><span class="g" aria-hidden="true" style="--n:6;--d:1.92s"><span><b>·</b><b>∙</b><b>•</b><b>●</b><b>•</b><b>∙</b></span></span><span class="kn">06</span><h2 id="nykomling-h">Nykomling</h2></div>
+    <p class="kd">Ny i communityn i år och började bygga direkt.</p>
     <ul class="noms">
       <li class="nom" id="nykomling-elrelith">
         <a class="nn" href="#nykomling-elrelith" aria-label="Länk till Elrelith i Nykomling">Elrelith</a>
-        <a class="vbtn" href="https://discord.gg/ZbV4qB34um" rel="noopener" data-kategori="nykomling"><svg viewBox="0 0 127 96"><path d="M107.7 8.07A105.15 105.15 0 0 0 81.47 0a72.06 72.06 0 0 0-3.36 6.83 97.68 97.68 0 0 0-29.11 0A72.37 72.37 0 0 0 45.64 0a105.89 105.89 0 0 0-26.25 8.09C2.79 32.65-1.71 56.6.54 80.21a105.73 105.73 0 0 0 32.17 16.15 77.7 77.7 0 0 0 6.89-11.11 68.42 68.42 0 0 1-10.85-5.18c.91-.66 1.8-1.34 2.66-2a75.57 75.57 0 0 0 64.32 0c.87.71 1.76 1.39 2.66 2a68.68 68.68 0 0 1-10.87 5.19 77 77 0 0 0 6.89 11.1 105.25 105.25 0 0 0 32.19-16.14c2.64-27.38-4.51-51.11-18.9-72.15ZM42.45 65.69C36.18 65.69 31 60 31 53s5-12.74 11.43-12.74S54 46 53.89 53s-5.05 12.69-11.44 12.69Zm42.24 0C78.41 65.69 73.25 60 73.25 53s5-12.74 11.44-12.74S96.23 46 96.12 53s-5.04 12.69-11.43 12.69Z"/></svg><span>Rösta</span><i aria-hidden="true">→</i></a>
+        <a class="vbtn" href="https://discord.gg/ZbV4qB34um" rel="noopener" data-kategori="nykomling" aria-label="Rösta på Elrelith i Discord"><svg viewBox="0 0 127 96"><path d="M107.7 8.07A105.15 105.15 0 0 0 81.47 0a72.06 72.06 0 0 0-3.36 6.83 97.68 97.68 0 0 0-29.11 0A72.37 72.37 0 0 0 45.64 0a105.89 105.89 0 0 0-26.25 8.09C2.79 32.65-1.71 56.6.54 80.21a105.73 105.73 0 0 0 32.17 16.15 77.7 77.7 0 0 0 6.89-11.11 68.42 68.42 0 0 1-10.85-5.18c.91-.66 1.8-1.34 2.66-2a75.57 75.57 0 0 0 64.32 0c.87.71 1.76 1.39 2.66 2a68.68 68.68 0 0 1-10.87 5.19 77 77 0 0 0 6.89 11.1 105.25 105.25 0 0 0 32.19-16.14c2.64-27.38-4.51-51.11-18.9-72.15ZM42.45 65.69C36.18 65.69 31 60 31 53s5-12.74 11.43-12.74S54 46 53.89 53s-5.05 12.69-11.44 12.69Zm42.24 0C78.41 65.69 73.25 60 73.25 53s5-12.74 11.44-12.74S96.23 46 96.12 53s-5.04 12.69-11.43 12.69Z"/></svg>Rösta</a>
       </li>
       <li class="nom" id="nykomling-jojomondag">
         <a class="nn" href="#nykomling-jojomondag" aria-label="Länk till jojomondag i Nykomling">jojomondag</a>
-        <a class="vbtn" href="https://discord.gg/ZbV4qB34um" rel="noopener" data-kategori="nykomling"><svg viewBox="0 0 127 96"><path d="M107.7 8.07A105.15 105.15 0 0 0 81.47 0a72.06 72.06 0 0 0-3.36 6.83 97.68 97.68 0 0 0-29.11 0A72.37 72.37 0 0 0 45.64 0a105.89 105.89 0 0 0-26.25 8.09C2.79 32.65-1.71 56.6.54 80.21a105.73 105.73 0 0 0 32.17 16.15 77.7 77.7 0 0 0 6.89-11.11 68.42 68.42 0 0 1-10.85-5.18c.91-.66 1.8-1.34 2.66-2a75.57 75.57 0 0 0 64.32 0c.87.71 1.76 1.39 2.66 2a68.68 68.68 0 0 1-10.87 5.19 77 77 0 0 0 6.89 11.1 105.25 105.25 0 0 0 32.19-16.14c2.64-27.38-4.51-51.11-18.9-72.15ZM42.45 65.69C36.18 65.69 31 60 31 53s5-12.74 11.43-12.74S54 46 53.89 53s-5.05 12.69-11.44 12.69Zm42.24 0C78.41 65.69 73.25 60 73.25 53s5-12.74 11.44-12.74S96.23 46 96.12 53s-5.04 12.69-11.43 12.69Z"/></svg><span>Rösta</span><i aria-hidden="true">→</i></a>
+        <a class="vbtn" href="https://discord.gg/ZbV4qB34um" rel="noopener" data-kategori="nykomling" aria-label="Rösta på jojomondag i Discord"><svg viewBox="0 0 127 96"><path d="M107.7 8.07A105.15 105.15 0 0 0 81.47 0a72.06 72.06 0 0 0-3.36 6.83 97.68 97.68 0 0 0-29.11 0A72.37 72.37 0 0 0 45.64 0a105.89 105.89 0 0 0-26.25 8.09C2.79 32.65-1.71 56.6.54 80.21a105.73 105.73 0 0 0 32.17 16.15 77.7 77.7 0 0 0 6.89-11.11 68.42 68.42 0 0 1-10.85-5.18c.91-.66 1.8-1.34 2.66-2a75.57 75.57 0 0 0 64.32 0c.87.71 1.76 1.39 2.66 2a68.68 68.68 0 0 1-10.87 5.19 77 77 0 0 0 6.89 11.1 105.25 105.25 0 0 0 32.19-16.14c2.64-27.38-4.51-51.11-18.9-72.15ZM42.45 65.69C36.18 65.69 31 60 31 53s5-12.74 11.43-12.74S54 46 53.89 53s-5.05 12.69-11.44 12.69Zm42.24 0C78.41 65.69 73.25 60 73.25 53s5-12.74 11.44-12.74S96.23 46 96.12 53s-5.04 12.69-11.43 12.69Z"/></svg>Rösta</a>
       </li>
       <li class="nom" id="nykomling-marlene">
         <a class="nn" href="#nykomling-marlene" aria-label="Länk till Marlene i Nykomling">Marlene</a>
-        <a class="vbtn" href="https://discord.gg/ZbV4qB34um" rel="noopener" data-kategori="nykomling"><svg viewBox="0 0 127 96"><path d="M107.7 8.07A105.15 105.15 0 0 0 81.47 0a72.06 72.06 0 0 0-3.36 6.83 97.68 97.68 0 0 0-29.11 0A72.37 72.37 0 0 0 45.64 0a105.89 105.89 0 0 0-26.25 8.09C2.79 32.65-1.71 56.6.54 80.21a105.73 105.73 0 0 0 32.17 16.15 77.7 77.7 0 0 0 6.89-11.11 68.42 68.42 0 0 1-10.85-5.18c.91-.66 1.8-1.34 2.66-2a75.57 75.57 0 0 0 64.32 0c.87.71 1.76 1.39 2.66 2a68.68 68.68 0 0 1-10.87 5.19 77 77 0 0 0 6.89 11.1 105.25 105.25 0 0 0 32.19-16.14c2.64-27.38-4.51-51.11-18.9-72.15ZM42.45 65.69C36.18 65.69 31 60 31 53s5-12.74 11.43-12.74S54 46 53.89 53s-5.05 12.69-11.44 12.69Zm42.24 0C78.41 65.69 73.25 60 73.25 53s5-12.74 11.44-12.74S96.23 46 96.12 53s-5.04 12.69-11.43 12.69Z"/></svg><span>Rösta</span><i aria-hidden="true">→</i></a>
+        <a class="vbtn" href="https://discord.gg/ZbV4qB34um" rel="noopener" data-kategori="nykomling" aria-label="Rösta på Marlene i Discord"><svg viewBox="0 0 127 96"><path d="M107.7 8.07A105.15 105.15 0 0 0 81.47 0a72.06 72.06 0 0 0-3.36 6.83 97.68 97.68 0 0 0-29.11 0A72.37 72.37 0 0 0 45.64 0a105.89 105.89 0 0 0-26.25 8.09C2.79 32.65-1.71 56.6.54 80.21a105.73 105.73 0 0 0 32.17 16.15 77.7 77.7 0 0 0 6.89-11.11 68.42 68.42 0 0 1-10.85-5.18c.91-.66 1.8-1.34 2.66-2a75.57 75.57 0 0 0 64.32 0c.87.71 1.76 1.39 2.66 2a68.68 68.68 0 0 1-10.87 5.19 77 77 0 0 0 6.89 11.1 105.25 105.25 0 0 0 32.19-16.14c2.64-27.38-4.51-51.11-18.9-72.15ZM42.45 65.69C36.18 65.69 31 60 31 53s5-12.74 11.43-12.74S54 46 53.89 53s-5.05 12.69-11.44 12.69Zm42.24 0C78.41 65.69 73.25 60 73.25 53s5-12.74 11.44-12.74S96.23 46 96.12 53s-5.04 12.69-11.43 12.69Z"/></svg>Rösta</a>
       </li>
     </ul>
   </section>
   <section class="kat" id="projekt" aria-labelledby="projekt-h">
-    <div class="kh">
-      <span class="kn">07</span>
-      <div>
-        <h2 id="projekt-h">Projekt</h2>
-        <p class="kd">Det bästa som byggts i communityn i år.</p>
-      </div>
-    </div>
+    <div class="kh"><span class="g" aria-hidden="true" style="--n:4;--d:1.28s"><span><b>▖</b><b>▘</b><b>▝</b><b>▗</b></span></span><span class="kn">07</span><h2 id="projekt-h">Projekt</h2></div>
+    <p class="kd">Det bästa som byggts i communityn i år.</p>
     <ul class="noms">
       <li class="nom" id="projekt-cute-strike">
         <a class="nn" href="#projekt-cute-strike" aria-label="Länk till Cute-Strike i Projekt">Cute-Strike</a>
-        <a class="vbtn" href="https://discord.gg/ZbV4qB34um" rel="noopener" data-kategori="projekt"><svg viewBox="0 0 127 96"><path d="M107.7 8.07A105.15 105.15 0 0 0 81.47 0a72.06 72.06 0 0 0-3.36 6.83 97.68 97.68 0 0 0-29.11 0A72.37 72.37 0 0 0 45.64 0a105.89 105.89 0 0 0-26.25 8.09C2.79 32.65-1.71 56.6.54 80.21a105.73 105.73 0 0 0 32.17 16.15 77.7 77.7 0 0 0 6.89-11.11 68.42 68.42 0 0 1-10.85-5.18c.91-.66 1.8-1.34 2.66-2a75.57 75.57 0 0 0 64.32 0c.87.71 1.76 1.39 2.66 2a68.68 68.68 0 0 1-10.87 5.19 77 77 0 0 0 6.89 11.1 105.25 105.25 0 0 0 32.19-16.14c2.64-27.38-4.51-51.11-18.9-72.15ZM42.45 65.69C36.18 65.69 31 60 31 53s5-12.74 11.43-12.74S54 46 53.89 53s-5.05 12.69-11.44 12.69Zm42.24 0C78.41 65.69 73.25 60 73.25 53s5-12.74 11.44-12.74S96.23 46 96.12 53s-5.04 12.69-11.43 12.69Z"/></svg><span>Rösta</span><i aria-hidden="true">→</i></a>
+        <a class="vbtn" href="https://discord.gg/ZbV4qB34um" rel="noopener" data-kategori="projekt" aria-label="Rösta på Cute-Strike i Discord"><svg viewBox="0 0 127 96"><path d="M107.7 8.07A105.15 105.15 0 0 0 81.47 0a72.06 72.06 0 0 0-3.36 6.83 97.68 97.68 0 0 0-29.11 0A72.37 72.37 0 0 0 45.64 0a105.89 105.89 0 0 0-26.25 8.09C2.79 32.65-1.71 56.6.54 80.21a105.73 105.73 0 0 0 32.17 16.15 77.7 77.7 0 0 0 6.89-11.11 68.42 68.42 0 0 1-10.85-5.18c.91-.66 1.8-1.34 2.66-2a75.57 75.57 0 0 0 64.32 0c.87.71 1.76 1.39 2.66 2a68.68 68.68 0 0 1-10.87 5.19 77 77 0 0 0 6.89 11.1 105.25 105.25 0 0 0 32.19-16.14c2.64-27.38-4.51-51.11-18.9-72.15ZM42.45 65.69C36.18 65.69 31 60 31 53s5-12.74 11.43-12.74S54 46 53.89 53s-5.05 12.69-11.44 12.69Zm42.24 0C78.41 65.69 73.25 60 73.25 53s5-12.74 11.44-12.74S96.23 46 96.12 53s-5.04 12.69-11.43 12.69Z"/></svg>Rösta</a>
       </li>
       <li class="nom" id="projekt-klown">
         <a class="nn" href="#projekt-klown" aria-label="Länk till Klown i Projekt">Klown</a>
-        <a class="vbtn" href="https://discord.gg/ZbV4qB34um" rel="noopener" data-kategori="projekt"><svg viewBox="0 0 127 96"><path d="M107.7 8.07A105.15 105.15 0 0 0 81.47 0a72.06 72.06 0 0 0-3.36 6.83 97.68 97.68 0 0 0-29.11 0A72.37 72.37 0 0 0 45.64 0a105.89 105.89 0 0 0-26.25 8.09C2.79 32.65-1.71 56.6.54 80.21a105.73 105.73 0 0 0 32.17 16.15 77.7 77.7 0 0 0 6.89-11.11 68.42 68.42 0 0 1-10.85-5.18c.91-.66 1.8-1.34 2.66-2a75.57 75.57 0 0 0 64.32 0c.87.71 1.76 1.39 2.66 2a68.68 68.68 0 0 1-10.87 5.19 77 77 0 0 0 6.89 11.1 105.25 105.25 0 0 0 32.19-16.14c2.64-27.38-4.51-51.11-18.9-72.15ZM42.45 65.69C36.18 65.69 31 60 31 53s5-12.74 11.43-12.74S54 46 53.89 53s-5.05 12.69-11.44 12.69Zm42.24 0C78.41 65.69 73.25 60 73.25 53s5-12.74 11.44-12.74S96.23 46 96.12 53s-5.04 12.69-11.43 12.69Z"/></svg><span>Rösta</span><i aria-hidden="true">→</i></a>
+        <a class="vbtn" href="https://discord.gg/ZbV4qB34um" rel="noopener" data-kategori="projekt" aria-label="Rösta på Klown i Discord"><svg viewBox="0 0 127 96"><path d="M107.7 8.07A105.15 105.15 0 0 0 81.47 0a72.06 72.06 0 0 0-3.36 6.83 97.68 97.68 0 0 0-29.11 0A72.37 72.37 0 0 0 45.64 0a105.89 105.89 0 0 0-26.25 8.09C2.79 32.65-1.71 56.6.54 80.21a105.73 105.73 0 0 0 32.17 16.15 77.7 77.7 0 0 0 6.89-11.11 68.42 68.42 0 0 1-10.85-5.18c.91-.66 1.8-1.34 2.66-2a75.57 75.57 0 0 0 64.32 0c.87.71 1.76 1.39 2.66 2a68.68 68.68 0 0 1-10.87 5.19 77 77 0 0 0 6.89 11.1 105.25 105.25 0 0 0 32.19-16.14c2.64-27.38-4.51-51.11-18.9-72.15ZM42.45 65.69C36.18 65.69 31 60 31 53s5-12.74 11.43-12.74S54 46 53.89 53s-5.05 12.69-11.44 12.69Zm42.24 0C78.41 65.69 73.25 60 73.25 53s5-12.74 11.44-12.74S96.23 46 96.12 53s-5.04 12.69-11.43 12.69Z"/></svg>Rösta</a>
       </li>
       <li class="nom" id="projekt-objara">
         <a class="nn" href="#projekt-objara" aria-label="Länk till Objara i Projekt">Objara</a><span class="nb">av Klingen</span>
-        <a class="vbtn" href="https://discord.gg/ZbV4qB34um" rel="noopener" data-kategori="projekt"><svg viewBox="0 0 127 96"><path d="M107.7 8.07A105.15 105.15 0 0 0 81.47 0a72.06 72.06 0 0 0-3.36 6.83 97.68 97.68 0 0 0-29.11 0A72.37 72.37 0 0 0 45.64 0a105.89 105.89 0 0 0-26.25 8.09C2.79 32.65-1.71 56.6.54 80.21a105.73 105.73 0 0 0 32.17 16.15 77.7 77.7 0 0 0 6.89-11.11 68.42 68.42 0 0 1-10.85-5.18c.91-.66 1.8-1.34 2.66-2a75.57 75.57 0 0 0 64.32 0c.87.71 1.76 1.39 2.66 2a68.68 68.68 0 0 1-10.87 5.19 77 77 0 0 0 6.89 11.1 105.25 105.25 0 0 0 32.19-16.14c2.64-27.38-4.51-51.11-18.9-72.15ZM42.45 65.69C36.18 65.69 31 60 31 53s5-12.74 11.43-12.74S54 46 53.89 53s-5.05 12.69-11.44 12.69Zm42.24 0C78.41 65.69 73.25 60 73.25 53s5-12.74 11.44-12.74S96.23 46 96.12 53s-5.04 12.69-11.43 12.69Z"/></svg><span>Rösta</span><i aria-hidden="true">→</i></a>
+        <a class="vbtn" href="https://discord.gg/ZbV4qB34um" rel="noopener" data-kategori="projekt" aria-label="Rösta på Objara i Discord"><svg viewBox="0 0 127 96"><path d="M107.7 8.07A105.15 105.15 0 0 0 81.47 0a72.06 72.06 0 0 0-3.36 6.83 97.68 97.68 0 0 0-29.11 0A72.37 72.37 0 0 0 45.64 0a105.89 105.89 0 0 0-26.25 8.09C2.79 32.65-1.71 56.6.54 80.21a105.73 105.73 0 0 0 32.17 16.15 77.7 77.7 0 0 0 6.89-11.11 68.42 68.42 0 0 1-10.85-5.18c.91-.66 1.8-1.34 2.66-2a75.57 75.57 0 0 0 64.32 0c.87.71 1.76 1.39 2.66 2a68.68 68.68 0 0 1-10.87 5.19 77 77 0 0 0 6.89 11.1 105.25 105.25 0 0 0 32.19-16.14c2.64-27.38-4.51-51.11-18.9-72.15ZM42.45 65.69C36.18 65.69 31 60 31 53s5-12.74 11.43-12.74S54 46 53.89 53s-5.05 12.69-11.44 12.69Zm42.24 0C78.41 65.69 73.25 60 73.25 53s5-12.74 11.44-12.74S96.23 46 96.12 53s-5.04 12.69-11.43 12.69Z"/></svg>Rösta</a>
       </li>
       <li class="nom" id="projekt-orchestrator">
         <a class="nn" href="#projekt-orchestrator" aria-label="Länk till Orchestrator i Projekt">Orchestrator</a><span class="nb">av Kevin K</span>
-        <a class="vbtn" href="https://discord.gg/ZbV4qB34um" rel="noopener" data-kategori="projekt"><svg viewBox="0 0 127 96"><path d="M107.7 8.07A105.15 105.15 0 0 0 81.47 0a72.06 72.06 0 0 0-3.36 6.83 97.68 97.68 0 0 0-29.11 0A72.37 72.37 0 0 0 45.64 0a105.89 105.89 0 0 0-26.25 8.09C2.79 32.65-1.71 56.6.54 80.21a105.73 105.73 0 0 0 32.17 16.15 77.7 77.7 0 0 0 6.89-11.11 68.42 68.42 0 0 1-10.85-5.18c.91-.66 1.8-1.34 2.66-2a75.57 75.57 0 0 0 64.32 0c.87.71 1.76 1.39 2.66 2a68.68 68.68 0 0 1-10.87 5.19 77 77 0 0 0 6.89 11.1 105.25 105.25 0 0 0 32.19-16.14c2.64-27.38-4.51-51.11-18.9-72.15ZM42.45 65.69C36.18 65.69 31 60 31 53s5-12.74 11.43-12.74S54 46 53.89 53s-5.05 12.69-11.44 12.69Zm42.24 0C78.41 65.69 73.25 60 73.25 53s5-12.74 11.44-12.74S96.23 46 96.12 53s-5.04 12.69-11.43 12.69Z"/></svg><span>Rösta</span><i aria-hidden="true">→</i></a>
+        <a class="vbtn" href="https://discord.gg/ZbV4qB34um" rel="noopener" data-kategori="projekt" aria-label="Rösta på Orchestrator i Discord"><svg viewBox="0 0 127 96"><path d="M107.7 8.07A105.15 105.15 0 0 0 81.47 0a72.06 72.06 0 0 0-3.36 6.83 97.68 97.68 0 0 0-29.11 0A72.37 72.37 0 0 0 45.64 0a105.89 105.89 0 0 0-26.25 8.09C2.79 32.65-1.71 56.6.54 80.21a105.73 105.73 0 0 0 32.17 16.15 77.7 77.7 0 0 0 6.89-11.11 68.42 68.42 0 0 1-10.85-5.18c.91-.66 1.8-1.34 2.66-2a75.57 75.57 0 0 0 64.32 0c.87.71 1.76 1.39 2.66 2a68.68 68.68 0 0 1-10.87 5.19 77 77 0 0 0 6.89 11.1 105.25 105.25 0 0 0 32.19-16.14c2.64-27.38-4.51-51.11-18.9-72.15ZM42.45 65.69C36.18 65.69 31 60 31 53s5-12.74 11.43-12.74S54 46 53.89 53s-5.05 12.69-11.44 12.69Zm42.24 0C78.41 65.69 73.25 60 73.25 53s5-12.74 11.44-12.74S96.23 46 96.12 53s-5.04 12.69-11.43 12.69Z"/></svg>Rösta</a>
       </li>
     </ul>
   </section>
   <section class="kat" id="gubben" aria-labelledby="gubben-h">
-    <div class="kh">
-      <span class="kn">08</span>
-      <div>
-        <h2 id="gubben-h">Gubben i lådan</h2>
-        <p class="kd">Det mest oväntade i år. En person, ett projekt eller ett ögonblick.</p>
-      </div>
-    </div>
+    <div class="kh"><span class="g" aria-hidden="true" style="--n:4;--d:1.28s"><span><b>▢</b><b>▢</b><b>▣</b><b>✺</b></span></span><span class="kn">08</span><h2 id="gubben-h">Gubben i lådan</h2></div>
+    <p class="kd">Det mest oväntade i år. En person, ett projekt eller ett ögonblick.</p>
     <ul class="noms">
       <li class="nom" id="gubben-klown">
         <a class="nn" href="#gubben-klown" aria-label="Länk till Klown i Gubben i lådan">Klown</a>
-        <a class="vbtn" href="https://discord.gg/ZbV4qB34um" rel="noopener" data-kategori="gubben"><svg viewBox="0 0 127 96"><path d="M107.7 8.07A105.15 105.15 0 0 0 81.47 0a72.06 72.06 0 0 0-3.36 6.83 97.68 97.68 0 0 0-29.11 0A72.37 72.37 0 0 0 45.64 0a105.89 105.89 0 0 0-26.25 8.09C2.79 32.65-1.71 56.6.54 80.21a105.73 105.73 0 0 0 32.17 16.15 77.7 77.7 0 0 0 6.89-11.11 68.42 68.42 0 0 1-10.85-5.18c.91-.66 1.8-1.34 2.66-2a75.57 75.57 0 0 0 64.32 0c.87.71 1.76 1.39 2.66 2a68.68 68.68 0 0 1-10.87 5.19 77 77 0 0 0 6.89 11.1 105.25 105.25 0 0 0 32.19-16.14c2.64-27.38-4.51-51.11-18.9-72.15ZM42.45 65.69C36.18 65.69 31 60 31 53s5-12.74 11.43-12.74S54 46 53.89 53s-5.05 12.69-11.44 12.69Zm42.24 0C78.41 65.69 73.25 60 73.25 53s5-12.74 11.44-12.74S96.23 46 96.12 53s-5.04 12.69-11.43 12.69Z"/></svg><span>Rösta</span><i aria-hidden="true">→</i></a>
+        <a class="vbtn" href="https://discord.gg/ZbV4qB34um" rel="noopener" data-kategori="gubben" aria-label="Rösta på Klown i Discord"><svg viewBox="0 0 127 96"><path d="M107.7 8.07A105.15 105.15 0 0 0 81.47 0a72.06 72.06 0 0 0-3.36 6.83 97.68 97.68 0 0 0-29.11 0A72.37 72.37 0 0 0 45.64 0a105.89 105.89 0 0 0-26.25 8.09C2.79 32.65-1.71 56.6.54 80.21a105.73 105.73 0 0 0 32.17 16.15 77.7 77.7 0 0 0 6.89-11.11 68.42 68.42 0 0 1-10.85-5.18c.91-.66 1.8-1.34 2.66-2a75.57 75.57 0 0 0 64.32 0c.87.71 1.76 1.39 2.66 2a68.68 68.68 0 0 1-10.87 5.19 77 77 0 0 0 6.89 11.1 105.25 105.25 0 0 0 32.19-16.14c2.64-27.38-4.51-51.11-18.9-72.15ZM42.45 65.69C36.18 65.69 31 60 31 53s5-12.74 11.43-12.74S54 46 53.89 53s-5.05 12.69-11.44 12.69Zm42.24 0C78.41 65.69 73.25 60 73.25 53s5-12.74 11.44-12.74S96.23 46 96.12 53s-5.04 12.69-11.43 12.69Z"/></svg>Rösta</a>
       </li>
       <li class="nom" id="gubben-cicely">
         <a class="nn" href="#gubben-cicely" aria-label="Länk till Cicely i Gubben i lådan">Cicely</a>
-        <a class="vbtn" href="https://discord.gg/ZbV4qB34um" rel="noopener" data-kategori="gubben"><svg viewBox="0 0 127 96"><path d="M107.7 8.07A105.15 105.15 0 0 0 81.47 0a72.06 72.06 0 0 0-3.36 6.83 97.68 97.68 0 0 0-29.11 0A72.37 72.37 0 0 0 45.64 0a105.89 105.89 0 0 0-26.25 8.09C2.79 32.65-1.71 56.6.54 80.21a105.73 105.73 0 0 0 32.17 16.15 77.7 77.7 0 0 0 6.89-11.11 68.42 68.42 0 0 1-10.85-5.18c.91-.66 1.8-1.34 2.66-2a75.57 75.57 0 0 0 64.32 0c.87.71 1.76 1.39 2.66 2a68.68 68.68 0 0 1-10.87 5.19 77 77 0 0 0 6.89 11.1 105.25 105.25 0 0 0 32.19-16.14c2.64-27.38-4.51-51.11-18.9-72.15ZM42.45 65.69C36.18 65.69 31 60 31 53s5-12.74 11.43-12.74S54 46 53.89 53s-5.05 12.69-11.44 12.69Zm42.24 0C78.41 65.69 73.25 60 73.25 53s5-12.74 11.44-12.74S96.23 46 96.12 53s-5.04 12.69-11.43 12.69Z"/></svg><span>Rösta</span><i aria-hidden="true">→</i></a>
+        <a class="vbtn" href="https://discord.gg/ZbV4qB34um" rel="noopener" data-kategori="gubben" aria-label="Rösta på Cicely i Discord"><svg viewBox="0 0 127 96"><path d="M107.7 8.07A105.15 105.15 0 0 0 81.47 0a72.06 72.06 0 0 0-3.36 6.83 97.68 97.68 0 0 0-29.11 0A72.37 72.37 0 0 0 45.64 0a105.89 105.89 0 0 0-26.25 8.09C2.79 32.65-1.71 56.6.54 80.21a105.73 105.73 0 0 0 32.17 16.15 77.7 77.7 0 0 0 6.89-11.11 68.42 68.42 0 0 1-10.85-5.18c.91-.66 1.8-1.34 2.66-2a75.57 75.57 0 0 0 64.32 0c.87.71 1.76 1.39 2.66 2a68.68 68.68 0 0 1-10.87 5.19 77 77 0 0 0 6.89 11.1 105.25 105.25 0 0 0 32.19-16.14c2.64-27.38-4.51-51.11-18.9-72.15ZM42.45 65.69C36.18 65.69 31 60 31 53s5-12.74 11.43-12.74S54 46 53.89 53s-5.05 12.69-11.44 12.69Zm42.24 0C78.41 65.69 73.25 60 73.25 53s5-12.74 11.44-12.74S96.23 46 96.12 53s-5.04 12.69-11.43 12.69Z"/></svg>Rösta</a>
       </li>
       <li class="nom" id="gubben-island-ml">
         <a class="nn" href="#gubben-island-ml" aria-label="Länk till Island ML i Gubben i lådan">Island ML</a>
-        <a class="vbtn" href="https://discord.gg/ZbV4qB34um" rel="noopener" data-kategori="gubben"><svg viewBox="0 0 127 96"><path d="M107.7 8.07A105.15 105.15 0 0 0 81.47 0a72.06 72.06 0 0 0-3.36 6.83 97.68 97.68 0 0 0-29.11 0A72.37 72.37 0 0 0 45.64 0a105.89 105.89 0 0 0-26.25 8.09C2.79 32.65-1.71 56.6.54 80.21a105.73 105.73 0 0 0 32.17 16.15 77.7 77.7 0 0 0 6.89-11.11 68.42 68.42 0 0 1-10.85-5.18c.91-.66 1.8-1.34 2.66-2a75.57 75.57 0 0 0 64.32 0c.87.71 1.76 1.39 2.66 2a68.68 68.68 0 0 1-10.87 5.19 77 77 0 0 0 6.89 11.1 105.25 105.25 0 0 0 32.19-16.14c2.64-27.38-4.51-51.11-18.9-72.15ZM42.45 65.69C36.18 65.69 31 60 31 53s5-12.74 11.43-12.74S54 46 53.89 53s-5.05 12.69-11.44 12.69Zm42.24 0C78.41 65.69 73.25 60 73.25 53s5-12.74 11.44-12.74S96.23 46 96.12 53s-5.04 12.69-11.43 12.69Z"/></svg><span>Rösta</span><i aria-hidden="true">→</i></a>
+        <a class="vbtn" href="https://discord.gg/ZbV4qB34um" rel="noopener" data-kategori="gubben" aria-label="Rösta på Island ML i Discord"><svg viewBox="0 0 127 96"><path d="M107.7 8.07A105.15 105.15 0 0 0 81.47 0a72.06 72.06 0 0 0-3.36 6.83 97.68 97.68 0 0 0-29.11 0A72.37 72.37 0 0 0 45.64 0a105.89 105.89 0 0 0-26.25 8.09C2.79 32.65-1.71 56.6.54 80.21a105.73 105.73 0 0 0 32.17 16.15 77.7 77.7 0 0 0 6.89-11.11 68.42 68.42 0 0 1-10.85-5.18c.91-.66 1.8-1.34 2.66-2a75.57 75.57 0 0 0 64.32 0c.87.71 1.76 1.39 2.66 2a68.68 68.68 0 0 1-10.87 5.19 77 77 0 0 0 6.89 11.1 105.25 105.25 0 0 0 32.19-16.14c2.64-27.38-4.51-51.11-18.9-72.15ZM42.45 65.69C36.18 65.69 31 60 31 53s5-12.74 11.43-12.74S54 46 53.89 53s-5.05 12.69-11.44 12.69Zm42.24 0C78.41 65.69 73.25 60 73.25 53s5-12.74 11.44-12.74S96.23 46 96.12 53s-5.04 12.69-11.43 12.69Z"/></svg>Rösta</a>
       </li>
       <li class="nom" id="gubben-snus1">
         <a class="nn" href="#gubben-snus1" aria-label="Länk till Snus1 i Gubben i lådan">Snus1</a>
-        <a class="vbtn" href="https://discord.gg/ZbV4qB34um" rel="noopener" data-kategori="gubben"><svg viewBox="0 0 127 96"><path d="M107.7 8.07A105.15 105.15 0 0 0 81.47 0a72.06 72.06 0 0 0-3.36 6.83 97.68 97.68 0 0 0-29.11 0A72.37 72.37 0 0 0 45.64 0a105.89 105.89 0 0 0-26.25 8.09C2.79 32.65-1.71 56.6.54 80.21a105.73 105.73 0 0 0 32.17 16.15 77.7 77.7 0 0 0 6.89-11.11 68.42 68.42 0 0 1-10.85-5.18c.91-.66 1.8-1.34 2.66-2a75.57 75.57 0 0 0 64.32 0c.87.71 1.76 1.39 2.66 2a68.68 68.68 0 0 1-10.87 5.19 77 77 0 0 0 6.89 11.1 105.25 105.25 0 0 0 32.19-16.14c2.64-27.38-4.51-51.11-18.9-72.15ZM42.45 65.69C36.18 65.69 31 60 31 53s5-12.74 11.43-12.74S54 46 53.89 53s-5.05 12.69-11.44 12.69Zm42.24 0C78.41 65.69 73.25 60 73.25 53s5-12.74 11.44-12.74S96.23 46 96.12 53s-5.04 12.69-11.43 12.69Z"/></svg><span>Rösta</span><i aria-hidden="true">→</i></a>
+        <a class="vbtn" href="https://discord.gg/ZbV4qB34um" rel="noopener" data-kategori="gubben" aria-label="Rösta på Snus1 i Discord"><svg viewBox="0 0 127 96"><path d="M107.7 8.07A105.15 105.15 0 0 0 81.47 0a72.06 72.06 0 0 0-3.36 6.83 97.68 97.68 0 0 0-29.11 0A72.37 72.37 0 0 0 45.64 0a105.89 105.89 0 0 0-26.25 8.09C2.79 32.65-1.71 56.6.54 80.21a105.73 105.73 0 0 0 32.17 16.15 77.7 77.7 0 0 0 6.89-11.11 68.42 68.42 0 0 1-10.85-5.18c.91-.66 1.8-1.34 2.66-2a75.57 75.57 0 0 0 64.32 0c.87.71 1.76 1.39 2.66 2a68.68 68.68 0 0 1-10.87 5.19 77 77 0 0 0 6.89 11.1 105.25 105.25 0 0 0 32.19-16.14c2.64-27.38-4.51-51.11-18.9-72.15ZM42.45 65.69C36.18 65.69 31 60 31 53s5-12.74 11.43-12.74S54 46 53.89 53s-5.05 12.69-11.44 12.69Zm42.24 0C78.41 65.69 73.25 60 73.25 53s5-12.74 11.44-12.74S96.23 46 96.12 53s-5.04 12.69-11.43 12.69Z"/></svg>Rösta</a>
       </li>
       <li class="nom" id="gubben-hp">
         <a class="nn" href="#gubben-hp" aria-label="Länk till HP i Gubben i lådan">HP</a><span class="nb">av Snowman</span>
-        <a class="vbtn" href="https://discord.gg/ZbV4qB34um" rel="noopener" data-kategori="gubben"><svg viewBox="0 0 127 96"><path d="M107.7 8.07A105.15 105.15 0 0 0 81.47 0a72.06 72.06 0 0 0-3.36 6.83 97.68 97.68 0 0 0-29.11 0A72.37 72.37 0 0 0 45.64 0a105.89 105.89 0 0 0-26.25 8.09C2.79 32.65-1.71 56.6.54 80.21a105.73 105.73 0 0 0 32.17 16.15 77.7 77.7 0 0 0 6.89-11.11 68.42 68.42 0 0 1-10.85-5.18c.91-.66 1.8-1.34 2.66-2a75.57 75.57 0 0 0 64.32 0c.87.71 1.76 1.39 2.66 2a68.68 68.68 0 0 1-10.87 5.19 77 77 0 0 0 6.89 11.1 105.25 105.25 0 0 0 32.19-16.14c2.64-27.38-4.51-51.11-18.9-72.15ZM42.45 65.69C36.18 65.69 31 60 31 53s5-12.74 11.43-12.74S54 46 53.89 53s-5.05 12.69-11.44 12.69Zm42.24 0C78.41 65.69 73.25 60 73.25 53s5-12.74 11.44-12.74S96.23 46 96.12 53s-5.04 12.69-11.43 12.69Z"/></svg><span>Rösta</span><i aria-hidden="true">→</i></a>
+        <a class="vbtn" href="https://discord.gg/ZbV4qB34um" rel="noopener" data-kategori="gubben" aria-label="Rösta på HP i Discord"><svg viewBox="0 0 127 96"><path d="M107.7 8.07A105.15 105.15 0 0 0 81.47 0a72.06 72.06 0 0 0-3.36 6.83 97.68 97.68 0 0 0-29.11 0A72.37 72.37 0 0 0 45.64 0a105.89 105.89 0 0 0-26.25 8.09C2.79 32.65-1.71 56.6.54 80.21a105.73 105.73 0 0 0 32.17 16.15 77.7 77.7 0 0 0 6.89-11.11 68.42 68.42 0 0 1-10.85-5.18c.91-.66 1.8-1.34 2.66-2a75.57 75.57 0 0 0 64.32 0c.87.71 1.76 1.39 2.66 2a68.68 68.68 0 0 1-10.87 5.19 77 77 0 0 0 6.89 11.1 105.25 105.25 0 0 0 32.19-16.14c2.64-27.38-4.51-51.11-18.9-72.15ZM42.45 65.69C36.18 65.69 31 60 31 53s5-12.74 11.43-12.74S54 46 53.89 53s-5.05 12.69-11.44 12.69Zm42.24 0C78.41 65.69 73.25 60 73.25 53s5-12.74 11.44-12.74S96.23 46 96.12 53s-5.04 12.69-11.43 12.69Z"/></svg>Rösta</a>
       </li>
     </ul>
   </section>
+  </div>
 
   <div class="slut">
-    <p>Det här är vad communityn byggt i år. Bygg mer nästa år.</p>
+    <p>Det här är vad communityn byggt i år.</p>
     <div class="cta">
       <a class="dbtn" href="https://discord.gg/ZbV4qB34um" rel="noopener"><svg viewBox="0 0 127 96"><path d="M107.7 8.07A105.15 105.15 0 0 0 81.47 0a72.06 72.06 0 0 0-3.36 6.83 97.68 97.68 0 0 0-29.11 0A72.37 72.37 0 0 0 45.64 0a105.89 105.89 0 0 0-26.25 8.09C2.79 32.65-1.71 56.6.54 80.21a105.73 105.73 0 0 0 32.17 16.15 77.7 77.7 0 0 0 6.89-11.11 68.42 68.42 0 0 1-10.85-5.18c.91-.66 1.8-1.34 2.66-2a75.57 75.57 0 0 0 64.32 0c.87.71 1.76 1.39 2.66 2a68.68 68.68 0 0 1-10.87 5.19 77 77 0 0 0 6.89 11.1 105.25 105.25 0 0 0 32.19-16.14c2.64-27.38-4.51-51.11-18.9-72.15ZM42.45 65.69C36.18 65.69 31 60 31 53s5-12.74 11.43-12.74S54 46 53.89 53s-5.05 12.69-11.44 12.69Zm42.24 0C78.41 65.69 73.25 60 73.25 53s5-12.74 11.44-12.74S96.23 46 96.12 53s-5.04 12.69-11.43 12.69Z"/></svg>Gå med i Discord</a>
       <a class="ghost" href="/showcase">Se vad som byggts →</a>

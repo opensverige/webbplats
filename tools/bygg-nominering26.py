@@ -33,11 +33,28 @@ KAT = [
    ["Klown","Cicely","Island ML","Snus1","HP|Snowman"]),
 ]
 
+# Animerade glyfer: tecknen bläddras i ordning, ett steg i taget.
+GLYF = {
+ "medlem": "✦✧✶✷✸✹",
+ "hjalpreda": "◐◓◑◒",
+ "advisor": "◜◝◞◟",
+ "utveckling": "▁▂▃▄▅▆▇█",
+ "darkhorse": "⠁⠃⠇⡇⣇⣧⣷⣿",
+ "nykomling": "·∙•●•∙",
+ "projekt": "▖▘▝▗",
+ "gubben": "▢▢▣✺",
+}
+
+def glyf(k, d=None):
+    t = GLYF[k]
+    d = d or len(t) * 0.32
+    inner = "".join(f"<b>{c}</b>" for c in t)
+    return f'<span class="g" aria-hidden="true" style="--n:{len(t)};--d:{d:.2f}s"><span>{inner}</span></span>'
+
 def slug(s):
     s = s.lower().replace("å","a").replace("ä","a").replace("ö","o")
     return re.sub(r"[^a-z0-9]+","-",s).strip("-")
 
-nav = "\n".join(f'    <a href="#{k}"><span>{i:02d}</span>{html.escape(t)}</a>' for i,(k,t,_,_,_) in enumerate(KAT,1))
 sek = []
 for i,(k,t,d,poll,noms) in enumerate(KAT,1):
     href = poll or DISCORD
@@ -48,80 +65,81 @@ for i,(k,t,d,poll,noms) in enumerate(KAT,1):
         under = f'<span class="nb">av {html.escape(av)}</span>' if av else ""
         rader.append(f'''      <li class="nom" id="{nid}">
         <a class="nn" href="#{nid}" aria-label="Länk till {html.escape(namn)} i {html.escape(t)}">{html.escape(namn)}</a>{under}
-        <a class="vbtn" href="{href}" rel="noopener" data-kategori="{k}">{SVG}<span>Rösta</span><i aria-hidden="true">→</i></a>
+        <a class="vbtn" href="{href}" rel="noopener" data-kategori="{k}" aria-label="Rösta på {html.escape(namn)} i Discord">{SVG}Rösta</a>
       </li>''')
     sek.append(f'''  <section class="kat" id="{k}" aria-labelledby="{k}-h">
-    <div class="kh">
-      <span class="kn">{i:02d}</span>
-      <div>
-        <h2 id="{k}-h">{html.escape(t)}</h2>
-        <p class="kd">{html.escape(d)}</p>
-      </div>
-    </div>
+    <div class="kh">{glyf(k)}<span class="kn">{i:02d}</span><h2 id="{k}-h">{html.escape(t)}</h2></div>
+    <p class="kd">{html.escape(d)}</p>
     <ul class="noms">
 {chr(10).join(rader)}
     </ul>
   </section>''')
 
+rad_glyfer = "".join(glyf(k) for k in GLYF)
+
 TITEL = "Årets OpenSverige 2026: rösta på de nominerade | opensverige"
 BESK = "Communityn har nominerat. Nu röstar vi i Discord. Åtta priser, en röst per pris och person."
 CSS = head_css + """
 /* nominering26 */
-.nom26{max-width:820px;margin:0 auto;padding:34px var(--gut) 40px}
-@media(min-width:860px){.nom26{padding:64px var(--gut) 40px}}
-.kicker{font-family:var(--mono);font-size:10.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--accent)}
-.hero h1{font-size:clamp(38px,10vw,76px);font-weight:600;letter-spacing:-.05em;line-height:.98;margin-top:16px}
+.nom26{max-width:1120px;margin:0 auto;padding:28px var(--gut) 30px}
+@media(min-width:860px){.nom26{padding:52px var(--gut) 30px}}
+.kicker{display:flex;align-items:center;gap:12px;font-family:var(--mono);font-size:10.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--accent)}
+.rg{display:inline-flex;gap:5px;font-size:14px;letter-spacing:0}
+.hero h1{font-size:clamp(34px,7.6vw,62px);font-weight:600;letter-spacing:-.05em;line-height:.98;margin-top:14px}
 .hero h1 em{display:block;font-family:var(--serif);font-style:italic;font-weight:400;letter-spacing:-.02em;color:var(--accent)}
-.hero .intro{font-size:18px;line-height:1.55;color:var(--muted);margin-top:22px;max-width:52ch}
-@media(min-width:640px){.hero .intro{font-size:20px}}
-.hero .cta{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:26px}
-.dbtn{display:inline-flex;align-items:center;gap:8px;height:42px;padding:0 16px;border-radius:3px;background:var(--discord);
-  color:#fff;font-size:15px;font-weight:600;text-decoration:none;transition:background var(--t)}
+.hero .intro{font-size:17px;line-height:1.5;color:var(--muted);margin-top:14px;max-width:56ch}
+@media(min-width:640px){.hero .intro{font-size:18.5px}.hero h1 em{display:inline}}
+.hero .cta{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;margin-top:18px}
+.dbtn{display:inline-flex;align-items:center;gap:8px;height:40px;padding:0 15px;border-radius:3px;background:var(--discord);
+  color:#fff;font-size:14.5px;font-weight:600;text-decoration:none;transition:background var(--t)}
 .dbtn svg{width:18px;height:18px;fill:currentColor}
 .dbtn:hover{background:#4752c4}
 .hero .not{font-family:var(--mono);font-size:11px;color:var(--faint);line-height:1.5}
-.regler{list-style:none;margin-top:34px;border-top:1px solid var(--hair)}
-.regler li{display:flex;gap:14px;padding:11px 0;border-bottom:1px solid var(--hair);font-size:15.5px;color:var(--body);line-height:1.5}
-.regler li span{font-family:var(--mono);font-size:10px;letter-spacing:.13em;text-transform:uppercase;color:var(--faint);min-width:84px;padding-top:3px}
-.knav{position:sticky;top:52px;z-index:60;margin:40px calc(var(--gut)*-1) 0;padding:10px var(--gut);display:flex;gap:6px;overflow-x:auto;
-  background:rgba(251,250,247,.92);backdrop-filter:blur(14px);border-top:1px solid var(--hair);border-bottom:1px solid var(--hair);
-  scrollbar-width:none;-webkit-overflow-scrolling:touch}
-.knav::-webkit-scrollbar{display:none}
-.knav a{flex:none;display:inline-flex;gap:6px;align-items:center;height:30px;padding:0 10px;border:1px solid var(--hair);border-radius:2px;
-  font-size:13.5px;text-decoration:none;color:var(--body);background:var(--surface);transition:border-color var(--t),color var(--t)}
-.knav a span{font-family:var(--mono);font-size:10px;color:var(--faint)}
-.knav a:hover{border-color:var(--ink);color:var(--ink)}
-.kat{margin-top:58px;scroll-margin-top:110px}
-.kh{display:flex;gap:16px;align-items:flex-start}
-.kh .kn{font-family:var(--mono);font-size:12px;color:var(--accent);padding-top:10px;min-width:22px}
-.kat h2{font-size:clamp(28px,6.4vw,40px);font-weight:600;letter-spacing:-.04em;line-height:1.05}
-.kat .kd{font-family:var(--serif);font-style:italic;font-size:21px;line-height:1.3;color:var(--muted);margin-top:6px;max-width:40ch}
-@media(min-width:640px){.kat .kd{font-size:24px}}
-.noms{list-style:none;margin-top:20px;border-top:1px solid var(--ink)}
-.nom{display:flex;align-items:center;flex-wrap:wrap;gap:4px 14px;padding:14px 0 14px 0;border-bottom:1px solid var(--hair);
-  scroll-margin-top:130px;transition:background var(--t),padding-left var(--t)}
-.nom .nn{font-size:20px;font-weight:600;letter-spacing:-.025em;text-decoration:none;color:var(--ink);transition:color var(--t);word-break:break-word}
-@media(min-width:640px){.nom .nn{font-size:23px}}
-.nom .nn::before{content:"@";color:var(--faint);font-weight:400;margin-right:1px}
+.regel{margin-top:16px;font-family:var(--mono);font-size:11px;letter-spacing:.04em;color:var(--muted);line-height:1.7}
+.regel b{color:var(--accent);font-weight:400;margin:0 6px}
+
+/* glyf: en kolumn tecken som stegas fram */
+.g{display:inline-block;width:1.15em;height:1em;line-height:1;overflow:hidden;text-align:center;vertical-align:-.12em;color:var(--accent)}
+.g>span{display:flex;flex-direction:column;animation:gl var(--d) steps(var(--n)) infinite}
+.g b{display:block;height:1em;line-height:1;font-weight:400}
+@keyframes gl{to{transform:translateY(calc(var(--n) * -1em))}}
+
+.kats{display:grid;gap:12px;margin-top:30px}
+@media(min-width:720px){.kats{grid-template-columns:1fr 1fr;gap:14px}}
+.kat{background:var(--surface);border:1px solid var(--hair);border-radius:3px;padding:16px 16px 6px;scroll-margin-top:66px;
+  transition:border-color var(--t)}
+.kat:hover{border-color:#cfcbc3}
+.kh{display:flex;align-items:baseline;gap:9px}
+.kh .g{font-size:20px}
+.kh .kn{font-family:var(--mono);font-size:10.5px;color:var(--faint)}
+.kat h2{font-size:22px;font-weight:600;letter-spacing:-.035em;line-height:1.1}
+.kat .kd{font-family:var(--serif);font-style:italic;font-size:17px;line-height:1.3;color:var(--muted);margin-top:4px}
+.noms{list-style:none;margin-top:10px}
+.nom{display:flex;align-items:center;gap:4px 10px;min-height:44px;padding:4px 0;border-top:1px dashed var(--hair);
+  scroll-margin-top:90px;transition:background var(--t),padding var(--t)}
+.nom .nn{font-size:16.5px;font-weight:600;letter-spacing:-.02em;text-decoration:none;color:var(--ink);transition:color var(--t);
+  min-width:0;overflow-wrap:anywhere}
+.nom .nn::before{content:"@";color:var(--faint);font-weight:400}
 #projekt .nom .nn::before,#gubben .nom .nn::before{content:none}
 .nom .nn:hover{color:var(--accent)}
-.nom .nb{font-family:var(--mono);font-size:11px;color:var(--faint);letter-spacing:.02em}
-.vbtn{margin-left:auto;display:inline-flex;align-items:center;gap:7px;height:36px;padding:0 13px;border-radius:3px;
-  background:var(--discord);color:#fff;font-size:14px;font-weight:600;text-decoration:none;flex:none;transition:background var(--t),gap var(--t)}
-.vbtn svg{width:16px;height:16px;fill:currentColor}
-.vbtn i{font-style:normal;transition:transform var(--t)}
+.nom .nb{font-family:var(--mono);font-size:10.5px;color:var(--faint);white-space:nowrap}
+.vbtn{margin-left:auto;display:inline-flex;align-items:center;gap:6px;height:30px;padding:0 10px;border-radius:3px;
+  background:var(--discord);color:#fff;font-size:13px;font-weight:600;text-decoration:none;flex:none;transition:background var(--t),padding var(--t)}
+.vbtn svg{width:14px;height:14px;fill:currentColor}
+.vbtn::after{content:"→";transition:transform var(--t)}
 .vbtn:hover{background:#4752c4}
-.vbtn:hover i{transform:translateX(3px)}
-.vbtn:focus-visible,.nn:focus-visible,.knav a:focus-visible,.dbtn:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
-.nom:target{background:#fff;padding-left:12px;box-shadow:inset 2px 0 0 var(--accent)}
+.vbtn:hover::after{transform:translateX(3px)}
+.vbtn:focus-visible,.nn:focus-visible,.dbtn:focus-visible,.ghost:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.nom:target{background:#fdf3ef;margin:0 -16px;padding:4px 16px;box-shadow:inset 2px 0 0 var(--accent)}
 .nom:target .nn{color:var(--accent)}
-.slut{margin-top:72px;padding-top:30px;border-top:1px solid var(--hair)}
-.slut p{font-family:var(--serif);font-style:italic;font-size:26px;line-height:1.3;max-width:30ch}
-.slut .cta{display:flex;flex-wrap:wrap;gap:10px;margin-top:20px}
-.ghost{display:inline-flex;align-items:center;height:42px;padding:0 16px;border-radius:3px;border:1px solid var(--hair);
-  font-size:15px;font-weight:600;text-decoration:none;transition:border-color var(--t)}
+.slut{margin-top:44px;padding-top:24px;border-top:1px solid var(--hair);display:flex;flex-wrap:wrap;gap:14px 24px;align-items:center}
+.slut p{font-family:var(--serif);font-style:italic;font-size:24px;line-height:1.25;flex:1;min-width:240px}
+.slut .cta{display:flex;flex-wrap:wrap;gap:10px}
+.ghost{display:inline-flex;align-items:center;height:40px;padding:0 15px;border-radius:3px;border:1px solid var(--hair);
+  font-size:14.5px;font-weight:600;text-decoration:none;transition:border-color var(--t)}
 .ghost:hover{border-color:var(--ink)}
-@media(prefers-reduced-motion:reduce){*{transition:none!important}html{scroll-behavior:auto}}
+.sfoot{margin-top:56px}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}html{scroll-behavior:auto}.g>span{animation:none}}
 """ + foot_css
 
 page = f'''<!doctype html><html lang="sv"><head><meta charset="utf-8">
@@ -187,29 +205,22 @@ page = f'''<!doctype html><html lang="sv"><head><meta charset="utf-8">
 
 <main class="nom26">
   <div class="hero">
-    <div class="kicker">Årets OpenSverige 2026</div>
-    <h1>Ni nominerade.<em>Nu röstar vi.</em></h1>
-    <p class="intro">Åtta priser. En röst per pris. Klicka Rösta vid den du vill se vinna.
-    Rösterna läggs i Discord.</p>
+    <div class="kicker">Årets OpenSverige 2026 <span class="rg">{rad_glyfer}</span></div>
+    <h1>Ni nominerade. <em>Nu röstar vi.</em></h1>
+    <p class="intro">Åtta priser. Klicka Rösta vid den du vill se vinna.</p>
     <div class="cta">
       <a class="dbtn" href="{DISCORD}" rel="noopener">{SVG}Gå med i Discord</a>
       <span class="not">Inte med än? Gå med först,<br>sen funkar röstknapparna.</span>
     </div>
-    <ul class="regler">
-      <li><span>Röst</span>En per pris. Rösterna är anonyma.</li>
-      <li><span>Vem</span>Alla i opensverige-Discorden får rösta.</li>
-      <li><span>Dela</span>Nominerad? Klicka på ditt namn och dela länken.</li>
-    </ul>
+    <p class="regel">En röst per pris<b>/</b>anonymt<b>/</b>bara Discord-medlemmar<b>/</b>nominerad? klicka ditt namn och dela länken</p>
   </div>
 
-  <nav class="knav" aria-label="Priser">
-{nav}
-  </nav>
-
+  <div class="kats">
 {chr(10).join(sek)}
+  </div>
 
   <div class="slut">
-    <p>Det här är vad communityn byggt i år. Bygg mer nästa år.</p>
+    <p>Det här är vad communityn byggt i år.</p>
     <div class="cta">
       <a class="dbtn" href="{DISCORD}" rel="noopener">{SVG}Gå med i Discord</a>
       <a class="ghost" href="/showcase">Se vad som byggts →</a>
