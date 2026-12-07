@@ -132,18 +132,27 @@ CSS = head_css + """
 .vbtn:focus-visible,.nn:focus-visible,.dbtn:focus-visible,.ghost:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
 .nom:target{background:#fdf3ef;margin:0 -16px;padding:4px 16px;box-shadow:inset 2px 0 0 var(--accent)}
 .nom:target .nn{color:var(--accent)}
-.wrap{text-decoration:none;margin-top:40px;display:flex;flex-wrap:wrap;align-items:center;gap:14px 20px;padding:20px 22px;border-radius:6px;
-  background:var(--ink);color:#fbfaf7;transition:transform 240ms cubic-bezier(.16,1,.3,1),box-shadow 240ms cubic-bezier(.16,1,.3,1)}
-.wrap:hover{transform:translateY(-2px);box-shadow:0 18px 40px -18px rgba(20,8,4,.45)}
-.wrap .wg{font-size:34px;line-height:1;display:flex}
-.wrap .wg .g{color:#ff7a4d}
-.wrap .wt{flex:1;min-width:220px;display:flex;flex-direction:column;gap:4px}
-.wrap .wt small{font-family:var(--mono);font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:#c9c4bb}
-.wrap .wt b,.wrap .wt small{text-decoration:none}
-.wrap .wt b{font-family:var(--serif);font-style:italic;font-weight:400;font-size:26px;line-height:1.15}
-.wrap .wb{display:inline-flex;align-items:center;gap:8px;height:40px;padding:0 16px;border-radius:3px;background:#fbfaf7;color:var(--ink);
-  font-size:14px;font-weight:600;white-space:nowrap}
-.wrap .wb i{font-style:normal}
+.wrap{position:relative;overflow:hidden;text-decoration:none;margin-top:44px;display:grid;grid-template-columns:minmax(0,1fr);gap:22px;
+  padding:28px 24px;border-radius:8px;background:var(--accent);color:#fff;
+  transition:transform 280ms cubic-bezier(.16,1,.3,1),box-shadow 280ms cubic-bezier(.16,1,.3,1)}
+.wrap:hover{transform:translateY(-3px);box-shadow:0 24px 50px -22px rgba(120,24,0,.6)}
+.wrap *{text-decoration:none}
+.wrap .wk{display:inline-flex;align-items:center;gap:8px;font-family:var(--mono);font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:#fff}
+.wrap .wk i{font-style:normal;background:#fff;color:var(--accent);padding:3px 7px;border-radius:3px;font-weight:700;letter-spacing:.08em}
+.wrap h2{margin-top:12px;font-size:clamp(32px,6vw,52px);font-weight:600;letter-spacing:-.045em;line-height:1;color:#fff}
+.wrap h2 em{font-family:var(--serif);font-style:italic;font-weight:400;letter-spacing:-.02em}
+.wrap p{margin-top:12px;font-size:17px;line-height:1.45;color:#fff;max-width:34ch}
+.wrap .wb{margin-top:20px;display:inline-flex;align-items:center;gap:10px;height:48px;padding:0 20px;border-radius:4px;background:#fff;color:var(--ink);
+  font-size:16px;font-weight:600;white-space:nowrap;transition:gap 280ms cubic-bezier(.16,1,.3,1)}
+.wrap:hover .wb{gap:16px}
+.wrap .wb i{font-style:normal;color:var(--accent)}
+.eq{display:flex;align-items:flex-end;gap:6px;height:72px}
+.eq span{flex:1;max-width:18px;min-width:8px;background:#fff;border-radius:2px 2px 0 0;opacity:.92;transform-origin:bottom;
+  height:100%;transform:scaleY(var(--h));animation:eq 1.8s cubic-bezier(.16,1,.3,1) infinite alternate;animation-delay:var(--dl)}
+.eq span:nth-child(3n){opacity:.55}
+@keyframes eq{from{transform:scaleY(var(--h))}to{transform:scaleY(calc(var(--h) * .35 + .1))}}
+@media(min-width:760px){.wrap{grid-template-columns:minmax(0,1fr) 260px;align-items:end;padding:36px 36px}.eq{height:190px}}
+@media(prefers-reduced-motion:reduce){.eq span{animation:none}}
 .vh{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 .slut{margin-top:28px;padding-top:24px;border-top:1px solid var(--hair);display:flex;flex-wrap:wrap;gap:14px 24px;align-items:center}
 .slut p{font-family:var(--serif);font-style:italic;font-size:24px;line-height:1.25;flex:1;min-width:240px}
@@ -233,9 +242,13 @@ page = f'''<!doctype html><html lang="sv"><head><meta charset="utf-8">
   </div>
 
   <a class="wrap" href="https://wrapped.opensverige.se" target="_blank" rel="noopener">
-    <span class="wg" aria-hidden="true"><span class="g" style="--n:8;--d:2.4s"><span><b>▁</b><b>▃</b><b>▅</b><b>▇</b><b>█</b><b>▆</b><b>▄</b><b>▂</b></span></span></span>
-    <span class="wt"><small>OpenSverige Wrapped 2026</small><b>Ditt år på Discord, som en film.</b></span>
-    <span class="wb">Avslöja mitt 2026 <i aria-hidden="true">↗</i><span class="vh">, öppnas i ny flik</span></span>
+    <div>
+      <span class="wk"><i>Nytt</i> OpenSverige Wrapped 2026</span>
+      <h2>Ditt år. <em>Som film.</em></h2>
+      <p>Dina byggen och samtal på Discord, klippta till en personlig årsfilm.</p>
+      <span class="wb">Avslöja mitt 2026 <i aria-hidden="true">↗</i><span class="vh">, öppnas i ny flik</span></span>
+    </div>
+    <div class="eq" aria-hidden="true"><span style="--h:0.35;--dl:-0.00s"></span><span style="--h:0.6;--dl:-0.27s"></span><span style="--h:0.45;--dl:-0.54s"></span><span style="--h:0.8;--dl:-0.81s"></span><span style="--h:0.55;--dl:-1.08s"></span><span style="--h:1;--dl:-1.35s"></span><span style="--h:0.7;--dl:-1.62s"></span><span style="--h:0.9;--dl:-1.89s"></span><span style="--h:0.5;--dl:-2.16s"></span><span style="--h:0.75;--dl:-2.43s"></span><span style="--h:0.4;--dl:-2.70s"></span><span style="--h:0.65;--dl:-2.97s"></span></div>
   </a>
 
   <div class="slut">
