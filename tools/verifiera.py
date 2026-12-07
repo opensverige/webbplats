@@ -32,6 +32,7 @@ SITEMAP_VIKT = {
     "/varfor": ("0.7", "monthly"),
     "/bli-medlem": ("0.7", "monthly"),
     "/hackathon": ("0.5", "yearly"),
+    "/nominering26": ("0.5", "weekly"),
     "/stadgar": ("0.4", "yearly"),
     "/regler": ("0.4", "yearly"),
     "/integritet": ("0.3", "yearly"),
