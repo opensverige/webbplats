@@ -16,21 +16,21 @@ SVG = re.search(r'<svg viewBox="0 0 127 96">.*?</svg>', src).group(0)
 # Poll-länkar per kategori. Tom = länken går till Discord-inbjudan tills pollen finns.
 KAT = [
  ("medlem","Medlem","Personen som gjort mest för andra i communityn i år.","https://discord.com/channels/1466847548864987289/1579397392585990194/1579398604202844282",
-   ["frasse","Jaw_b","mr.smith","x3r081"]),
+   ["frasse","Jaw_b","x3r0","mr.smith"]),
  ("hjalpreda","Hjälpreda","Den som oftast hjälper till när någon kör fast.","https://discord.com/channels/1466847548864987289/1579397392585990194/1579398880129192011",
-   ["Jaw_b","frasse","nomadSWE","x3r081"]),
+   ["Jaw_b","frasse","x3r0","nomadSWE"]),
  ("advisor","Advisor","Personen vars råd räddade någon annans projekt.","https://discord.com/channels/1466847548864987289/1579397392585990194/1579399213484220479",
    ["hannes","WhiteRhino","wezter","nomadSWE","Jaw_b"]),
  ("utveckling","Utveckling","Den som gått längst i år, från första prompten till något som körs.","https://discord.com/channels/1466847548864987289/1579397392585990194/1579399513297256559",
-   ["frasse","bromso","BizSNI","x3r081"]),
+   ["frasse","lennykenny","bromso","BizSNI","x3r0"]),
  ("darkhorse","Darkhorse","Den ingen räknade med, som plötsligt levererade.","https://discord.com/channels/1466847548864987289/1579397392585990194/1579402723537981461",
    ["jojomondag","Sundberg","kevin k","MC.P"]),
  ("nykomling","Nykomling","Ny i communityn i år och började bygga direkt.","https://discord.com/channels/1466847548864987289/1579397392585990194/1579403248434020447",
-   ["Elrelith","jojomondag","Marlene"]),
+   ["Elrelith","jojomondag","Jimmy76","klown"]),
  ("projekt","Projekt","Det bästa som byggts i communityn i år.","https://discord.com/channels/1466847548864987289/1579397392585990194/1579405297296875702",
-   ["Cute-Strike","Klown","Objara|Klingen","Orchestrator|Kevin K"]),
+   ["Cute-Strike","Klown","Objara|Klingen","Orchestrator|Kevin K","Tabula|DolphineBanan"]),
  ("gubben","Gubben i lådan","Det mest oväntade i år. En person, ett projekt eller ett ögonblick.","https://discord.com/channels/1466847548864987289/1579397392585990194/1579405629666099262",
-   ["Klown","Cicely","Island ML","Snus1","HP|Snowman"]),
+   ["Klown","Cicely","Snus1","HP|Snowman"]),
 ]
 
 # Animerade glyfer: tecknen bläddras i ordning, ett steg i taget.
