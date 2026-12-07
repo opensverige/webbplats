@@ -99,7 +99,20 @@ img{max-width:100%;display:block}a{color:inherit}
 .vbtn:focus-visible,.nn:focus-visible,.dbtn:focus-visible,.ghost:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
 .nom:target{background:#fdf3ef;margin:0 -16px;padding:4px 16px;box-shadow:inset 2px 0 0 var(--accent)}
 .nom:target .nn{color:var(--accent)}
-.slut{margin-top:44px;padding-top:24px;border-top:1px solid var(--hair);display:flex;flex-wrap:wrap;gap:14px 24px;align-items:center}
+.wrap{text-decoration:none;margin-top:40px;display:flex;flex-wrap:wrap;align-items:center;gap:14px 20px;padding:20px 22px;border-radius:6px;
+  background:var(--ink);color:#fbfaf7;transition:transform 240ms cubic-bezier(.16,1,.3,1),box-shadow 240ms cubic-bezier(.16,1,.3,1)}
+.wrap:hover{transform:translateY(-2px);box-shadow:0 18px 40px -18px rgba(20,8,4,.45)}
+.wrap .wg{font-size:34px;line-height:1;display:flex}
+.wrap .wg .g{color:#ff7a4d}
+.wrap .wt{flex:1;min-width:220px;display:flex;flex-direction:column;gap:4px}
+.wrap .wt small{font-family:var(--mono);font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:#c9c4bb}
+.wrap .wt b,.wrap .wt small{text-decoration:none}
+.wrap .wt b{font-family:var(--serif);font-style:italic;font-weight:400;font-size:26px;line-height:1.15}
+.wrap .wb{display:inline-flex;align-items:center;gap:8px;height:40px;padding:0 16px;border-radius:3px;background:#fbfaf7;color:var(--ink);
+  font-size:14px;font-weight:600;white-space:nowrap}
+.wrap .wb i{font-style:normal}
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.slut{margin-top:28px;padding-top:24px;border-top:1px solid var(--hair);display:flex;flex-wrap:wrap;gap:14px 24px;align-items:center}
 .slut p{font-family:var(--serif);font-style:italic;font-size:24px;line-height:1.25;flex:1;min-width:240px}
 .slut .cta{display:flex;flex-wrap:wrap;gap:10px}
 .ghost{display:inline-flex;align-items:center;height:40px;padding:0 15px;border-radius:3px;border:1px solid var(--hair);
@@ -359,6 +372,12 @@ img{max-width:100%;display:block}a{color:inherit}
     </ul>
   </section>
   </div>
+
+  <a class="wrap" href="https://wrapped.opensverige.se" target="_blank" rel="noopener">
+    <span class="wg" aria-hidden="true"><span class="g" style="--n:8;--d:2.4s"><span><b>▁</b><b>▃</b><b>▅</b><b>▇</b><b>█</b><b>▆</b><b>▄</b><b>▂</b></span></span></span>
+    <span class="wt"><small>OpenSverige Wrapped 2026</small><b>Ditt år på Discord, som en film.</b></span>
+    <span class="wb">Avslöja mitt 2026 <i aria-hidden="true">↗</i><span class="vh">, öppnas i ny flik</span></span>
+  </a>
 
   <div class="slut">
     <p>Det här är vad communityn byggt i år.</p>
