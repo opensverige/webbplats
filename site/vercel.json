@@ -3,7 +3,9 @@
   "cleanUrls": true,
   "trailingSlash": false,
   "rewrites": [
-    { "source": "/api/community", "destination": "/api/community.json" }
+    { "source": "/api/community", "destination": "/api/community.json" },
+    { "source": "/kort", "destination": "https://opensverige-kort.vercel.app/kort" },
+    { "source": "/kort/:path*", "destination": "https://opensverige-kort.vercel.app/kort/:path*" }
   ],
   "redirects": [
     { "source": "/showcase/kammaren", "destination": "/showcase", "permanent": true },
