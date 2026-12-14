@@ -17,7 +17,6 @@
 ## Vad vi gör
 
 - Bygger AI-agenter med OpenClaw, Hermes, NemoClaw, CrewAI, LangGraph, AutoGen och Google ADK
-- Kör Grokbot och SuperGrok direkt i Discorden — tagga @SuperGrok-Handen i valfri kanal för research med källa
 - Utvecklar öppna MCP-servrar mot svensk infrastruktur (Fortnox, Bankgirot, Skatteverket, SCB)
 - Arrangerar fysiska IRL-byggsessioner, oftast söndagar
 - Testar nya verktyg skarpt i labbet — Grokbot, Higgsfield, Mirofish
@@ -34,7 +33,7 @@
 ## Ramverk och verktyg vi använder
 
 Agentramverk: OpenClaw, Hermes, NemoClaw, CrewAI, LangGraph, AutoGen, Google ADK, OpenAI Agents SDK, Claude Agent SDK, Pydantic AI
-Agenter och botar i drift: Grokbot, SuperGrok-Handen, Paragraf (föreningens rådgivare — läser stadgarna, hämtar lagrummet, beslutar aldrig)
+Agenter och botar i drift: Grokbot, Paragraf (föreningens rådgivare — läser stadgarna, hämtar lagrummet, beslutar aldrig)
 Vibecoding-IDEs: Cursor, Windsurf, Claude Code
 App-generatorer: Lovable, Bolt, v0
 Media och experiment: Higgsfield, Mirofish
