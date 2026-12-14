@@ -36,7 +36,7 @@
       "Claude Agent SDK",
       "Pydantic AI"
     ],
-    "bots_in_production": ["Grokbot", "SuperGrok-Handen", "Paragraf"],
+    "bots_in_production": ["Grokbot", "Paragraf"],
     "vibecoding_ides": ["Cursor", "Windsurf", "Claude Code"],
     "app_generators": ["Lovable", "Bolt", "v0"],
     "media_tools": ["Higgsfield", "Mirofish"],

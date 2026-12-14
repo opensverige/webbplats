@@ -71,44 +71,14 @@ img{max-width:100%;display:block}a{color:inherit;text-decoration:none}
   background:var(--ink);color:#fff;font-size:14.5px;font-weight:700;letter-spacing:-.01em;text-decoration:none;
   transition:background var(--t),transform var(--t);white-space:nowrap}
 .dbtn svg{width:18px;height:18px;fill:currentColor;flex:none}
-.dbtn:hover{background:var(--discord);transform:translateY(-1px)}
+@media(hover:hover){.dbtn:hover{background:#2c2b2a}.topbar .dbtn:hover svg{color:#8a93f7}}
+.dbtn:active{transform:scale(.98)}
+.dbtn:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+.dbtn svg{transition:color var(--t)}
 .dbtn.big{height:54px;padding:0 24px;font-size:17px;border-radius:4px}
 .dbtn.big svg{width:22px;height:22px}
 .dbtn.ghost{background:transparent;color:var(--ink);border:1px solid var(--hair)}
 .dbtn.ghost:hover{background:transparent;border-color:var(--ink);transform:none}
-
-/* ===== TICKER ===== */
-/* Ligger i navens flexibla mitt. Masken tonar ut i båda ändar så namnen
-   glider in och ut istället för att klippas mot kanten. Nice to have:
-   döljs så fort naven blir trång, pausas på hover och står still vid
-   reducerad rörelse — rullande text i all evighet faller under WCAG 2.2.2. */
-.tick{display:none}
-@media(min-width:1000px){
-  .tick{display:block;flex:1;min-width:0;margin:0 10px;overflow:hidden;
-    mask-image:linear-gradient(90deg,transparent,#000 62px,#000 calc(100% - 62px),transparent)}
-  .tick:hover .trun{animation-play-state:paused}
-}
-.trun{display:flex;width:max-content;font-family:var(--mono);font-size:11px;color:var(--muted);
-  animation:trun 62s linear infinite}
-@keyframes trun{from{transform:translateX(0)}to{transform:translateX(-50%)}}
-.tm{padding:0 17px;white-space:nowrap}
-.tm b{color:var(--ink);font-weight:500}
-.tm.isbot{color:var(--accent)}
-.tm.isbot .sd{background:var(--discord)}
-.sd{display:inline-block;width:5px;height:5px;border-radius:50%;background:var(--ok);margin-right:6px;vertical-align:middle}
-.sd.idle{background:#c8901f}
-.sd.dnd{background:#d63b3b}
-@media(prefers-reduced-motion:reduce){.trun{animation:none}}
-/* Kartans rad i banderollen. Gulmarkerad i kartans egen färg så att den
-   skiljer sig från namnen runt omkring, utan en egen ruta på sidan. */
-.tek{display:inline-flex;align-items:center;gap:7px;background:#ffd60a;color:var(--ink);
-  padding:4px 9px 4px 5px;border-radius:3px;transition:background var(--t)}
-.tek img{width:16px;height:16px;flex:none;image-rendering:pixelated}
-.tek b{font-weight:700}
-a.tm:hover .tek{background:#ffe45c}
-/* Utan Discord-namnen finns inget att rulla. Då står kartans rad still,
-   indragen förbi maskens toning. */
-.trun.still{animation:none;padding-left:44px}
 
 
 /* ===== TOPPRAD ===== */
@@ -116,7 +86,7 @@ a.tm:hover .tek{background:#ffe45c}
 .barin{max-width:1360px;margin:0 auto;height:58px;display:flex;align-items:center;gap:14px;padding:0 var(--gut)}
 .brand{display:flex;align-items:center;gap:10px;text-decoration:none}
 /* Utan tickern finns inget som trycker högergruppen åt höger. */
-@media(max-width:999px){.brand{margin-right:auto}}
+.brand{margin-right:auto;min-height:44px}
 .brand .mark{height:28px;width:auto;image-rendering:pixelated;transition:transform var(--t)}
 .brand:hover .mark{transform:rotate(-9deg) scale(1.12)}
 .brand .wm{font-size:19px;font-weight:700;letter-spacing:-.04em}
@@ -127,48 +97,15 @@ a.tm:hover .tek{background:#ffe45c}
   border:1px solid var(--ink);color:var(--ink);font-size:14px;font-weight:700;transition:all var(--t)}
 .member:hover{background:var(--ink);color:#fff;transform:translateY(-1px)}
 @media(max-width:820px){.tl{display:none}.dbtn .dtx{display:none}.topbar .dbtn{padding:0 12px}}
+@media(max-width:820px){.member,.topbar .dbtn{height:44px}}
 .topbar .dbtn .c{font-family:var(--mono);font-size:11px;opacity:.7;font-weight:400}
-@media(min-width:1000px){.barin{padding-left:16px}}
 
 /* ============ SKAL ============ */
 .shell{max-width:1360px;margin:0 auto}
-@media(min-width:1000px){
-  .shell{display:grid;grid-template-columns:190px minmax(0,1fr);border-left:1px solid var(--hair);border-right:1px solid var(--hair)}
-}
-.rail{display:none}
-@media(min-width:1000px){
-  .rail{display:flex;position:sticky;top:58px;height:calc(100vh - 58px);border-right:1px solid var(--hair);
-    padding:28px 0 20px;flex-direction:column}
-}
-.rail .lbl{font-family:var(--mono);font-size:9px;letter-spacing:.16em;text-transform:uppercase;color:var(--faint);padding:0 16px 12px}
-.rail a{position:relative;display:flex;align-items:center;gap:9px;padding:8px 16px;font-size:13px;color:var(--faint);transition:color var(--t),background var(--t)}
-.rail a .n{font-family:var(--mono);font-size:10px;color:#c3bdb5;transition:color var(--t)}
-.rail a::before{content:"";position:absolute;left:0;top:8px;bottom:8px;width:2px;background:var(--accent);transform:scaleY(0);transform-origin:top;transition:transform var(--t)}
-.rail a:hover{color:var(--ink);background:#f5f3ef}
-.rail a.on{color:var(--ink);font-weight:600}
-.rail a.on::before{transform:scaleY(1)}
-.rail a.on .n{color:var(--accent)}
-.rail .foot{margin-top:auto;padding:0 16px;display:flex;flex-direction:column;gap:8px}
-.rail .live{display:flex;align-items:center;gap:7px;font-family:var(--mono);font-size:10.5px;color:var(--muted)}
+@media(min-width:1000px){.shell{border-left:1px solid var(--hair);border-right:1px solid var(--hair)}}
 .pulse{width:7px;height:7px;border-radius:50%;background:var(--accent);animation:pulse 2s var(--snap) infinite;flex:none}
 @keyframes pulse{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.35;transform:scale(.8)}}
-.bar{height:2px;background:var(--hair);border-radius:2px;overflow:hidden}
-.bar i{display:block;height:100%;background:var(--ink);width:0;transition:width 90ms linear}
 
-/* mobil sektionschips */
-.chips{display:flex;gap:7px;overflow-x:auto;padding:10px var(--gut);border-bottom:1px solid var(--hair);
-  position:sticky;top:58px;z-index:60;background:rgba(251,250,247,.94);backdrop-filter:blur(12px);scrollbar-width:none}
-.chips::-webkit-scrollbar{display:none}
-@media(min-width:1000px){.chips{display:none}}
-.chips a{flex:none;font-family:var(--mono);font-size:11px;letter-spacing:.08em;text-transform:uppercase;
-  padding:7px 12px;border:1px solid var(--hair);border-radius:100px;color:var(--muted);transition:all var(--t)}
-.chips a.on{background:var(--ink);color:#fff;border-color:var(--ink)}
-/* Kartan först i flikraden. Under 1000 px finns ingen banderoll, och här
-   får ikonen sällskap av ett ord. Gulmarkerad som raden i banderollen. */
-.chips a.kart{display:inline-flex;align-items:center;gap:6px;padding:6px 11px 6px 7px;
-  background:#ffd60a;border-color:#ffd60a;color:var(--ink);font-weight:500}
-.chips a.kart img{width:16px;height:16px;image-rendering:pixelated}
-.chips a.kart i{font-style:normal}
 
 section{border-bottom:1px solid var(--hair)}
 .pad{padding:44px var(--gut)}
@@ -203,7 +140,11 @@ h1 em{font-family:var(--serif);font-style:italic;font-weight:400;color:var(--acc
 .tvag{display:grid;gap:12px;margin-top:22px}
 @media(min-width:720px){.tvag{grid-template-columns:1fr 1fr;gap:16px}}
 .tvak{display:block;border:1px solid var(--hair);border-radius:3px;padding:22px;background:var(--surface);transition:border-color var(--t)}
-.tvak:hover{border-color:var(--ink)}
+.tvak{display:flex;gap:18px;align-items:flex-start}
+.tvak img{width:76px;height:76px;flex:none;image-rendering:pixelated;transform-origin:20% 90%;transition:transform 220ms var(--snap)}
+.tvak h3{margin-top:2px}
+@media(hover:hover){.tvak:hover{border-color:var(--ink)}.tvak:hover img{transform:rotate(-9deg)}}
+@media(prefers-reduced-motion:reduce){.tvak img{transition:none}}
 .tvak p{font-size:16.5px;line-height:1.5;color:var(--muted);margin-top:6px}
 .tvl{display:inline-block;margin-top:14px;font-size:15px;font-weight:700;color:var(--accent)}
 .tvm{display:inline-block;margin-top:18px;font-size:15px;font-weight:700;transition:color var(--t)}
@@ -214,13 +155,10 @@ h1 em{font-family:var(--serif);font-style:italic;font-weight:400;color:var(--acc
 .disc h2{color:#fff}.disc .lede{color:#a09a92}
 .dhero{display:flex;align-items:center;gap:14px;margin-bottom:18px}
 .dhero svg{width:40px;height:40px;fill:var(--discord);flex:none}
-.dhero .c{font-family:var(--mono);font-size:12px;color:#8b857e}
-.dcta{margin-top:22px;display:flex;flex-direction:column;gap:12px}
-@media(min-width:640px){.dcta{flex-direction:row;align-items:center}}
-.dcta .say{font-size:15.5px;line-height:1.5;color:#a09a92;max-width:42ch}
-.dcta .say b{color:#fff;font-weight:600}
+.dhero .c{display:flex;align-items:center;gap:8px;margin-top:6px;font-family:var(--mono);font-size:12px;color:#8b857e}
+.dhero .c b{color:#f2f0ec;font-weight:500}
 .dbtn.dc{background:var(--discord);color:#fff}
-.dbtn.dc:hover{background:#4752c4}
+@media(hover:hover){.dbtn.dc:hover{background:#4752c4}}
 
 /* ============ BYGGET ============ */
 .workrow{display:grid;grid-template-columns:1fr;border-top:1px solid var(--hair)}
@@ -231,13 +169,13 @@ h1 em{font-family:var(--serif);font-style:italic;font-weight:400;color:var(--acc
 .work .top{display:flex;align-items:center;gap:11px}
 .work .px{width:40px;height:40px;image-rendering:pixelated;transition:transform var(--t)}
 .work:hover .px{transform:translateY(-3px) rotate(-6deg)}
-.work .tier{font-family:var(--mono);font-size:9.5px;letter-spacing:.15em;text-transform:uppercase;color:var(--faint)}
+.work .tier{font-family:var(--mono);font-size:11px;letter-spacing:.15em;text-transform:uppercase;color:var(--faint)}
 .work h3{margin-top:13px}
 .work p{font-size:15.5px;line-height:1.55;color:var(--muted);margin-top:7px;max-width:46ch}
-.work .meta{display:flex;flex-wrap:wrap;margin-top:14px;font-family:var(--mono);font-size:10px;letter-spacing:.1em;text-transform:uppercase;color:var(--faint)}
+.work .meta{display:flex;flex-wrap:wrap;margin-top:14px;font-family:var(--mono);font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--faint)}
 .work .meta span{padding-right:11px;margin-right:11px;border-right:1px solid var(--hair)}
 .work .meta span:last-child{border:0}
-.eq{font-family:var(--mono);font-size:10px;letter-spacing:.13em;text-transform:uppercase;color:var(--faint);padding:14px var(--gut);background:#f5f3ef}
+.eq{font-family:var(--mono);font-size:11px;letter-spacing:.13em;text-transform:uppercase;color:var(--faint);padding:14px var(--gut);background:#f5f3ef}
 
 
 /* ============ PRODUKTER ============ */
@@ -245,8 +183,8 @@ h1 em{font-family:var(--serif);font-style:italic;font-weight:400;color:var(--acc
 /* Kompakta kort: bild, namn och en rad. Rutnätet växer med fler projekt
    utan att varje kort tar en halv skärm. */
 .prods{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;padding:6px var(--gut) 0}
-@media(min-width:700px){.prods{grid-template-columns:repeat(3,1fr);gap:16px}}
-@media(min-width:1600px){.prods{grid-template-columns:repeat(4,1fr)}}
+@media(min-width:700px){.prods{gap:16px}}
+@media(min-width:900px){.prods{grid-template-columns:repeat(4,1fr)}}
 .prod{display:flex;flex-direction:column;background:var(--surface);border:1px solid var(--hair);border-radius:7px;overflow:hidden;
   box-shadow:0 1px 2px rgba(0,0,0,.03);transition:transform var(--t),box-shadow var(--t),border-color var(--t)}
 .prod:hover{transform:translateY(-3px);box-shadow:0 18px 40px -18px rgba(20,8,4,.32);border-color:#cfcac2}
@@ -266,7 +204,7 @@ h1 em{font-family:var(--serif);font-style:italic;font-weight:400;color:var(--acc
   transition:color var(--t),transform var(--t)}
 .prod:hover .ptx h3 i{color:var(--accent);transform:translate(2px,-2px)}
 .ptx p{font-size:13px;line-height:1.4;color:var(--muted);margin-top:5px}
-.host{margin-top:auto;padding-top:10px;font-family:var(--mono);font-size:10.5px;color:var(--faint);
+.host{margin-top:auto;padding-top:10px;font-family:var(--mono);font-size:11px;color:var(--faint);
   overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 @media(min-width:700px){.ptx{padding:14px 16px 15px}.ptx h3{font-size:17px}.ptx p{font-size:14px}}
 .more{padding:26px var(--gut)}
@@ -283,42 +221,24 @@ h1 em{font-family:var(--serif);font-style:italic;font-weight:400;color:var(--acc
     animation:drift 9s ease-in-out infinite}
   .qc blockquote,.qc figcaption{transition:opacity 320ms var(--snap)}
   .qc.swap blockquote,.qc.swap figcaption{opacity:0}
-  .qc blockquote{font-size:14px;line-height:1.45;color:var(--ink);letter-spacing:-.005em}
-  .qc figcaption{font-family:var(--mono);font-size:9.5px;letter-spacing:.13em;text-transform:uppercase;
+  .qc blockquote{font-size:16px;line-height:1.45;color:var(--ink);letter-spacing:-.005em}
+  .qc figcaption{font-family:var(--mono);font-size:11px;letter-spacing:.13em;text-transform:uppercase;
     color:var(--accent);margin-top:9px}
   .qc1{top:53%;left:8px;max-width:238px;animation-delay:0s}
   .qc2{top:63%;right:-20px;max-width:232px;animation-delay:-3s}
-  .qc3{bottom:-10px;left:70px;max-width:242px;animation-delay:-6s}
 }
 @media(max-width:1399px){.qc2{display:none}}
-@media(min-width:1500px){.qc1{left:-6px}.qc2{right:-30px}.qc3{left:132px}}
+@media(min-width:1500px){.qc1{left:-6px}.qc2{right:-30px}}
 @keyframes drift{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}
 
-/* skrivindikator, samma rytm som Discords */
-.typing{display:none}
-@media(min-width:1100px){
-  .typing{display:flex;position:absolute;z-index:4;top:44%;right:-14px;align-items:center;gap:9px;
-    background:rgba(255,255,255,.97);border:1px solid var(--hair);border-radius:100px;padding:7px 14px 7px 11px;
-    box-shadow:0 1px 2px rgba(0,0,0,.03),0 10px 24px -12px rgba(20,8,4,.24)}
-  .typing .dots{display:inline-flex;gap:3px;align-items:flex-end}
-  .typing .dots i{width:5px;height:5px;border-radius:50%;background:var(--faint);
-    animation:tdot 1.4s infinite ease-in-out}
-  .typing .dots i:nth-child(2){animation-delay:.15s}
-  .typing .dots i:nth-child(3){animation-delay:.3s}
-  .typing .who{font-size:12.5px;color:var(--muted)}
-  .typing .who b{color:var(--ink);font-weight:600}
-}
-@media(min-width:1500px){.typing{right:-40px}}
-@keyframes tdot{0%,44%,100%{transform:translateY(0);opacity:.45}22%{transform:translateY(-4px);opacity:1}}
-@media(prefers-reduced-motion:reduce){.typing .dots i{animation:none;opacity:.6}}
 @media(prefers-reduced-motion:reduce){.qc{animation:none}}
 
 /* ============ DEMO ============ */
-#demo h2 em{font-family:var(--serif);font-style:italic;font-weight:400;color:var(--accent)}
-/* Rubrik och ingress delar rad på bred skärm, så bandet kommer direkt. */
-.dhead{display:grid;gap:14px;padding:44px var(--gut) 6px}
-@media(min-width:900px){.dhead{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:56px;align-items:end;padding:54px var(--gut) 0}}
-.dhead .lede{margin-top:0;max-width:44ch}
+/* Demon bor i Discord-sektionen: samma mörka yta. Pillret i bandet är länken. */
+.dm{padding:0 0 48px}
+@media(min-width:860px){.dm{padding-bottom:62px}}
+.dmh{padding:0 var(--gut);font-size:clamp(26px,5vw,40px);font-weight:700;letter-spacing:-.036em;line-height:1.08;color:#fff}
+.dmh em{font-family:var(--serif);font-style:italic;font-weight:400}
 /* Bandet: en kurva, två texter, två fönster som slutar under pillret.
    Det råa går in i mono och kommer ut i grotesk på svart tejp. Portat
    från ApiRibbon på headless.design (MIT, Gustaf Garnow). Allt mäts i
@@ -343,41 +263,19 @@ h1 em{font-family:var(--serif);font-style:italic;font-weight:400;color:var(--acc
 .apr-label{font-family:var(--serif);font-style:italic;font-weight:400;font-size:calc(66 * var(--apr-u));
   letter-spacing:.01em;line-height:1;padding-top:.04em}
 .apr-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
-.io{display:flex;justify-content:space-between;gap:16px;padding:0 var(--gut);margin-top:6px;
-  font-family:var(--mono);font-size:9.5px;letter-spacing:.15em;text-transform:uppercase;color:var(--faint)}
-.io span:last-child{color:var(--ink)}
-/* En box, en väg in. Både öppen och bokad demo börjar i Discord. */
-.join{margin:26px var(--gut) 0;border:1px solid var(--hair);border-left:2px solid var(--accent);border-radius:3px;
-  background:var(--surface);padding:20px;display:grid;grid-template-columns:auto minmax(0,1fr);gap:16px;align-items:center}
-.join .ico{width:48px;height:48px;border-radius:6px;background:var(--ink);color:#fff;display:grid;place-items:center}
-.join .ico svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.75;stroke-linecap:round;stroke-linejoin:round}
-.join h3{font-size:clamp(21px,4vw,24px);letter-spacing:-.03em}
-.ways{grid-column:1 / -1;display:grid;gap:12px}
-.ways dt{font-family:var(--mono);font-size:9.5px;letter-spacing:.15em;text-transform:uppercase;color:var(--accent)}
-.ways dd{font-size:15.5px;line-height:1.5;color:var(--muted);margin-top:4px}
-.join .dbtn{grid-column:1 / -1}
-@media(min-width:560px){.ways{grid-template-columns:1fr 1fr;gap:28px}}
-@media(min-width:900px){
-  .join{grid-template-columns:auto minmax(0,1fr) auto;gap:6px 22px;padding:22px 26px}
-  .join .ico{grid-row:1 / span 2;align-self:start;width:52px;height:52px}
-  .ways{grid-column:2;margin-top:8px}
-  .join .dbtn{grid-column:3;grid-row:1 / span 2}
-}
-/* Sånt som visats som löpande text: sex rader blir tre. Varannan mening
-   är grå så de går att skilja åt utan punktlista. */
-.shown{display:grid;gap:8px;padding:26px var(--gut) 40px}
-@media(min-width:900px){.shown{grid-template-columns:150px minmax(0,1fr);gap:22px;align-items:baseline;padding:28px var(--gut) 46px}}
-.shown .sl{font-family:var(--mono);font-size:9.5px;letter-spacing:.15em;text-transform:uppercase;color:var(--faint)}
-.shown p{font-family:var(--serif);font-size:clamp(20px,3.6vw,24px);line-height:1.32;max-width:60ch;color:var(--ink)}
-.shown p span:nth-child(even){color:var(--muted)}
-.shown p em{font-style:italic;color:var(--accent)}
+/* Bandet på mörk yta: ljus tejp, mörk text ut, grå text in. */
+.disc .apr-wave{stroke:#2f2c29}
+.disc .apr-ribbon--raw{fill:#8b857e}
+.disc .apr-tape{stroke:#f2f0ec}
+.disc .apr-ribbon--clean{fill:#151515}
+.disc .apr-pill{border-color:#f2f0ec}
 
 /* ============ VARFÖR ============ */
 #vision h2 em{font-family:var(--serif);font-style:italic;font-weight:400;color:var(--accent)}
 .wlede{font-size:17.5px;font-weight:500;line-height:1.5;color:var(--muted);max-width:46ch;margin-top:16px}
 /* Story: fem numrerade beats längs en ryggrad som fylls när man läser.
    Siffrorna bär strukturen, så typografin klarar sig på fyra återbrukade
-   roller — .st påstående, .sp stödrad, .mt meta, .coda slutackord. */
+   roller — .st påstående, .sp stödrad, .coda slutackord. */
 .story{position:relative;margin-top:38px;max-width:700px;padding-left:56px}
 .spine{position:absolute;left:34px;top:6px;bottom:6px;width:1px;background:var(--hair)}
 .spine i{display:block;height:100%;background:var(--accent);
@@ -385,7 +283,7 @@ h1 em{font-family:var(--serif);font-style:italic;font-weight:400;color:var(--acc
 .bt{position:relative;padding-bottom:46px}
 .bt:last-child{padding-bottom:0}
 .bt .n{position:absolute;left:-56px;top:3px;width:24px;text-align:right;
-  font-family:var(--mono);font-size:10.5px;letter-spacing:.1em;color:var(--muted);
+  font-family:var(--mono);font-size:11px;letter-spacing:.1em;color:var(--muted);
   transition:color 300ms var(--snap)}
 .bt::before{content:"";position:absolute;left:-24px;top:8px;width:5px;height:5px;border-radius:50%;
   background:var(--hair);transition:background 300ms var(--snap),transform 300ms var(--snap)}
@@ -436,31 +334,6 @@ h1 em{font-family:var(--serif);font-style:italic;font-weight:400;color:var(--acc
   line-height:1.08;letter-spacing:-.018em;color:var(--accent)}
 @media(max-width:640px){.coda{padding-left:36px}}
 .sp{font-size:clamp(16px,2.6vw,19px);font-weight:400;line-height:1.5;color:var(--muted);margin-top:13px;max-width:44ch}
-.mt{font-family:var(--mono);font-size:11.5px;letter-spacing:.04em;color:var(--muted);margin-top:17px}
-/* nowrap håller pilen ihop med texten så den inte blir ensam på en rad */
-.mt a{color:var(--accent);white-space:nowrap;text-decoration:underline;text-underline-offset:.18em;text-decoration-thickness:1px}
-.mt a:hover{color:var(--ink)}
-/* ============ SUPERGROK ============ */
-.grok{margin-top:38px;display:flex;flex-direction:column;gap:18px;align-items:flex-start;
-  background:#111010;border:1px solid #262422;border-radius:5px;padding:22px}
-@media(min-width:640px){.grok{flex-direction:row;align-items:center;gap:26px;padding:26px}}
-.grok img{width:104px;height:104px;image-rendering:pixelated;flex:none}
-@media(min-width:640px){.grok img{width:132px;height:132px}}
-.grok h3{font-size:clamp(22px,4.4vw,30px);font-weight:700;letter-spacing:-.032em;color:#fff}
-.grok p{font-size:16px;line-height:1.5;color:#a09a92;margin-top:9px;max-width:48ch}
-.grok p b{color:#fff;font-weight:600}
-.tagline{display:inline-flex;align-items:center;font-family:var(--mono);font-size:12.5px;color:#ff7a4d;
-  background:#1c1a18;border:1px solid #2e2b28;border-radius:4px;padding:6px 11px;margin-top:14px}
-.also{font-size:15.5px;line-height:1.55;color:#a09a92;margin-top:16px}
-.also b{color:#fff;font-weight:600}
-
-.bots{display:grid;gap:1px;background:#262422;border:1px solid #262422;border-radius:5px;overflow:hidden;margin-top:16px}
-@media(min-width:640px){.bots{grid-template-columns:1fr 1fr}}
-.bot{background:#111010;padding:16px 18px}
-.bn{font-size:15px;font-weight:700;color:#fff;letter-spacing:-.02em}
-.br{font-family:var(--mono);font-size:9.5px;font-weight:400;letter-spacing:.1em;text-transform:uppercase;
-  color:#ff7a4d;margin-left:8px}
-.bot p{font-size:14px;line-height:1.5;color:#a09a92;margin-top:6px}
 
 /* ============ ROLLER ============ */
 .roles{display:grid;gap:10px;margin-top:22px}
@@ -473,92 +346,33 @@ h1 em{font-family:var(--serif);font-style:italic;font-weight:400;color:var(--acc
 .rolefoot{margin-top:16px;font-size:15.5px;line-height:1.55;color:#a09a92}
 .rolefoot b{color:#fff;font-weight:600}
 
-/* ============ IRL & LABS ============ */
-.gbg{margin-top:24px;padding:22px;border:1px solid var(--hair);border-left:2px solid var(--accent);border-radius:3px;background:#fdfcfa}
-.gbg .q{font-family:var(--serif);font-size:clamp(23px,4.6vw,31px);line-height:1.22;color:var(--ink)}
-.gbg .a{font-size:15px;line-height:1.55;color:var(--muted);margin-top:12px;max-width:60ch}
-.rhythm{display:grid;gap:1px;background:var(--hair);border:1px solid var(--hair);border-radius:4px;overflow:hidden;margin-top:22px}
-@media(min-width:700px){.rhythm{grid-template-columns:repeat(3,1fr)}}
-.rhythm > div{background:var(--surface);padding:18px;transition:background var(--t)}
-.rhythm > div:hover{background:#f6f4f0}
-.rhythm .w{font-family:var(--mono);font-size:9.5px;letter-spacing:.15em;text-transform:uppercase;color:var(--accent)}
-.rhythm h3{font-size:17px;font-weight:700;letter-spacing:-.02em;margin-top:9px}
-.rhythm p{font-size:14px;line-height:1.5;color:var(--muted);margin-top:6px}
-/* Verktygsremsa: belägg för Labs-påståendet ovanför. Samma hårlinjegrid
-   som .rhythm så den läser som en fortsättning, inte ett nytt element. */
-.stack{margin-top:20px}
-.stack .sl{font-family:var(--mono);font-size:9.5px;letter-spacing:.15em;text-transform:uppercase;
-  color:var(--faint);padding:0 var(--gut) 11px}
-/* Kolumnantalet måste dela logotypantalet jämnt. Annars blir sista raden
-   ofylld och ul:ens hårstrecksbakgrund lyser igenom som grå block. 10 st. */
-.slogos{list-style:none;display:grid;grid-template-columns:repeat(2,1fr);gap:1px;
-  background:var(--hair);border-top:1px solid var(--hair);border-bottom:1px solid var(--hair)}
-@media(min-width:520px){.slogos{grid-template-columns:repeat(5,1fr)}}
-.slogos li{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;
-  background:var(--surface);padding:18px 8px;transition:background var(--t)}
-.slogos li:hover{background:#f6f4f0}
-.slogos img{width:26px;height:26px;opacity:.62;filter:grayscale(1);
-  transition:opacity var(--t),transform var(--t)}
-.slogos li:hover img{opacity:1;transform:scale(1.09)}
-.slogos b{font-family:var(--mono);font-size:9.5px;font-weight:400;letter-spacing:.05em;
-  color:var(--muted);text-align:center;transition:color var(--t)}
-.slogos li:hover b{color:var(--ink)}
-@media(prefers-reduced-motion:reduce){.slogos li:hover img{transform:none}}
+/* ============ STÄDER ============ */
 .three{display:flex;flex-wrap:wrap;gap:9px;margin-top:22px;align-items:center}
 .three .c{font-family:var(--mono);font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);
   border:1px solid var(--hair);border-radius:100px;padding:7px 14px;background:var(--surface)}
 .three .c.new{border-style:dashed;color:var(--faint)}
-.three .n{font-size:14.5px;color:var(--muted)}
-
-/* ============ BLOGG ============ */
-.posts{border-top:1px solid var(--hair)}
-.post{display:flex;flex-wrap:wrap;gap:6px 18px;align-items:baseline;padding:16px var(--gut);
-  border-bottom:1px solid var(--hair);transition:background var(--t),padding-left var(--t)}
-.post:hover{background:#f5f3ef}
-@media(min-width:640px){.post:hover{padding-left:calc(var(--gut) + 8px)}}
-.pt{font-size:17.5px;font-weight:600;letter-spacing:-.02em;flex:1;min-width:min(100%,22ch)}
-.pm{font-family:var(--mono);font-size:10.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--faint);
-  white-space:nowrap;display:inline-flex;align-items:center;gap:7px}
-.pm i{font-style:normal;color:var(--accent);transition:transform var(--t)}
-.post:hover .pm i{transform:translateX(4px)}
+.three .n{font-size:16px;color:var(--muted)}
 
 /* ============ SLUT ============ */
-.memberband{margin-top:34px;border:1px solid var(--hair);border-left:2px solid var(--accent);border-radius:3px;
-  background:#fdfcfa;padding:22px;display:flex;flex-direction:column;gap:18px;align-items:flex-start}
-@media(min-width:760px){.memberband{flex-direction:row;align-items:center;gap:32px;padding:26px 28px}}
-.memberband h3{font-size:21px;font-weight:700;letter-spacing:-.03em}
-.memberband p{font-size:16px;line-height:1.5;color:var(--muted);margin-top:9px;max-width:52ch}
-.memberband p b{color:var(--ink);font-weight:600}
-.slink{display:inline-block;margin-top:13px;font-family:var(--mono);font-size:11px;letter-spacing:.1em;
-  text-transform:uppercase;color:var(--accent);transition:opacity var(--t)}
-.slink:hover{opacity:.7}
-.mbig{flex:none;display:inline-flex;align-items:center;gap:9px;height:52px;padding:0 26px;border-radius:3px;
-  background:var(--ink);color:#fff;font-size:17px;font-weight:700;transition:background var(--t),transform var(--t)}
-.mbig i{font-style:normal;transition:transform var(--t)}
-.mbig:hover{background:var(--accent);transform:translateY(-1px)}
-.mbig:hover i{transform:translateX(4px)}
-
 .end{padding:48px var(--gut) 56px}
 @media(min-width:860px){.end{padding:64px var(--gut)}}
-.end ul{list-style:none;margin-top:22px;max-width:60ch}
-.end li{display:grid;grid-template-columns:18px 1fr;gap:11px;font-size:17px;font-weight:500;line-height:1.45;color:var(--muted);padding:11px 0;border-bottom:1px solid var(--hair)}
-.end li i{font-style:normal;color:var(--accent)}
+.end .lede{max-width:44ch}
 
-/* mobil sticky CTA — konvertering */
-.mcta{position:fixed;left:0;right:0;bottom:0;z-index:80;padding:10px 14px calc(10px + env(safe-area-inset-bottom));
-  background:rgba(251,250,247,.94);backdrop-filter:blur(14px);border-top:1px solid var(--hair);
-  display:flex;gap:10px;align-items:center;transform:translateY(120%);transition:transform 240ms var(--snap)}
-.mcta.show{transform:none}
-@media(min-width:1000px){.mcta{display:none}}
-.mcta .n{font-family:var(--mono);font-size:11px;color:var(--muted);line-height:1.3;flex:1}
-.mcta .n b{color:var(--ink);font-weight:600}
-.mcta .dbtn{flex:none}
-
-/* Verktygen: Gollum-testet, Tech Embassy och AI-Infra. Samma tre överallt,
-   i samma ordning, med samma tecken. Externa länkar säger att de öppnar ny flik. */
+/* En meny. På bred skärm heter den Verktyg och står bredvid Blogg och Om oss.
+   Under 820 px heter den Meny och tar med Blogg, Om oss och Bli medlem, så att
+   toppraden får plats. Externa länkar säger att de öppnar ny flik. */
 .vk{position:relative}
-/* Samma brytpunkt som .tl: under 820 px tar chipsen och footern över. */
-@media(max-width:820px){.vk{display:none}}
+.vkn,.vkx{display:none}
+@media(max-width:820px){
+  .vk{position:static}
+  .topbar .member{display:none}
+  .tl.vkb{display:inline-flex;min-height:44px;padding:0 6px;color:var(--ink);font-weight:500}
+  .vkd{display:none}.vkn{display:inline}
+  .vkm{left:var(--gut);right:var(--gut);width:auto;top:calc(100% + 6px)}
+  .vkx{display:block;border-top:1px solid var(--hair);margin-top:6px;padding-top:6px}
+  .vkm .vkx a{display:flex;align-items:center;justify-content:space-between;min-height:44px;padding:0 10px;font-size:15px;font-weight:600;color:var(--ink)}
+  .vkx a i{font-style:normal;font-family:var(--mono);color:var(--faint)}
+}
 .vkb{background:none;border:0;font:inherit;font-size:14px;cursor:pointer;display:inline-flex;align-items:center;gap:6px}
 .vkb::after{content:"";width:5px;height:5px;border-right:1.5px solid currentColor;border-bottom:1.5px solid currentColor;
   transform:translateY(-2px) rotate(45deg);transition:transform 200ms cubic-bezier(.16,1,.3,1)}
@@ -577,34 +391,20 @@ h1 em{font-family:var(--serif);font-style:italic;font-weight:400;color:var(--acc
 .g-go{background:#f6e3dc;color:var(--accent)}
 .g-te{background:#ffd60a}
 .g-in{background:#dcefe2;color:var(--ok)}
-.rail .rvk{margin-top:22px}
-.rail .rvkn a .n{font-size:12px;color:var(--faint)}
-.rail .rvkn a i{font-style:normal;font-family:var(--mono);font-size:10px;margin-left:auto;opacity:.6}
-.chips a.gol{border-color:var(--ink);color:var(--ink);display:inline-flex;gap:5px;align-items:center}
+.g-wr{background:#151515;color:#ffd60a}
 .pill{display:inline-flex;align-items:center;gap:9px;margin-bottom:22px;padding:4px 12px 4px 4px;border:1px solid var(--hair);
   border-radius:100px;background:var(--surface);font-size:14px;font-weight:500;color:var(--ink);
   transition:border-color 300ms cubic-bezier(.16,1,.3,1)}
 .pill:hover{border-color:var(--ink)}
-.pill .ptag{font-family:var(--mono);font-size:10px;letter-spacing:.1em;text-transform:uppercase;background:var(--accent);color:#fff;
+.pill .ptag{font-family:var(--mono);font-size:11px;letter-spacing:.1em;text-transform:uppercase;background:var(--accent);color:#fff;
   border-radius:100px;padding:4px 9px}
 .pill i{font-style:normal;font-family:var(--mono);color:var(--faint);transition:transform 300ms cubic-bezier(.16,1,.3,1)}
 .pill:hover i{transform:translateX(3px)}
-.gq{display:block;margin-top:14px;max-width:440px;border:1px solid var(--hair);border-radius:6px;background:var(--surface);
-  padding:14px 16px;transition:border-color 300ms cubic-bezier(.16,1,.3,1)}
-.gq:hover{border-color:var(--ink)}
-.gq span{display:block}
-.gql{font-family:var(--mono);font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:var(--faint)}
-.gqq{font-size:16px;font-weight:600;line-height:1.35;color:var(--ink);margin-top:8px}
-.gqg{font-size:14px;font-weight:600;color:var(--accent);margin-top:12px}
-.gqg i{font-style:normal}
 .three a.c{color:var(--ink);border-color:var(--ink);transition:background 200ms cubic-bezier(.16,1,.3,1),color 200ms cubic-bezier(.16,1,.3,1)}
 .three a.c:hover{background:var(--ink);color:#fff}
 .three a.c i{font-style:normal;margin-left:5px;opacity:.6}
-.bro{display:flex;flex-wrap:wrap;gap:4px 10px;align-items:baseline;margin:16px var(--gut) 0;padding:6px 0 6px 12px;
-  border-left:2px solid var(--ok);font-size:15px;color:var(--muted)}
-.bro b{color:var(--ok);font-weight:600}
-.bro b i{font-style:normal;font-family:var(--mono);display:inline-block;transition:transform 300ms cubic-bezier(.16,1,.3,1)}
-.bro:hover b i{transform:translate(2px,-2px)}
+/* mobil: tryckytor minst 44 px */
+@media(max-width:600px){.dbtn{height:44px}.pill{min-height:44px}.tvm{display:inline-flex;align-items:center;min-height:44px}.three .c{display:inline-flex;align-items:center;min-height:44px}}
 /* footer:start */
 .sfoot{border-top:1px solid var(--hair);margin-top:96px;padding:56px 0 44px}
 .sfin{max-width:1360px;margin:0 auto;padding:0 20px}
@@ -613,12 +413,14 @@ h1 em{font-family:var(--serif);font-style:italic;font-weight:400;color:var(--acc
   letter-spacing:-.015em;color:var(--ink)}
 .sdesc{color:var(--muted);font-size:14px;line-height:1.55;margin:12px 0 0;max-width:32ch}
 /* Etiketten bär hierarkin i mörkt, länkarna ligger tillbaka i grått. */
-.scl{font-family:var(--mono);font-size:10.5px;letter-spacing:.16em;text-transform:uppercase;
+.scl{font-family:var(--mono);font-size:11px;letter-spacing:.16em;text-transform:uppercase;
   color:var(--ink);margin-bottom:13px}
 .scol a{display:block;width:max-content;font-size:14.5px;color:var(--muted);padding:5px 0;
   transition:color 150ms cubic-bezier(.4,0,.2,1)}
 .scol a:hover{color:var(--accent)}
-.scol a i{font-style:normal;font-size:10px;margin-left:5px;vertical-align:1px;opacity:.45}
+@media(max-width:600px){.scol a{display:flex;align-items:center;min-height:44px;min-width:44px;padding:0}
+  .ssrc{display:inline-flex;align-items:center;min-height:44px}}
+.scol a i{font-style:normal;font-size:11px;margin-left:5px;vertical-align:1px;opacity:.45}
 .sbot{display:flex;flex-wrap:wrap;gap:10px 24px;justify-content:space-between;align-items:baseline;
   margin-top:48px;padding-top:22px;border-top:1px solid var(--hair)}
 .sorg{margin:0;font-family:var(--mono);font-size:12px;color:var(--muted);letter-spacing:.01em}
@@ -825,65 +627,31 @@ h1 em{font-family:var(--serif);font-style:italic;font-weight:400;color:var(--acc
 <header class="topbar">
   <div class="barin">
     <a class="brand" href="/"><img class="mark" src="/assets/logo.webp" alt="" width="28" height="30"><span class="wm">opensverige</span></a>
-    <div class="tick" aria-hidden="true"><div class="trun">
-    <span class="tm"><b class="onl">191</b> online just nu</span><a class="tm" href="https://www.techembassy.se/" target="_blank" rel="noopener" tabindex="-1"><span class="tek"><img src="/assets/tech-embassy.svg" alt="" width="16" height="16">Tech Embassy: hitta alla som bygger AI i Sverige. <b class="teN">336</b> organisationer på en karta ↗</span></a><span class="tm"><i class="sd idle"></i>[RL]Kapten</span><span class="tm"><i class="sd"></i>Carnade</span><span class="tm"><i class="sd idle"></i>dnb</span><span class="tm"><i class="sd idle"></i>fuxen</span><span class="tm"><i class="sd"></i>Jens</span><span class="tm"><i class="sd idle"></i>m...</span><span class="tm"><i class="sd idle"></i>Nordan77</span><span class="tm"><i class="sd dnd"></i>Qitmedia</span><span class="tm"><i class="sd"></i>Statbot</span><span class="tm"><i class="sd idle"></i>v...</span><span class="tm"><b class="antal">924</b> builders totalt</span><span class="tm"><b class="onl">191</b> online just nu</span><a class="tm" href="https://www.techembassy.se/" target="_blank" rel="noopener" tabindex="-1"><span class="tek"><img src="/assets/tech-embassy.svg" alt="" width="16" height="16">Tech Embassy: hitta alla som bygger AI i Sverige. <b class="teN">336</b> organisationer på en karta ↗</span></a><span class="tm"><i class="sd idle"></i>[RL]Kapten</span><span class="tm"><i class="sd"></i>Carnade</span><span class="tm"><i class="sd idle"></i>dnb</span><span class="tm"><i class="sd idle"></i>fuxen</span><span class="tm"><i class="sd"></i>Jens</span><span class="tm"><i class="sd idle"></i>m...</span><span class="tm"><i class="sd idle"></i>Nordan77</span><span class="tm"><i class="sd dnd"></i>Qitmedia</span><span class="tm"><i class="sd"></i>Statbot</span><span class="tm"><i class="sd idle"></i>v...</span><span class="tm"><b class="antal">924</b> builders totalt</span>
-  </div></div>
     <div class="vk">
-      <button class="tl vkb" type="button" id="vkb" aria-expanded="false" aria-controls="vkm">Verktyg</button>
+      <button class="tl vkb" type="button" id="vkb" aria-expanded="false" aria-controls="vkm"><span class="vkd">Verktyg</span><span class="vkn">Meny</span></button>
       <div class="vkm" id="vkm" hidden>
         <a href="/gollum"><span class="vg g-go" aria-hidden="true">◎</span><span class="vt"><b>Gollum-testet</b><small>Bygger du, eller sitter du fast? 90 sek.</small></span><i aria-hidden="true">→</i></a>
         <a href="https://www.techembassy.se/" target="_blank" rel="noopener"><span class="vg g-te" aria-hidden="true"><img src="/assets/tech-embassy.svg" alt="" width="18" height="18"></span><span class="vt"><b>Tech Embassy</b><small>Alla som bygger AI i Sverige, på en karta.</small></span><i aria-hidden="true">↗</i><span class="vh">, öppnas i ny flik</span></a>
         <a href="https://infra.opensverige.se" target="_blank" rel="noopener"><span class="vg g-in" aria-hidden="true">▤</span><span class="vt"><b>AI-Infra</b><small>Jämför svensk och europeisk AI-infra.</small></span><i aria-hidden="true">↗</i><span class="vh">, öppnas i ny flik</span></a>
+        <a href="https://wrapped.opensverige.se" target="_blank" rel="noopener"><span class="vg g-wr" aria-hidden="true">▇</span><span class="vt"><b>Wrapped</b><small>Ditt år i Discorden, som film.</small></span><i aria-hidden="true">↗</i><span class="vh">, öppnas i ny flik</span></a>
+        <div class="vkx"><a href="/blogg">Blogg<i aria-hidden="true">→</i></a><a href="/om">Om oss<i aria-hidden="true">→</i></a><a href="/bli-medlem">Bli medlem<i aria-hidden="true">→</i></a></div>
       </div>
     </div>
-    <a class="tl" href="https://wrapped.opensverige.se" target="_blank" rel="noopener">Wrapped <span aria-hidden="true">↗</span><span class="vh">, öppnas i ny flik</span></a>
-    <a class="tl" href="/stadgar">Stadgar</a>
-    <a class="tl" href="/regler">Regler</a>
+    <a class="tl" href="/blogg">Blogg</a>
+    <a class="tl" href="/om">Om oss</a>
     <a class="member" href="/bli-medlem">Bli medlem</a>
     <a class="dbtn" href="https://discord.gg/ZbV4qB34um" rel="noopener"><svg viewBox="0 0 127 96"><path d="M107.7 8.07A105.15 105.15 0 0 0 81.47 0a72.06 72.06 0 0 0-3.36 6.83 97.68 97.68 0 0 0-29.11 0A72.37 72.37 0 0 0 45.64 0a105.89 105.89 0 0 0-26.25 8.09C2.79 32.65-1.71 56.6.54 80.21a105.73 105.73 0 0 0 32.17 16.15 77.7 77.7 0 0 0 6.89-11.11 68.42 68.42 0 0 1-10.85-5.18c.91-.66 1.8-1.34 2.66-2a75.57 75.57 0 0 0 64.32 0c.87.71 1.76 1.39 2.66 2a68.68 68.68 0 0 1-10.87 5.19 77 77 0 0 0 6.89 11.1 105.25 105.25 0 0 0 32.19-16.14c2.64-27.38-4.51-51.11-18.9-72.15ZM42.45 65.69C36.18 65.69 31 60 31 53s5-12.74 11.43-12.74S54 46 53.89 53s-5.05 12.69-11.44 12.69Zm42.24 0C78.41 65.69 73.25 60 73.25 53s5-12.74 11.44-12.74S96.23 46 96.12 53s-5.04 12.69-11.43 12.69Z"/></svg><span class="dtx">Discord</span> <span class="c onl">107</span></a>
   </div>
 </header>
 
-<nav class="chips" id="chips">
-  <a class="kart" href="https://www.techembassy.se/" target="_blank" rel="noopener"><img src="/assets/tech-embassy.svg" alt="" width="16" height="16">Tech Embassy <i aria-hidden="true">↗</i></a>
-  <a class="gol" href="/gollum"><span aria-hidden="true">◎</span> Gollum-testet</a>
-  <a class="gol" href="https://wrapped.opensverige.se" target="_blank" rel="noopener"><span aria-hidden="true">▇</span> Wrapped <i aria-hidden="true" style="font-style:normal">↗</i></a>
-  <a href="#hero">Start</a><a href="#discord">Discord</a><a href="#demo">Demo</a><a href="#irl">IRL</a><a href="#bygget">Bygget</a>
-  <a href="#vision">Varför</a><a href="/regler">Regler</a><a href="#slut">Kom förbi</a>
-</nav>
-
 <div class="shell">
-  <aside class="rail">
-    <div class="lbl">Innehåll</div>
-    <nav id="rail">
-      <a href="#hero"><span class="n">01</span> Start</a>
-      <a href="#discord"><span class="n">02</span> Discord</a>
-      <a href="#demo"><span class="n">03</span> Demo</a>
-      <a href="#vision"><span class="n">04</span> Varför</a>
-      <a href="#irl"><span class="n">05</span> IRL &amp; Labs</a>
-      <a href="#bygget"><span class="n">06</span> Bygget</a>
-      <a href="#skrivet"><span class="n">07</span> Blogg</a>
-      <a href="#slut"><span class="n">08</span> Kom förbi</a>
-    </nav>
-    <div class="lbl rvk">Verktyg</div>
-    <nav class="rvkn" aria-label="Verktyg">
-      <a href="/gollum"><span class="n" aria-hidden="true">◎</span> Gollum-testet</a>
-      <a class="ut" href="https://www.techembassy.se/" target="_blank" rel="noopener"><span class="n" aria-hidden="true">⌖</span> Tech Embassy<i aria-hidden="true">↗</i><span class="vh">, öppnas i ny flik</span></a>
-      <a class="ut" href="https://infra.opensverige.se" target="_blank" rel="noopener"><span class="n" aria-hidden="true">▤</span> AI-Infra<i aria-hidden="true">↗</i><span class="vh">, öppnas i ny flik</span></a>
-    </nav>
-    <div class="foot">
-      <div class="live"><span class="pulse"></span><b class="onl" id="onl">191</b>&nbsp;online av <b class="antal">924</b></div>
-      <div class="bar"><i id="prog"></i></div>
-    </div>
-  </aside>
-
   <main>
     <section id="hero" class="hero">
       <div class="heroGrid">
         <div>
           <a class="pill rv" href="/gollum"><span class="ptag">Testa</span>Är du Gollum? 90 sekunder <i aria-hidden="true">→</i></a>
           <h1 class="rv">Här hänger de<br>som bygger.<br><em>Ingen annanstans.</em></h1>
-          <p class="sub rv"><span class="antal">924</span> i Discorden. Kallingar, klockan två, en tisdag. Vi pushar varandra vidare — det finns inget liknande i Sverige.</p>
+          <p class="sub rv"><span class="antal">924</span> AI-byggare i Discorden. Kallingar, klockan två, en tisdag. Vi pushar varandra vidare.</p>
           <div class="row rv">
             <a class="dbtn big dc" href="https://discord.gg/ZbV4qB34um" rel="noopener"><svg viewBox="0 0 127 96"><path d="M107.7 8.07A105.15 105.15 0 0 0 81.47 0a72.06 72.06 0 0 0-3.36 6.83 97.68 97.68 0 0 0-29.11 0A72.37 72.37 0 0 0 45.64 0a105.89 105.89 0 0 0-26.25 8.09C2.79 32.65-1.71 56.6.54 80.21a105.73 105.73 0 0 0 32.17 16.15 77.7 77.7 0 0 0 6.89-11.11 68.42 68.42 0 0 1-10.85-5.18c.91-.66 1.8-1.34 2.66-2a75.57 75.57 0 0 0 64.32 0c.87.71 1.76 1.39 2.66 2a68.68 68.68 0 0 1-10.87 5.19 77 77 0 0 0 6.89 11.1 105.25 105.25 0 0 0 32.19-16.14c2.64-27.38-4.51-51.11-18.9-72.15ZM42.45 65.69C36.18 65.69 31 60 31 53s5-12.74 11.43-12.74S54 46 53.89 53s-5.05 12.69-11.44 12.69Zm42.24 0C78.41 65.69 73.25 60 73.25 53s5-12.74 11.44-12.74S96.23 46 96.12 53s-5.04 12.69-11.43 12.69Z"/></svg>Gå med i Discord</a>
             <a class="dbtn big ghost" href="/bli-medlem">Bli medlem →</a>
@@ -893,8 +661,6 @@ h1 em{font-family:var(--serif);font-style:italic;font-weight:400;color:var(--acc
           <img id="hand" src="/assets/hand.webp" alt="Hand som håller en kräfta" width="620" height="863" fetchpriority="high">
           <figure class="qc qc1"><blockquote>Förlåt men varför behöver cursor 21 gb appminne för att vara idle</blockquote><figcaption>#bygg-skiten</figcaption></figure>
           <figure class="qc qc2"><blockquote>Kul! Låt oss testa att skapa en open sverige org</blockquote><figcaption>#bygg-skiten</figcaption></figure>
-          <div class="typing" aria-live="polite"><span class="dots"><i></i><i></i><i></i></span><span class="who"><b id="typeWho">Byggare</b> skriver</span></div>
-          <figure class="qc qc3"><blockquote>Helt sanslöst… Astra har caddat upp varenda jävla legobit som ingår i bägge robotar</blockquote><figcaption>#projekt-show</figcaption></figure>
         </div>
       </div>
     </section>
@@ -904,14 +670,20 @@ h1 em{font-family:var(--serif);font-style:italic;font-weight:400;color:var(--acc
         <h2 class="rv">opensverige är två saker.</h2>
         <div class="tvag">
           <a class="tvak rv" href="https://discord.gg/ZbV4qB34um" rel="noopener">
-            <h3>Discorden</h3>
-            <p>Där vi bygger, varje dag. Gratis. Ingen ansökan.</p>
-            <span class="tvl">Gå med i Discord →</span>
+            <img src="/assets/hammare.webp" alt="" width="200" height="200" loading="lazy">
+            <div>
+              <h3>Discorden</h3>
+              <p>Där vi bygger, varje dag. Gratis. Ingen ansökan.</p>
+              <span class="tvl">Gå med i Discord →</span>
+            </div>
           </a>
           <a class="tvak rv" href="/bli-medlem">
-            <h3>Föreningen</h3>
-            <p>En röst på årsmötet. Avgiften är frivillig.</p>
-            <span class="tvl">Bli medlem →</span>
+            <img src="/assets/paragraf.webp" alt="" width="200" height="200" loading="lazy">
+            <div>
+              <h3>Föreningen</h3>
+              <p>En röst på årsmötet. Avgiften är frivillig.</p>
+              <span class="tvl">Bli medlem →</span>
+            </div>
           </a>
         </div>
         <a class="tvm rv" href="/om">Mer om oss →</a>
@@ -922,79 +694,31 @@ h1 em{font-family:var(--serif);font-style:italic;font-weight:400;color:var(--acc
       <div class="pad">
         <div class="dhero rv">
           <svg viewBox="0 0 127 96"><path d="M107.7 8.07A105.15 105.15 0 0 0 81.47 0a72.06 72.06 0 0 0-3.36 6.83 97.68 97.68 0 0 0-29.11 0A72.37 72.37 0 0 0 45.64 0a105.89 105.89 0 0 0-26.25 8.09C2.79 32.65-1.71 56.6.54 80.21a105.73 105.73 0 0 0 32.17 16.15 77.7 77.7 0 0 0 6.89-11.11 68.42 68.42 0 0 1-10.85-5.18c.91-.66 1.8-1.34 2.66-2a75.57 75.57 0 0 0 64.32 0c.87.71 1.76 1.39 2.66 2a68.68 68.68 0 0 1-10.87 5.19 77 77 0 0 0 6.89 11.1 105.25 105.25 0 0 0 32.19-16.14c2.64-27.38-4.51-51.11-18.9-72.15ZM42.45 65.69C36.18 65.69 31 60 31 53s5-12.74 11.43-12.74S54 46 53.89 53s-5.05 12.69-11.44 12.69Zm42.24 0C78.41 65.69 73.25 60 73.25 53s5-12.74 11.44-12.74S96.23 46 96.12 53s-5.04 12.69-11.43 12.69Z"/></svg>
-          <div><h2>Det är här det händer.</h2></div>
+          <div><h2>Det är här det händer.</h2><div class="c"><span class="pulse" aria-hidden="true"></span><b class="onl">191</b> online nu</div></div>
         </div>
-        <p class="lede rv">Kaotiskt, öppet och roligt. Någon kör fast, någon annan svarar — dygnet runt.</p>
-        <div class="grok rv">
-          <img src="/assets/grok.webp" alt="Pixelhand som håller Grok-loggan" width="200" height="200" loading="lazy">
-          <div>
-            <h3>SuperGrok åt alla.</h3>
-            <p>Hela Discorden har SuperGrok. Tagga <b>@SuperGrok-Handen</b> i vilken kanal som helst och researcha ihop — live X-sök, alltid med källa.</p>
-            <span class="tagline">@SuperGrok-Handen</span>
-          </div>
-        </div>
-
-        <div class="bots rv">
-          <div class="bot">
-            <div class="bn">#llm-news</div>
-            <p>Daglig djupdykning. Kanalen folk läser först.</p>
-          </div>
-          <div class="bot">
-            <div class="bn">Paragraf <span class="br">internt</span></div>
-            <p>Föreningens rådgivare. Läser stadgarna, hämtar lagrummet, beslutar aldrig.</p>
-          </div>
-        </div>
-
-        <h3 style="font-size:22px;font-weight:700;letter-spacing:-.03em;color:#fff;margin-top:44px">Vi värdesätter aktivitet.</h3>
+        <p class="lede rv">Kaotiskt, öppet och roligt. Någon kör fast, någon annan svarar. Dygnet runt.</p>
         <div class="roles rv">
           <div class="role"><img src="/assets/r-low.webp" alt="LOW" width="120" height="120" loading="lazy"><div class="n">Nyfiken</div></div>
           <div class="role"><img src="/assets/r-max.webp" alt="MAX" width="120" height="120" loading="lazy"><div class="n">Byggare</div></div>
           <div class="role"><img src="/assets/r-ultra.webp" alt="ULTRA" width="120" height="120" loading="lazy"><div class="n">Shippare</div></div>
         </div>
         <p class="rolefoot rv">Rollen följer vad du gör. <b>Inte vem du är.</b></p>
-
-        <div class="dcta rv">
-          <p class="say"><b><span class="antal">924</span> builders i Discorden.</b> Gratis. Ingen ansökan.</p>
-          <a class="dbtn big dc" href="https://discord.gg/ZbV4qB34um" rel="noopener"><svg viewBox="0 0 127 96"><path d="M107.7 8.07A105.15 105.15 0 0 0 81.47 0a72.06 72.06 0 0 0-3.36 6.83 97.68 97.68 0 0 0-29.11 0A72.37 72.37 0 0 0 45.64 0a105.89 105.89 0 0 0-26.25 8.09C2.79 32.65-1.71 56.6.54 80.21a105.73 105.73 0 0 0 32.17 16.15 77.7 77.7 0 0 0 6.89-11.11 68.42 68.42 0 0 1-10.85-5.18c.91-.66 1.8-1.34 2.66-2a75.57 75.57 0 0 0 64.32 0c.87.71 1.76 1.39 2.66 2a68.68 68.68 0 0 1-10.87 5.19 77 77 0 0 0 6.89 11.1 105.25 105.25 0 0 0 32.19-16.14c2.64-27.38-4.51-51.11-18.9-72.15ZM42.45 65.69C36.18 65.69 31 60 31 53s5-12.74 11.43-12.74S54 46 53.89 53s-5.05 12.69-11.44 12.69Zm42.24 0C78.41 65.69 73.25 60 73.25 53s5-12.74 11.44-12.74S96.23 46 96.12 53s-5.04 12.69-11.43 12.69Z"/></svg>Gå med nu</a>
-        </div>
       </div>
-    </section>
-
-    <section id="demo">
-      <div class="dhead">
-        <h2 class="rv">Inga slides.<br><em>Bara din skärm.</em></h2>
-        <p class="lede rv">Visa det halvfärdigt, trasigt eller klart. Vi frågar, föreslår och pushar. Feedbacken landar rakt i sovrummet.</p>
-      </div>
-      <div class="apr" id="band"></div>
-      <div class="io" aria-hidden="true"><span>Det du har</span><span>Det du får</span></div>
-
-      <div class="join rv">
-        <div class="ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M13 3H4a2 2 0 0 0-2 2v10a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-3"/><path d="M8 21h8"/><path d="M12 17v4"/><path d="m17 8 5-5"/><path d="M17 3h5v5"/></svg></div>
-        <h3>Du delar skärm. Vi tittar.</h3>
-        <dl class="ways">
-          <div><dt>Öppen demo</dt><dd>Hoppa in spontant. Vi växlar skärm när du är klar.</dd></div>
-          <div><dt>Bokad demo</dt><dd>En produkt: din. Säg till i Discord, så kör vi.</dd></div>
-        </dl>
-        <a class="dbtn big dc" href="https://discord.gg/ZbV4qB34um" rel="noopener"><svg viewBox="0 0 127 96"><path d="M107.7 8.07A105.15 105.15 0 0 0 81.47 0a72.06 72.06 0 0 0-3.36 6.83 97.68 97.68 0 0 0-29.11 0A72.37 72.37 0 0 0 45.64 0a105.89 105.89 0 0 0-26.25 8.09C2.79 32.65-1.71 56.6.54 80.21a105.73 105.73 0 0 0 32.17 16.15 77.7 77.7 0 0 0 6.89-11.11 68.42 68.42 0 0 1-10.85-5.18c.91-.66 1.8-1.34 2.66-2a75.57 75.57 0 0 0 64.32 0c.87.71 1.76 1.39 2.66 2a68.68 68.68 0 0 1-10.87 5.19 77 77 0 0 0 6.89 11.1 105.25 105.25 0 0 0 32.19-16.14c2.64-27.38-4.51-51.11-18.9-72.15ZM42.45 65.69C36.18 65.69 31 60 31 53s5-12.74 11.43-12.74S54 46 53.89 53s-5.05 12.69-11.44 12.69Zm42.24 0C78.41 65.69 73.25 60 73.25 53s5-12.74 11.44-12.74S96.23 46 96.12 53s-5.04 12.69-11.43 12.69Z"/></svg>Hoppa in i Discord</a>
-      </div>
-
-      <div class="shown rv">
-        <div class="sl">Sånt som visats</div>
-        <p><span>Någon sprängde minor.</span> <span>Någon la ett sikte ovanpå ett spel.</span> <span>Någon höll på att mörda Hemnet.</span> <span>Ett skolsystem från 2009 fick pipelines.</span> <span>En agent fick mejl, telefon och bank.</span> <span>En bok som minns vad den sa.</span> <em>Ingen lineup. Ingen som övat hälsningsfras.</em></p>
+      <div id="demo" class="dm">
+        <h3 class="dmh rv">Inga slides.<br><em>Bara din skärm.</em></h3>
+        <div class="apr" id="band"></div>
       </div>
     </section>
 
     <section id="vision">
       <div class="pad">
         <h2 class="rv">Sverige har konferenser.<br>Vi har en <em>verkstad</em>.</h2>
-        <p class="wlede rv">Mellanhänderna tar 15 000 kr för att förklara det du kan bygga själv på en kväll. Men priset är inte det värsta problemet.</p>
-        <p class="wlede rv" style="margin-top:12px"><b>Det värsta är att sitta ensam.</b> En AI som alltid håller med är ingen kollega — den är en bubbla.</p>
+        <p class="wlede rv"><b>Det värsta är att sitta ensam.</b> En AI som alltid håller med är ingen kollega. Den är en bubbla.</p>
 
         <div class="story" id="story">
           <div class="spine" aria-hidden="true"><i></i></div>
 
           <div class="bt rv">
-            <div class="n" aria-hidden="true">01</div>
             <div class="loop">
               <div class="wbar">
                 <span class="tlg r"></span><span class="tlg y"></span><span class="tlg g"></span>
@@ -1008,65 +732,17 @@ h1 em{font-family:var(--serif);font-style:italic;font-weight:400;color:var(--acc
           </div>
 
           <div class="bt rv">
-            <div class="n" aria-hidden="true">02</div>
             <p class="st">Ingen snor din idé.</p>
             <p class="sp">De bygger sin egen med tre prompts medan du sover.</p>
-            <p class="mt">Vi byggde ett test på det.</p>
-            <a class="gq" href="/gollum">
-              <span class="gql">Gollum-testet · fråga 1 av 10</span>
-              <span class="gqq">Din senaste idé eller projekt — har du visat den för en riktig människa?</span>
-              <span class="gqg">Gör testet, 90 sekunder <i aria-hidden="true">→</i></span>
-            </a>
           </div>
 
           <div class="bt rv">
-            <div class="n" aria-hidden="true">03</div>
             <p class="st">Du behöver alltid en human copilot.</p>
             <p class="sp">Även om det är en idiot.</p>
           </div>
         </div>
 
         <p class="coda rv">Halvfärdigt är standard.<br>Trasigt är välkommet.</p>
-      </div>
-    </section>
-
-    <section id="irl">
-      <div class="pad" style="padding-bottom:26px">
-        <h2 class="rv">Och ibland<br>ses vi på riktigt.</h2>
-        <div class="gbg rv">
-          <div class="q">Tre städer. Göteborg startade utan oss.</div>
-          <p class="a">Ingen blev tillfrågad. Ingen behövde godkänna. Så ska det vara.</p>
-        </div>
-
-        <div class="three rv">
-          <a class="c" href="https://www.techembassy.se/plats/stockholm" target="_blank" rel="noopener">Stockholm<i aria-hidden="true">↗</i><span class="vh">, öppnas i ny flik</span></a><a class="c" href="https://www.techembassy.se/plats/goteborg" target="_blank" rel="noopener">Göteborg<i aria-hidden="true">↗</i><span class="vh">, öppnas i ny flik</span></a><a class="c" href="https://www.techembassy.se/plats/malmo" target="_blank" rel="noopener">Malmö<i aria-hidden="true">↗</i><span class="vh">, öppnas i ny flik</span></a>
-          <span class="c new">Din stad</span>
-          <span class="n">Minst tre personer. Det är hela kravet.</span>
-        </div>
-        <a class="slink rv" href="https://www.techembassy.se/plats" target="_blank" rel="noopener">Se vem som bygger AI i din stad ↗<span class="vh">, öppnas i ny flik</span></a>
-      </div>
-
-      <div class="rhythm rv">
-        <div><div class="w">Oftast söndagar</div><h3>IRL-träffar</h3><p>Vi försöker ses ofta. Alla har inte tid — men det ger mer än en tråd.</p></div>
-        <div><div class="w">Löpande</div><h3>Öppna demos</h3><p>Visa det medan det är trasigt.</p><a class="slink" href="#demo">Så går det till →</a></div>
-        <div><div class="w">Labs</div><h3>Vi testar det nya först</h3><p>Grokbot, Higgsfield, Mirofish. Det som släpptes i veckan, kört skarpt.</p></div>
-      </div>
-
-      <div class="stack rv">
-        <div class="sl">Kört skarpt i Discorden</div>
-        <ul class="slogos">
-          <li><img src="/assets/logos/grok.svg" alt="" width="26" height="26" loading="lazy"><b>Grok</b></li>
-          <li><img src="/assets/logos/claude.svg" alt="" width="26" height="26" loading="lazy"><b>Claude</b></li>
-          <li><img src="/assets/logos/openai.svg" alt="" width="26" height="26" loading="lazy"><b>OpenAI</b></li>
-          <li><img src="/assets/logos/cursor.svg" alt="" width="26" height="26" loading="lazy"><b>Cursor</b></li>
-          <li><img src="/assets/logos/perplexity.svg" alt="" width="26" height="26" loading="lazy"><b>Perplexity</b></li>
-          <li><img src="/assets/logos/crewai.svg" alt="" width="26" height="26" loading="lazy"><b>CrewAI</b></li>
-          <li><img src="/assets/logos/langgraph.svg" alt="" width="26" height="26" loading="lazy"><b>LangGraph</b></li>
-          <li><img src="/assets/logos/n8n.svg" alt="" width="26" height="26" loading="lazy"><b>n8n</b></li>
-          <li><img src="/assets/logos/ollama.svg" alt="" width="26" height="26" loading="lazy"><b>Ollama</b></li>
-          <li><img src="/assets/logos/huggingface.svg" alt="" width="26" height="26" loading="lazy"><b>Hugging Face</b></li>
-        </ul>
-        <a class="bro" href="https://infra.opensverige.se" target="_blank" rel="noopener"><span>Ska det köras i Sverige?</span><b>Jämför svensk AI-infra <i aria-hidden="true">↗</i></b><span class="vh">, öppnas i ny flik</span></a>
       </div>
     </section>
 
@@ -1090,14 +766,6 @@ h1 em{font-family:var(--serif);font-style:italic;font-weight:400;color:var(--acc
             <span class="host">infra.opensverige.se</span>
           </div>
         </a>
-        <a class="prod rv" href="/gollum">
-          <div class="thumb"><img src="/assets/bygget/gollum.webp" alt="Gollum-testet: Är du Gollum? med knappen Starta testet" width="1200" height="750" loading="lazy" decoding="async"></div>
-          <div class="ptx">
-            <h3>Gollum-testet<i aria-hidden="true">→</i></h3>
-            <p>Bygger du, eller loopar du? 90 sekunder.</p>
-            <span class="host">opensverige.se/gollum</span>
-          </div>
-        </a>
         <a class="prod rv" href="https://openaudit.se" target="_blank" rel="noopener noreferrer">
           <div class="thumb"><img src="/assets/bygget/openaudit.webp" alt="openaudit: rubriken AI wrote it. Nobody checked it. bredvid betyget A, 100 av 100" width="1200" height="750" loading="lazy" decoding="async"></div>
           <div class="ptx">
@@ -1116,133 +784,54 @@ h1 em{font-family:var(--serif);font-style:italic;font-weight:400;color:var(--acc
         </a>
       </div>
       <div class="more rv">
-        <p>Fler projekt har postats i Discorden eller grundats ur opensverige. <b>grunden.ai</b>, <b>KAMMAREN</b>, <b>FAVER</b>, <b>fortnox-skill</b>.</p>
         <div class="mrow">
           <a class="dbtn ghost" href="/showcase">Se alla projekt →</a>
-          <a class="dbtn dc" href="https://discord.gg/ZbV4qB34um" rel="noopener"><svg viewBox="0 0 127 96"><path d="M107.7 8.07A105.15 105.15 0 0 0 81.47 0a72.06 72.06 0 0 0-3.36 6.83 97.68 97.68 0 0 0-29.11 0A72.37 72.37 0 0 0 45.64 0a105.89 105.89 0 0 0-26.25 8.09C2.79 32.65-1.71 56.6.54 80.21a105.73 105.73 0 0 0 32.17 16.15 77.7 77.7 0 0 0 6.89-11.11 68.42 68.42 0 0 1-10.85-5.18c.91-.66 1.8-1.34 2.66-2a75.57 75.57 0 0 0 64.32 0c.87.71 1.76 1.39 2.66 2a68.68 68.68 0 0 1-10.87 5.19 77 77 0 0 0 6.89 11.1 105.25 105.25 0 0 0 32.19-16.14c2.64-27.38-4.51-51.11-18.9-72.15ZM42.45 65.69C36.18 65.69 31 60 31 53s5-12.74 11.43-12.74S54 46 53.89 53s-5.05 12.69-11.44 12.69Zm42.24 0C78.41 65.69 73.25 60 73.25 53s5-12.74 11.44-12.74S96.23 46 96.12 53s-5.04 12.69-11.43 12.69Z"/></svg>Posta ditt i Discord</a>
-        </div>
-      </div>
-    </section>
-
-    <section id="skrivet">
-      <div class="pad" style="padding-bottom:22px">
-        <h2 class="rv">Blogg.</h2>
-        <p class="lede rv">Guider, genomgångar och åsikter. Vill du skriva? Gästinlägg är öppna för alla.</p>
-      </div>
-      <div class="posts">
-        <a class="post rv" href="/blogg/mcp-vs-rest">
-          <span class="pt">MCP vs REST — när ska du använda vad?</span>
-          <span class="pm">28 feb · 1 min <i>→</i></span></a>
-        <a class="post rv" href="/blogg/gollum-testet">
-          <span class="pt">Gollum-testet — vilken typ av builder är du?</span>
-          <span class="pm">23 mar · 1 min <i>→</i></span></a>
-        <a class="post rv" href="/blogg/bygg-spel-med-ai">
-          <span class="pt">Bygg ett spel med AI på en vecka</span>
-          <span class="pm">10 jun · 4 min <i>→</i></span></a>
-      </div>
-      <div class="pad" style="padding-top:20px">
-        <div class="mrow rv">
-          <a class="dbtn ghost" href="/blogg">Till bloggen →</a>
-          <a class="dbtn ghost" href="https://discord.gg/ZbV4qB34um" rel="noopener">Skriv ett gästinlägg →</a>
         </div>
       </div>
     </section>
 
     <section id="slut" class="end">
       <h2 class="rv">Sluta lurka.<br>Börja bygga.</h2>
-      <ul>
-        <li class="rv"><i>→</i>Inga gatekeepers, frivillig avgift, inget godkännande</li>
-        <li class="rv"><i>→</i>Nybörjare och seniora i samma tråd</li>
-        <li class="rv"><i>→</i>Koden är öppen. Misstagen är också öppna.</li>
-        <li class="rv"><i>→</i>Du får skratta åt bygget. Inte åt personen.</li>
-      </ul>
-      <div class="memberband rv">
-        <div>
-          <h3>Föreningen är öppen.</h3>
-          <p>En röst på årsmötet, rätt att lämna motioner och söka resurser ur labbet. <b>Avgiften är frivillig</b> — medlemskap får aldrig villkoras av betalning.</p>
-          <a class="slink" href="/stadgar">Läs stadgarna →</a>
-        </div>
-        <a class="mbig" href="/bli-medlem">Bli medlem <i>→</i></a>
+      <p class="lede rv">Ibland ses vi på riktigt, oftast på söndagar. Göteborg startade utan oss.</p>
+      <div class="three rv">
+        <a class="c" href="https://www.techembassy.se/plats/stockholm" target="_blank" rel="noopener">Stockholm<i aria-hidden="true">↗</i><span class="vh">, öppnas i ny flik</span></a><a class="c" href="https://www.techembassy.se/plats/goteborg" target="_blank" rel="noopener">Göteborg<i aria-hidden="true">↗</i><span class="vh">, öppnas i ny flik</span></a><a class="c" href="https://www.techembassy.se/plats/malmo" target="_blank" rel="noopener">Malmö<i aria-hidden="true">↗</i><span class="vh">, öppnas i ny flik</span></a>
+        <a class="c new" href="https://www.techembassy.se/plats" target="_blank" rel="noopener">Din stad<i aria-hidden="true">↗</i><span class="vh">, öppnas i ny flik</span></a>
+        <span class="n">Minst tre personer. Det är hela kravet.</span>
       </div>
-
-      <div class="row rv" style="margin-top:26px">
+      <div class="row rv" style="margin-top:30px">
         <a class="dbtn big dc" href="https://discord.gg/ZbV4qB34um" rel="noopener"><svg viewBox="0 0 127 96"><path d="M107.7 8.07A105.15 105.15 0 0 0 81.47 0a72.06 72.06 0 0 0-3.36 6.83 97.68 97.68 0 0 0-29.11 0A72.37 72.37 0 0 0 45.64 0a105.89 105.89 0 0 0-26.25 8.09C2.79 32.65-1.71 56.6.54 80.21a105.73 105.73 0 0 0 32.17 16.15 77.7 77.7 0 0 0 6.89-11.11 68.42 68.42 0 0 1-10.85-5.18c.91-.66 1.8-1.34 2.66-2a75.57 75.57 0 0 0 64.32 0c.87.71 1.76 1.39 2.66 2a68.68 68.68 0 0 1-10.87 5.19 77 77 0 0 0 6.89 11.1 105.25 105.25 0 0 0 32.19-16.14c2.64-27.38-4.51-51.11-18.9-72.15ZM42.45 65.69C36.18 65.69 31 60 31 53s5-12.74 11.43-12.74S54 46 53.89 53s-5.05 12.69-11.44 12.69Zm42.24 0C78.41 65.69 73.25 60 73.25 53s5-12.74 11.44-12.74S96.23 46 96.12 53s-5.04 12.69-11.43 12.69Z"/></svg>Gå med i Discord</a>
+        <a class="dbtn big ghost" href="/bli-medlem">Bli medlem →</a>
       </div>
     </section>
   </main>
 </div>
 
-<div class="mcta" id="mcta">
-  <div class="n"><b class="antal">924</b> builders · <b class="onl" id="monl">191</b> online nu</div>
-  <a class="dbtn dc" href="https://discord.gg/ZbV4qB34um" rel="noopener"><svg viewBox="0 0 127 96"><path d="M107.7 8.07A105.15 105.15 0 0 0 81.47 0a72.06 72.06 0 0 0-3.36 6.83 97.68 97.68 0 0 0-29.11 0A72.37 72.37 0 0 0 45.64 0a105.89 105.89 0 0 0-26.25 8.09C2.79 32.65-1.71 56.6.54 80.21a105.73 105.73 0 0 0 32.17 16.15 77.7 77.7 0 0 0 6.89-11.11 68.42 68.42 0 0 1-10.85-5.18c.91-.66 1.8-1.34 2.66-2a75.57 75.57 0 0 0 64.32 0c.87.71 1.76 1.39 2.66 2a68.68 68.68 0 0 1-10.87 5.19 77 77 0 0 0 6.89 11.1 105.25 105.25 0 0 0 32.19-16.14c2.64-27.38-4.51-51.11-18.9-72.15ZM42.45 65.69C36.18 65.69 31 60 31 53s5-12.74 11.43-12.74S54 46 53.89 53s-5.05 12.69-11.44 12.69Zm42.24 0C78.41 65.69 73.25 60 73.25 53s5-12.74 11.44-12.74S96.23 46 96.12 53s-5.04 12.69-11.43 12.69Z"/></svg>Gå med</a>
-</div>
 
 <script>
-/* Online-siffrorna kommer från Discords widget, inte från koden. Markupen är
-   seedad med värdet vid deploy så inget är påhittat, och skrivs över med det
-   verkliga vid sidladdning. Misslyckas hämtningen tas remsan bort — hellre
-   ingen siffra än en gammal som påstår "just nu".
+/* Siffrorna seedas i markupen vid deploy av tools/discord-antal.py, så inget
+   är påhittat, och skrivs över med Discords egna värden vid sidladdning.
    Totalen kommer från inbjudningslänkens with_counts, som widgeten saknar.
-   Den är seedad vid deploy av tools/discord-antal.py och skrivs över här;
-   misslyckas hämtningen står den seedade siffran kvar.
-   Medlemslistan kapas dessutom vid 100 av Discord; därför ingen
-   statusuppdelning, den skulle aldrig kunna summera till presence_count. */
+   Misslyckas en hämtning står den seedade siffran kvar. */
 (function(){
-  var tick=document.querySelector('.tick');
   var url='https://discord.com/api/guilds/1466847548864987289/widget.json';
-  var seedA=document.querySelector('.antal'), antal=seedA?+seedA.textContent:0;
   fetch('https://discord.com/api/v10/invites/ZbV4qB34um?with_counts=true')
     .then(function(r){if(!r.ok)throw 0;return r.json()})
     .then(function(d){
       if(typeof d.approximate_member_count!=='number')throw 0;
-      antal=d.approximate_member_count;
-      document.querySelectorAll('.antal').forEach(function(e){e.textContent=antal});
+      document.querySelectorAll('.antal').forEach(function(e){e.textContent=d.approximate_member_count});
     })
     .catch(function(){});
-  function esc(s){var e=document.createElement('div');e.textContent=s;return e.innerHTML}
   function hamta(){return fetch(url).then(function(r){if(!r.ok)throw 0;return r.json()})}
-  /* Kartans rad i banderollen. Antalet är seedat i markupen vid deploy och
-     skrivs över från kartans status.json. null betyder att hämtningen inte
-     gick igenom: då står raden utan siffra hellre än med en gammal.
-     tabindex=-1 eftersom hela banderollen är aria-hidden; kortet för kartan
-     längre ner är länken för tangentbord och skärmläsare. */
-  var seedN=document.querySelector('.teN'), teAntal=seedN?+seedN.textContent:null;
-  function teRad(){
-    return '<a class="tm" href="https://www.techembassy.se/" target="_blank" rel="noopener" tabindex="-1"><span class="tek">'+
-      '<img src="/assets/tech-embassy.svg" alt="" width="16" height="16">Tech Embassy: hitta alla som bygger AI i Sverige'+
-      (teAntal===null?'':'. <b class="teN">'+teAntal+'</b> organisationer på en karta')+' \u2197</span></a>';
-  }
-  fetch('https://www.techembassy.se/api/status.json')
-    .then(function(r){if(!r.ok)throw 0;return r.json()})
-    .then(function(d){if(typeof d.antal_organisationer!=='number')throw 0;teAntal=d.antal_organisationer})
-    .catch(function(){teAntal=null})
-    .then(function(){document.querySelectorAll('.tick a.tm').forEach(function(a){a.outerHTML=teRad()})});
   /* Discord svarar 429 när anropen kommer tätt, och en delad utgående IP
      (kontor, skola, mobilnät) kan råka ut för det på en helt vanlig laddning.
      Ett omtag efter en paus räcker i praktiken. */
   hamta()
     .catch(function(){return new Promise(function(k){setTimeout(k,1400)}).then(hamta)})
     .then(function(d){
-      var n=d.presence_count,m=d.members||[];
-      if(typeof n!=='number')throw 0;
-      document.querySelectorAll('.onl').forEach(function(e){e.textContent=n});
-      if(!tick)return;
-      var steg=Math.max(1,Math.floor(m.length/10)),urval=[];
-      for(var i=0;i<m.length&&urval.length<10;i+=steg)urval.push(m[i]);
-      var halva='<span class="tm"><b>'+n+'</b> online just nu</span>'+teRad()+urval.map(function(x){
-        var kl=x.status==='idle'?' idle':(x.status==='dnd'?' dnd':'');
-        return '<span class="tm'+(x.bot?' isbot':'')+'"><i class="sd'+kl+'"></i>'+esc(x.username)+'</span>';
-      }).join('')+'<span class="tm"><b class="antal">'+antal+'</b> builders totalt</span>';
-      tick.querySelector('.trun').innerHTML=halva+halva;
+      if(typeof d.presence_count!=='number')throw 0;
+      document.querySelectorAll('.onl').forEach(function(e){e.textContent=d.presence_count});
     })
-    /* Namnen tas bort men .tick står kvar: den är navens flexibla mitt och
-       håller isär ordmärket från högergruppen. Kartans rad behöver inte
-       Discord och får stå kvar, stilla. */
-    .catch(function(){
-      if(!tick)return;
-      var t=tick.querySelector('.trun');
-      t.innerHTML=teRad();t.classList.add('still');
-    });
+    .catch(function(){});
 })();
 
 const rio=new IntersectionObserver(es=>{es.forEach((e,i)=>{if(e.isIntersecting){
@@ -1251,19 +840,7 @@ document.querySelectorAll('.rv').forEach(e=>rio.observe(e));
 // säkerhetsnät: om observern aldrig kör, visa allt ändå
 setTimeout(()=>document.querySelectorAll('.rv:not(.in)').forEach(e=>e.classList.add('in')),1200);
 
-const railLinks=[...document.querySelectorAll('#rail a')], chipLinks=[...document.querySelectorAll('#chips a')];
-const ids=['hero','discord','demo','vision','irl','bygget','skrivet','slut'];
-const sio=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){
-  if(ids.indexOf(e.target.id)<0)return;
-  // Slås upp på href: chipsen har färre länkar än railen och i annan ordning.
-  const h='#'+e.target.id, rl=railLinks.find(l=>l.getAttribute('href')===h), cl=chipLinks.find(l=>l.getAttribute('href')===h);
-  railLinks.forEach(l=>l.classList.remove('on')); chipLinks.forEach(l=>l.classList.remove('on'));
-  rl&&rl.classList.add('on'); if(cl){cl.classList.add('on');
-    cl.scrollIntoView({inline:'center',block:'nearest',behavior:'smooth'});}
-}}),{rootMargin:'-45% 0px -50% 0px'});
-ids.forEach(id=>{const el=document.getElementById(id); el&&sio.observe(el);});
-
-const prog=document.getElementById('prog'), hand=document.getElementById('hand'), mcta=document.getElementById('mcta');
+const hand=document.getElementById('hand');
 const story=document.getElementById('story');
 const beats=story?[...story.querySelectorAll('.bt')]:[];
 // Ryggraden fylls mot en lasrad pa 70% av viewporten: 0 vid storyns topp,
@@ -1282,10 +859,8 @@ function fyllRyggrad(){
 fyllRyggrad();
 let t=false;
 addEventListener('scroll',()=>{if(t)return;t=true;requestAnimationFrame(()=>{
-  const y=scrollY,max=document.body.scrollHeight-innerHeight;
-  if(prog)prog.style.width=Math.min(100,(y/max)*100)+'%';
+  const y=scrollY;
   if(hand)hand.style.setProperty('--py',Math.min(40,y*.09)+'px');
-  mcta.classList.toggle('show', y>420 && y<max-260);
   fyllRyggrad();
   t=false;});},{passive:true});
 addEventListener('resize',fyllRyggrad,{passive:true});
@@ -1323,8 +898,6 @@ document.querySelectorAll('[data-c]').forEach(e=>cio.observe(e));
       c.classList.remove('swap');
     },330);
   },4200);
-  var who=document.getElementById('typeWho'), roller=['Byggare','Shippare','Nyfiken'], ri=0;
-  if(who) setInterval(function(){ ri++; who.textContent=roller[ri%roller.length]; },4200);
 })();
 
 /* ---- bandet i demo-sektionen ---- */
