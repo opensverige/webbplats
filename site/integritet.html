@@ -180,6 +180,17 @@ hr{margin-top:44px;height:1px;background:var(--hair);border:0}
 .stats div{display:flex;flex-direction:column;gap:3px}
 .stats .v{font-size:26px;font-weight:600;letter-spacing:-.03em}
 .stats .l{font-family:var(--mono);font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:var(--faint)}
+/* om-sidan */
+.om .dbtn{text-decoration:none}
+.omcta{display:flex;gap:10px;flex-wrap:wrap;margin-top:26px}
+.omk{display:grid;gap:12px;margin-top:22px}
+@media(min-width:640px){.omk{grid-template-columns:1fr 1fr}}
+.omk>div{border:1px solid var(--hair);border-radius:3px;padding:20px;background:var(--surface)}
+.prose .omk h3{margin-top:0}
+.prose .omk p{font-size:16.5px;line-height:1.55;margin-top:8px}
+.prose .omk .nyck{color:var(--ink);font-weight:600}
+.prose .omk a{color:var(--accent);font-weight:600;text-decoration:none}
+.prose .inte{color:var(--ink);font-weight:600}
 /* footer:start */
 .sfoot{border-top:1px solid var(--hair);margin-top:96px;padding:56px 0 44px}
 .sfin{max-width:1360px;margin:0 auto;padding:0 20px}
@@ -332,12 +343,12 @@ hr{margin-top:44px;height:1px;background:var(--hair);border:0}
     <div class="scols">
       <div>
         <div class="swm">opensverige</div>
-        <p class="sdesc">Sveriges öppna community för builders som bygger AI-agenter,
-          MCP-servrar och vibecoding-projekt.</p>
+        <p class="sdesc">Mötesplatsen där folk som bygger med AI hittar varandra.</p>
       </div>
 
       <nav class="scol" aria-labelledby="f-sajt">
         <div class="scl" id="f-sajt">Sajten</div>
+        <a href="/om">Om opensverige</a>
         <a href="/bli-medlem">Bli medlem</a>
         <a href="/showcase">Showcase</a>
         <a href="/blogg">Blogg</a>

@@ -30,6 +30,7 @@ SITEMAP_VIKT = {
     "/showcase": ("0.8", "weekly"),
     "/gollum": ("0.8", "monthly"),
     "/varfor": ("0.7", "monthly"),
+    "/om": ("0.7", "monthly"),
     "/bli-medlem": ("0.7", "monthly"),
     "/hackathon": ("0.5", "yearly"),
     "/nominering26": ("0.5", "weekly"),

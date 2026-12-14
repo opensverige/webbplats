@@ -2,7 +2,7 @@
 """Bygger innehållssidorna som portats från den gamla Next-sajten.
 
 Engångsverktyg, som migrera-blogg.py. Efter körning är HTML-filerna källan.
-Sidor: /varfor, /integritet, /blogg, /showcase
+Sidor: /varfor, /om, /integritet, /blogg, /showcase
 """
 
 import html
@@ -112,6 +112,17 @@ EXTRA_CSS = """
 .stats div{display:flex;flex-direction:column;gap:3px}
 .stats .v{font-size:26px;font-weight:600;letter-spacing:-.03em}
 .stats .l{font-family:var(--mono);font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:var(--faint)}
+/* om-sidan */
+.om .dbtn{text-decoration:none}
+.omcta{display:flex;gap:10px;flex-wrap:wrap;margin-top:26px}
+.omk{display:grid;gap:12px;margin-top:22px}
+@media(min-width:640px){.omk{grid-template-columns:1fr 1fr}}
+.omk>div{border:1px solid var(--hair);border-radius:3px;padding:20px;background:var(--surface)}
+.prose .omk h3{margin-top:0}
+.prose .omk p{font-size:16.5px;line-height:1.55;margin-top:8px}
+.prose .omk .nyck{color:var(--ink);font-weight:600}
+.prose .omk a{color:var(--accent);font-weight:600;text-decoration:none}
+.prose .inte{color:var(--ink);font-weight:600}
 """
 
 
@@ -677,6 +688,105 @@ def bygg_varfor(css):
     )
 
 
+# ---------------------------------------------------------------- om
+
+def bygg_om(css):
+    cfg = {
+        "sokvag": "/om",
+        "titel": "Om opensverige — Discorden och föreningen",
+        "og_titel": "Om opensverige",
+        "beskrivning": "Mötesplatsen där folk som bygger med AI hittar varandra. En Discord och en ideell förening, och skillnaden mellan dem.",
+    }
+
+    jsonld = {
+        "@context": "https://schema.org",
+        "@graph": [
+            {
+                "@type": "AboutPage",
+                "@id": f"{BASE}/om#webpage",
+                "url": f"{BASE}/om",
+                "name": cfg["titel"],
+                "description": cfg["beskrivning"],
+                "inLanguage": "sv-SE",
+                "isPartOf": {"@id": f"{BASE}/#website"},
+                "about": {"@id": f"{BASE}/#organization"},
+            },
+            brodsmula("Om", "/om"),
+        ],
+    }
+
+    knappar = f"""
+  <div class="omcta">
+    <a class="dbtn dc" href="{DISCORD}" rel="noopener">{DISCORD_SVG}Gå med i Discord →</a>
+    <a class="dbtn ghost" href="/bli-medlem">Bli medlem i föreningen →</a>
+  </div>"""
+
+    return (
+        head(cfg, css, jsonld)
+        + toppbar(hoger="1 min")
+        + f"""
+<article class="prose om">
+  <div class="kicker">Om opensverige</div>
+  <h1>Mötesplatsen där folk som bygger med AI hittar varandra.</h1>
+
+  <p class="lead">Vi bygger, visar och hjälper varandra. Varje dag i Discorden. Ibland på riktigt.</p>
+{knappar}
+
+  <h2>Discord och förening. Inte samma sak.</h2>
+
+  <div class="omk">
+    <div>
+      <h3>Discorden</h3>
+      <p>Här händer det, dygnet runt.</p>
+      <p>Någon visar något halvfärdigt. Någon kör fast och får hjälp.</p>
+      <p>Gratis. Ingen ansökan. Alla nivåer.</p>
+      <p class="nyck">Att vara i Discorden gör dig inte till medlem i föreningen.</p>
+      <p><a href="{DISCORD}" rel="noopener">Gå med i Discord →</a></p>
+    </div>
+    <div>
+      <h3>Föreningen</h3>
+      <p>Ideell förening. Stadgar, årsmöte och en röst per medlem.</p>
+      <p>Vi ordnar träffar, workshops och hackathons.</p>
+      <p>Medlemmar kan söka resurser ur labbet, som skänkta API-credits.</p>
+      <p class="nyck">Avgiften är frivillig. Alltid.</p>
+      <p><a href="/bli-medlem">Bli medlem i föreningen →</a><br><a href="/stadgar">Läs stadgarna →</a></p>
+    </div>
+  </div>
+
+  <p class="inte">Vi är inget bolag. Ingen leverantör. Ingen byrå.</p>
+
+  <h2>Så funkar det här.</h2>
+
+  <ul>
+    <li><b>Rollen följer vad du gör.</b> Inte vem du är.</li>
+    <li><b>Du får skratta åt bygget.</b> Inte åt personen.</li>
+    <li><b>Vi lyfter varandra.</b> Visa andras grejer. Fira när det går bra.</li>
+    <li><b>Det du delar är ditt.</b> Ingen tar äganderätt i din kod.</li>
+    <li><b>Inga pitchar mot medlemmar.</b> Gör affärer i ditt eget bolag.</li>
+    <li><b>Ingen betalar för att nämnas.</b> Vi rekommenderar det som funkar.</li>
+    <li><b>Det vi bygger med föreningens resurser ska komma alla till del.</b></li>
+  </ul>
+
+  <p>Samma sak gäller när vi ses på riktigt. <a href="/regler">Reglerna för Discorden →</a></p>
+
+  <h2>Vilka som hänger här.</h2>
+
+  <p>Utvecklare, designers, företagare och nyfikna. Nybörjare och seniora i samma tråd.</p>
+
+  <p>Många jobbar på företag. Ta med ett problem från jobbet. Dela bara det du får dela.</p>
+
+  <h2>Häng med.</h2>
+
+  <p>Discorden för att bygga. Föreningen för att få en röst.</p>
+{knappar}
+
+  <p><a href="/varfor">Varför opensverige finns →</a></p>
+</article>
+</body></html>
+"""
+    )
+
+
 # ---------------------------------------------------------------- integritet
 
 def bygg_integritet(css):
@@ -956,6 +1066,7 @@ def main():
         SITE / "showcase" / "index.html": bygg_showcase(css),
         SITE / "blogg" / "index.html": bygg_blogg(css),
         SITE / "varfor.html": bygg_varfor(css),
+        SITE / "om.html": bygg_om(css),
         SITE / "integritet.html": bygg_integritet(css),
         SITE / "hackathon.html": bygg_hackathon(css),
     }
