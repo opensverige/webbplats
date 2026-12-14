@@ -295,6 +295,20 @@ h1 em{font-family:var(--serif);font-style:italic;font-weight:400;color:var(--acc
   .bt .n{left:-36px;width:14px}
   .bt::before{left:-16px}
 }
+/* Bred skärm: Bubblan till vänster, svaren på den till höger. Ryggraden
+   flyttar till svarskolumnen, så högra halvan inte står tom. --c1 läses
+   både av gridden och av ryggradens left, och procent betyder samma bredd
+   i båda eftersom .story saknar padding här. */
+@media(min-width:1200px){
+  .story{--c1:clamp(480px,46%,600px);max-width:none;padding-left:0;
+    display:grid;grid-template-columns:var(--c1) minmax(0,1fr);column-gap:64px;align-items:start}
+  .spine{left:calc(var(--c1) + 64px + 34px)}
+  .bt.bwin{grid-column:1;grid-row:1 / span 2;padding-bottom:0}
+  .bt.bwin::before{display:none}
+  .story .bt:not(.bwin){grid-column:2;margin-left:56px}
+  .story .bt:last-child{grid-row:2;align-self:end}
+  #vision .coda{padding-left:0}
+}
 /* Bubblan som ett macOS-fönster. Metaforen ÄR en ensam chattruta, så
    fönsterramen gör den läsbar direkt. Skuggan är lagrad som i macOS:
    en tät kontaktskugga närmast kanten och en bred ambient som lyfter
@@ -718,7 +732,7 @@ h1 em{font-family:var(--serif);font-style:italic;font-weight:400;color:var(--acc
         <div class="story" id="story">
           <div class="spine" aria-hidden="true"><i></i></div>
 
-          <div class="bt rv">
+          <div class="bt bwin rv">
             <div class="loop">
               <div class="wbar">
                 <span class="tlg r"></span><span class="tlg y"></span><span class="tlg g"></span>
